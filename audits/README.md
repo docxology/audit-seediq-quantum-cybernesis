@@ -1,6 +1,6 @@
 # Detailed audit reports
 
-All reports are dated 2026-12-27. Claim inventories use distinct local IDs; findings are normalized into Issues 002–035 and 037–057 (Issue 036 is merged into 012) in the [validated register](../VALIDATED_ISSUE_REGISTER.md).
+All reports are dated 2026-12-27. Claim inventories use distinct local IDs; findings are normalized into Issues 002–035 and 037–072 (Issue 036 is merged into 012) in the [validated register](../VALIDATED_ISSUE_REGISTER.md).
 
 | Report | Coverage | Claim rows | Findings |
 |---|---|---:|---:|
@@ -17,5 +17,6 @@ All reports are dated 2026-12-27. Claim inventories use distinct local IDs; find
 | [11-biology-verification.md](11-biology-verification.md) | Public PDB/GB1 reproduction and biological claims | 47 | 15 |
 | [12-cogsec-architecture-provenance.md](12-cogsec-architecture-provenance.md) | CogSec architecture, security, provenance, embedded note | 47 | 16 |
 | [13-wave2-validation-discovery.md](13-wave2-validation-discovery.md) | Independent validation of all 45 issues; full-paper discovery across pp.1–65; citations/companions; math/biology/public-data reanalysis | 45 verdicts / 30 candidates | 12 new issues (046–057) |
+| [14-wave3-validation-discovery.md](14-wave3-validation-discovery.md) | Independent validation of all 57 prior issue files; full-paper/citation/companion/supplement reanalysis (QASM corpus, Lean package, math/biology/public data) | 57 verdicts / 30 candidates | 15 new issues (058–072) |
 
-Initial claim rows total 617 entries across reports 01–12 (some rows are cross-referenced or repeated in slices; this is not a count of unique claims). Report 13 is a wave-2 validation/discovery pass covering all 45 prior issue files and 30 unique candidates: 12 promoted to Issues 046–057, 14 merged into existing issues, 3 dropped, 1 held `[UNVERIFIED]`; 11 existing issues were recalibrated (7 Major→Medium, 4 Medium→Minor) and Issue 036 was merged into 012. Full per-claim verdicts and exact quotations are in each report.
+Initial claim rows total 617 entries across reports 01–12 (some rows are cross-referenced or repeated in slices; this is not a count of unique claims). Report 13 is a wave-2 validation/discovery pass covering all 45 prior issue files and 30 unique candidates: 12 promoted to Issues 046–057, 14 merged into existing issues, 3 dropped, 1 held `[UNVERIFIED]`; 11 existing issues were recalibrated (7 Major→Medium, 4 Medium→Minor) and Issue 036 was merged into 012. Report 14 is a wave-3 validation/discovery pass covering all 57 prior issue files and 30 unique candidates: 15 promoted to Issues 058–072, 15 merged into existing issues, 0 dropped, 0 held; no existing issue changed severity (scope-preserving addenda and wording/arithmetic corrections only). Final active register: 4 Critical, 11 Major, 28 Medium, 27 Minor, 1 boundary note (71 active files), plus 1 merged duplicate (72 total issue files). Full per-claim verdicts and exact quotations are in each report.

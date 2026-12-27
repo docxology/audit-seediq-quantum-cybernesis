@@ -1,8 +1,8 @@
 # Claim ledger — how every claim was analyzed
 
-This is the coverage/index ledger for the complete claim inventory. The full row-level tables (claim ID, page/section, quotation/paraphrase, evidence offered, evidence type, sufficiency verdict, notes) live in the 12 initial reports under [`audits/`](audits/); the wave-2 validation/discovery pass is report 13. This ledger maps page ranges, row counts, and the issues they feed.
+This is the coverage/index ledger for the complete claim inventory. The full row-level tables (claim ID, page/section, quotation/paraphrase, evidence offered, evidence type, sufficiency verdict, notes) live in the 12 initial reports under [`audits/`](audits/); the wave-2 validation/discovery pass is report 13 and the wave-3 validation/discovery pass is report 14. This ledger maps page ranges, row counts, and the issues they feed.
 
-**Totals:** 65 printed pages covered; 617 claim-row entries across the 12 initial reports (some rows are cross-referenced or repeated across slices, references, companion, math, biology, and CogSec reports; this is not a unique-claim count). Wave-2 [report 13](audits/13-wave2-validation-discovery.md) adds 45 issue-validation verdicts and 30 candidate triages, promoting Issues 046–057. No page is unassigned.
+**Totals:** 65 printed pages covered; 617 claim-row entries across the 12 initial reports (some rows are cross-referenced or repeated across slices, references, companion, math, biology, and CogSec reports; this is not a unique-claim count). Wave-2 [report 13](audits/13-wave2-validation-discovery.md) adds 45 issue-validation verdicts and 30 candidate triages, promoting Issues 046–057. Wave-3 [report 14](audits/14-wave3-validation-discovery.md) re-validates all 57 prior issue files and triages 30 unique candidates (15 promoted as Issues 058–072, 15 merged into existing issues, no severity changes). No page is unassigned.
 
 ## 1. Report-level coverage
 
@@ -21,6 +21,7 @@ This is the coverage/index ledger for the complete claim inventory. The full row
 | [11-biology-verification.md](audits/11-biology-verification.md) | PDB/GB1/biology | 47 | 007, 008, 009, 024, 025, 026, 032 |
 | [12-cogsec-architecture-provenance.md](audits/12-cogsec-architecture-provenance.md) | Architecture/security/provenance | 47 | 004, 016, 017, 021, 023, 027, 029, 030, 041, 042, 043 |
 | [13-wave2-validation-discovery.md](audits/13-wave2-validation-discovery.md) | All 65 pages + citations/companions/public data | 45 verdicts / 30 candidates | 009–018 recalibration, 027–036 recalibration/merge, 046–057 new |
+| [14-wave3-validation-discovery.md](audits/14-wave3-validation-discovery.md) | All 57 prior issue files + citations/companions/supplements/public data | 57 verdicts / 30 candidates | Addenda to 003, 004, 007, 010, 013, 014, 017, 021, 022, 024, 026, 027, 037, 038, 042, 043, 045, 046, 047, 050; 058–072 new |
 
 ## 2. Page-by-page map
 
@@ -65,6 +66,10 @@ Sufficiency verdicts: `supported`, `partial`, `overclaim`, `underclaim`, `unsupp
 
 Report 13 re-read all 45 existing issues against primary sources and public data and added 12 new issue files (046–057), merged Issue 036 into Issue 012, and recalibrated seven Major→Medium and four Medium→Minor. Key wave-2 discoveries include the Table 17 raw-vs-transformed completion-scale defect (025), pairwise-theorem scope overgeneralization (046), dissipative-governance role inversion (047), rank-48 metric substitution (048), Figure 33 cited-landscape non-reproduction (049), the public Lean package mismatch (050), and seven minor figure/example/rounding defects (051–057). See [audits/13-wave2-validation-discovery.md](audits/13-wave2-validation-discovery.md).
 
-## 5. Issue ownership and deduplication
+## 5. Wave-3 validation and discovery
+
+Report 14 re-read all 57 prior issue files (001–057; 036 is the merged duplicate of 012) against primary page text, companion PDFs, deposited supplements (Zenodo 20680917 notebook and 22226553 Lean package), public data, and external records. No existing issue was retracted or changed severity; several received scope-preserving addenda and wording/arithmetic corrections (notably Issue 024's GB1 solver/rank-deficiency numbers, Issue 021's supplement gaps, Issue 050's vacuous Lean results, and cross-references for new issues). Of 30 unique wave-3 candidates, 15 were promoted as Issues 058–072 and 15 were merged as addenda into existing issues (004, 021, 022, 026, 037, 038, 045, 046, 050; 0 dropped, 0 held), with cross-references added to 003, 007, 010, 013, 014, 017, 027, 042, 043, and 047. New issue severities: 1 Critical (064), 1 Major (062), 6 Medium (058, 059, 060, 065, 066, 067), 7 Minor (061, 063, 068, 069, 070, 071, 072). Final active register: 4 Critical, 11 Major, 28 Medium, 27 Minor, 1 boundary note (71 active files), plus 1 merged duplicate (72 total issue files). See [audits/14-wave3-validation-discovery.md](audits/14-wave3-validation-discovery.md).
+
+## 6. Issue ownership and deduplication
 
 Each issue file carries its source audit IDs. Several audit findings map to one issue or vice versa (e.g., beat-the-average appears in A01, A04, A07, A10; mean-fill in A01, A02, A05, A06, A10, A11; KaiB in A01, A02, A06, A11). The [VALIDATED_ISSUE_REGISTER.md](VALIDATED_ISSUE_REGISTER.md) is the normalized, deduplicated severity table; the per-report tables retain raw cross-references.

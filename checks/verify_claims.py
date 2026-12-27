@@ -173,6 +173,64 @@ def structural_and_arc_checks() -> None:
     check(close((112.35 * 183 - 168 * 115) / 15, 82.67, 1e-2), "ARC mean 112.35 leaves 15 sub-115 levels averaging ~82.67")
 
 
+def wave3_arithmetic_checks() -> None:
+    # Companion [2] H100 FCI fixed-S_z determinant dimensions vs the 156-qubit state space
+    log10_sto = math.log10(math.comb(100, 50) ** 2)
+    check(close(log10_sto, 58.0077078, 1e-6), "H100/STO-6G fixed-S_z log10(C(100,50)^2) = 58.0077")
+    check(close(2**156 / 1e46, 9.134385, 1e-5), "156-qubit pure state has 2^156 ≈ 9.13e46 amplitudes")
+    check(log10_sto - math.log10(2**156) > 11.0, "H100/STO-6G determinant space exceeds 2^156 by >11 orders")
+    log10_tz = math.log10(math.comb(1400, 50) ** 2)
+    check(close(log10_tz, 184.8775194, 1e-6), "H100/cc-pVTZ fixed-S_z log10(C(1400,50)^2) = 184.8775")
+    check(log10_tz - math.log10(2**156) > 137.9, "H100/cc-pVTZ determinant space exceeds 2^156 by >137 orders")
+    # Companion [1] 156-qubit register partition
+    check(150 + 6 + 6 == 162 and 162 > 156, "150 substrate + 6 ancillas + 2x3 data = 162 > 156 qubits")
+    check(150 + 2 + 6 == 158 and 158 > 156, "even one 150+2+6 lane exceeds 156 qubits")
+    check(12 * 13 == 156 and 156 > 150, "12 patches/lane x 13 lanes = 156 patches > 150 substrate patches")
+    # Companion [1] T-count/depth accounting
+    h2o_total = 11 * 140 + 2 * 142
+    check(h2o_total == 1824, "H2O Table 9 T total is 11*140 + 2*142 = 1,824")
+    check(2 * 140 == 280 and 2 * 190 == 380 and 280 > 140 and 380 > 142, "two rotations at 140-190 T imply 280-380 T/lane, not 140/142")
+    check(17 / 3 < 6 and 6 < 140, "H2's 17 T/run over 3 lanes is ~5.7 T/lane, far below H2O's ~140 T/lane")
+    # Companion [2] Table 2 displayed energy differences (reported as 0.000 nHa)
+    table2 = [
+        (-3.824388548212, -3.82438855, 1.788),
+        (-5.424385376333, -5.42438538, 3.667),
+        (-5.050244959564, -5.05024496, 0.436),
+    ]
+    for computed, reference, expected_nha in table2:
+        diff_nha = (computed - reference) * 1e9
+        check(close(diff_nha, expected_nha, 1e-3), f"Table 2 displayed difference is {expected_nha:.3f} nHa, not 0.000")
+        check(0.4 <= diff_nha < 5.0, "Table 2 difference is nonzero but within Motta's ±5 nHa 8-dp rounding width")
+    # Companion [3] Table 7 N(T) values labelled as zero ordinates t_n
+    def n_zeros(t: float) -> float:
+        return t / (2 * math.pi) * (math.log(t / (2 * math.pi)) - 1) + 7 / 8
+
+    def zero_ordinate(n: float) -> float:
+        t = n
+        for _ in range(50):
+            t -= (n_zeros(t) - n) / (math.log(t / (2 * math.pi)) / (2 * math.pi))
+        return t
+
+    check(close(n_zeros(1e6), 1747145.51, 0.01), "N(10^6) = 1,747,145.51 matches Table 7's 10^6 row")
+    check(close(n_zeros(1e30) / 1e31, 1.054237182, 1e-6), "N(10^30) = 1.0542e31 matches Table 7's 10^30 row")
+    t6 = zero_ordinate(1e6)
+    t30 = zero_ordinate(1e30)
+    check(close(t6, 600269.91, 0.1) and t6 < 1e6, "actual t(10^6) ≈ 600,270 is smaller than Table 7's 1,747,145.51")
+    check(close(t30 / 1e28, 9.829776, 1e-4) and t30 < 1e30, "actual t(10^30) ≈ 9.83e28 is smaller than Table 7's 1.054e31")
+    check(close(n_zeros(1e6) / t6, 2.91, 0.01) and close(n_zeros(1e30) / t30, 107.25, 0.01), "Table 7 is too large by factors 2.91 (10^6) and 107.25 (10^30)")
+    # Companion [1]/notebook H2O state-prep RZ angles
+    for angle, dist in [(-3.0477166614249036, 0.09387599), (-3.0815233439274596, 0.06006931)]:
+        check(close(abs(angle - (-math.pi)), dist, 1e-6), f"rz({angle}) is {dist:.8f} rad from -pi")
+        nearest_clifford = round(angle / (math.pi / 4)) * (math.pi / 4)
+        check(abs(angle - nearest_clifford) > 1e-3, "RZ angle is not a Clifford multiple within 1e-3")
+    # Table 18 ceiling padding and order-≤3 parameter/training-size ratio
+    exact_ceiling = 1 - 0.385089
+    check(close(exact_ceiling, 0.614911, 1e-9) and not close(0.615000, exact_ceiling, 1e-6), "Table 18 prints 0.615000 while exact ceiling is 0.614911")
+    check(close(0.615000 - exact_ceiling, 8.9e-5, 1e-8), "0.615000 overstates the 0.614911 ceiling by 8.9e-5")
+    ratio = 29679 / 14936
+    check(close(ratio, 1.9870782, 1e-6) and ratio < 2.0, "order-≤3 parameters / 10% training rows = 29,679/14,936 = 1.987 < 2")
+
+
 def optional_gb1(path: Path) -> None:
     aa = "ACDEFGHIKLMNPQRSTVWY"
     rows = list(csv.DictReader(path.open(newline="")))
@@ -348,6 +406,7 @@ def main(argv: list[str] | None = None) -> int:
     representation_and_gb1_checks()
     benchmark_checks()
     structural_and_arc_checks()
+    wave3_arithmetic_checks()
     if args.gb1_csv:
         optional_gb1(args.gb1_csv)
     if args.pdb_dir:

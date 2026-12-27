@@ -11,6 +11,7 @@
 | [issues/README.md](../issues/README.md) | Index of itemized issues |
 | [audits/](../audits/) | Detailed per-slice, citation, companion, math, biology, and CogSec reports |
 | [audits/13-wave2-validation-discovery.md](../audits/13-wave2-validation-discovery.md) | Wave-2 independent validation of all 45 issues, candidate red-team triage, and discovery of Issues 046–057 |
+| [audits/14-wave3-validation-discovery.md](../audits/14-wave3-validation-discovery.md) | Wave-3 independent validation of all 57 prior issues, candidate triage, and discovery of Issues 058–072 |
 | [checks/verify_claims.py](../checks/verify_claims.py) | Offline arithmetic and optional public-data checks |
 | [sources/zenodo-22901503/README.md](../sources/zenodo-22901503/README.md) | Source PDF provenance and checksum |
 | [sources/public-data.md](../sources/public-data.md) | Public datasets, checksums, and retrieval notes |

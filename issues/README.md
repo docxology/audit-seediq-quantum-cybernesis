@@ -1,6 +1,6 @@
 # Itemized issues
 
-The numbers are stable identifiers. Issue 001 records the proprietary-method boundary; Issues 002–035 and 037–057 are active substantive findings; Issue 036 is a merged duplicate of 012. **Active register: 3 Critical, 10 Major, 22 Medium, 20 Minor, 1 boundary note; 1 merged duplicate.** See [`VALIDATED_ISSUE_REGISTER.md`](../VALIDATED_ISSUE_REGISTER.md) for normalized counts, status, and evidence.
+The numbers are stable identifiers. Issue 001 records the proprietary-method boundary; Issues 002–035 and 037–072 are active substantive findings; Issue 036 is a merged duplicate of 012. **Active register: 4 Critical, 11 Major, 28 Medium, 27 Minor, 1 boundary note (71 active files); 1 merged duplicate; 72 total issue files.** See [`VALIDATED_ISSUE_REGISTER.md`](../VALIDATED_ISSUE_REGISTER.md) for normalized counts, status, and evidence.
 
 - [001 · Scope of the review and proprietary boundary](001.md) — Scope/boundary note
 - [002 · “Surpassing AlphaFold” attributes a fitted pairwise comparator result to AlphaFold; no AlphaFold evaluation is reported](002.md) — **Critical**
@@ -59,3 +59,18 @@ The numbers are stable identifiers. Issue 001 records the proprietary-method bou
 - [055 · Turing activator–inhibitor example gives trace/determinant and k* without kinetics, Jacobian, diffusion constants, or a source](055.md) — **Minor**
 - [056 · Page-14 plate and Appendix F mislabel a Las Vegas Sphere arena photograph as “ENERGY GRIDS”](056.md) — **Minor**
 - [057 · Table 19 `n_train` uses inconsistent rounding (1% floor vs 80% nearest)](057.md) — **Minor**
+- [058 · Deposited `lab_runs` exhibit is a 21-row LiH-only sweep mislabeled “paper-reported only”](058.md) — **Medium**
+- [059 · Notebook admissibility table marks 3/9 runs PARTIAL while prose claims 22/22 passed all three gates; compile gate is hard-coded](059.md) — **Medium**
+- [060 · “156-qubit chem register” verification confuses classical `bit[156]` with qubits; rendered chemistry QASM has 12 active wires](060.md) — **Medium**
+- [061 · “OpenQASM 3.0 corpus” includes two OPENQASM 2.0 samples and only 18-line excerpts; no QASM deposited](061.md) — **Minor**
+- [062 · Public H₂O QASM contains native `rz(−π+0.0939)`/`rz(−π+0.0601)`, contradicting the companion’s “every RZ at Clifford multiple within ε_SK” rule](062.md) — **Major**
+- [063 · Notebook numerical and transcription errata](063.md) — **Minor**
+- [064 · H100 exact FCI energies cannot be read from the disclosed 156-qubit register](064.md) — **Critical**
+- [065 · Companion [2] “every longer chain beyond exact classical reach” conflicts with its own Table 6 and 10^13 FCI ceiling](065.md) — **Medium**
+- [066 · Companion [3] Table 7 reports count values N(T) as zero ordinates t_n; residual threshold conflict](066.md) — **Medium**
+- [067 · Continuous Newton projection plus shot noise cannot produce twelve-decimal cross-chip identities; FAQ evaluation description inconsistent](067.md) — **Medium**
+- [068 · Companion [1] 156-qubit register partition over-subscribes qubits (150+6+6=162; 12×13 patches vs 150)](068.md) — **Minor**
+- [069 · Companion [2] “First exact hydrogen-chain energies beyond H10” contradicted by published H12 STO-6G FCI](069.md) — **Minor**
+- [070 · p.3 “inadmissible result is never produced” contradicts the paper’s commitment gate](070.md) — **Minor**
+- [071 · “Two things are done with GB1” undercounts later GB1 uses](071.md) — **Minor**
+- [072 · Table 8 adenylate-kinase row presupposes a second state and mislabels hinge/refold as a state property](072.md) — **Minor**
