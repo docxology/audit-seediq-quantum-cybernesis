@@ -231,6 +231,40 @@ def wave3_arithmetic_checks() -> None:
     check(close(ratio, 1.9870782, 1e-6) and ratio < 2.0, "order-≤3 parameters / 10% training rows = 29,679/14,936 = 1.987 < 2")
 
 
+def wave4_arithmetic_checks() -> None:
+    # H30 Hilbert-space dimension C(30, 15)^2
+    h30 = math.comb(30, 15) ** 2
+    check(h30 == 24061445010950400, "H30 dimension C(30,15)^2 = 24,061,445,010,950,400")
+    check(close(math.log10(h30), 16.3813217, 1e-6), "H30 log10 dimension = 16.3813 (~2.406e16)")
+    # Companion [1] Litinski 15-to-1 leading-order arithmetic
+    check(close(35 * 0.75**3, 14.765625), "Litinski 15-to-1 35p^3 at p=0.75 is 14.765625 (>1)")
+    check(close(0.25**15, 9.313225746e-10, 1e-18), "all 15 inputs error-free probability 0.25^15 = 9.313e-10")
+    check(close((0.0135 / 35) ** (1 / 3), 0.0727928251, 1e-9), "p_out=0.0135 implies p_in = (0.0135/35)^(1/3) = 0.072793")
+    check(close((0.0118 / 35) ** (1 / 3), 0.0695992652, 1e-9), "p_out=0.0118 implies p_in = (0.0118/35)^(1/3) = 0.069599")
+    # Companion [1] Table 9 H2O-Fez F_register mean and weighted means
+    lane_mean = 8.4202 / 13
+    check(close(lane_mean, 0.64770769, 1e-8), "Table 9 13 H2O-Fez lanes sum to 8.4202, mean = 0.64770769")
+    check(not close(lane_mean, 0.6643, 1e-2), "Table 9 printed F_register mean 0.6643 contradicts lane mean 0.6477")
+    check(not close(0.620685, 0.6643, 1e-2) and not close(0.638347, 0.6643, 1e-2), "term-weighted 0.620685 and accept-weighted 0.638347 do not reproduce 0.6643")
+    # Companion [1] Table 13 / Eq. (6) Hamiltonian parameters and E(-pi/2)
+    a, b, c = -1.041093, -0.795872, 0.361862
+    check(close(a - c, -1.402955), "Table 13 E(-pi/2) = A - C = -1.402955 Ha")
+    check(not close(a, a - c, 1e-5), "printed Table 17 -1.041 repeats A, not E(-pi/2) = -1.402955")
+    check(close(math.hypot(b, c), 0.8742748, 1e-7), "Table 13 R = sqrt(B^2 + C^2) = 0.8742748 Ha")
+    # Surface-code physical-qubit counts: unrotated d^2+(d-1)^2 and rotated 2d^2-1
+    for d, unrotated, rotated in [(3, 13, 17), (5, 41, 49)]:
+        check(d * d + (d - 1) ** 2 == unrotated, f"unrotated data count d^2+(d-1)^2 = {unrotated} for d={d}")
+        check(2 * d * d - 1 == rotated, f"rotated total 2d^2-1 = {rotated} for d={d}")
+    # Companion [3] Table 2 vs Appendix A QPU-time/cost
+    check(18 * 60 == 1080, "18 min = 1,080 s")
+    check(close(1080 / 31, 34.838709677, 1e-6), "1,080 s / 31 s QPU = 34.84x")
+    check(close(31 * 1.60, 49.60), "31 s at $1.60/QPU-s = $49.60")
+    check(close(1728 / 49.60, 34.838709677, 1e-6), "$1,728 vs $49.60 reproduces the same 34.84x")
+    # Companion [2] Tables 8/9 H10 MRCI+Q values zero-padded to ten decimals
+    check(close(-5.6148600000 - (-5.61485896), -1.04e-6, 1e-9), "H10 cc-pVDZ -5.6148600000 vs -5.61485896 differs by -1.04e-6 Ha")
+    check(close(-5.6533000000 - (-5.65330271), 2.71e-6, 1e-9), "H10 cc-pVTZ -5.6533000000 vs -5.65330271 differs by +2.71e-6 Ha")
+
+
 def optional_gb1(path: Path) -> None:
     aa = "ACDEFGHIKLMNPQRSTVWY"
     rows = list(csv.DictReader(path.open(newline="")))
@@ -407,6 +441,7 @@ def main(argv: list[str] | None = None) -> int:
     benchmark_checks()
     structural_and_arc_checks()
     wave3_arithmetic_checks()
+    wave4_arithmetic_checks()
     if args.gb1_csv:
         optional_gb1(args.gb1_csv)
     if args.pdb_dir:

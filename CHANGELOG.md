@@ -4,6 +4,22 @@ All notable changes to `audit-seediq-quantum-cybernesis` are documented here.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-27
+
+### Added
+
+- Wave-4 independent validation and discovery report (`audits/15-wave4-validation-discovery.md`).
+- 12 validated new issue files (073–084): 7 Medium (073–079) and 5 Minor (080–084).
+- Wave-4 findings covering companion [1]’s inverted Google Willow suppression direction, vetoed-term exclusion vs byte-identical energies, QEC d=5 3-trial headline and d=1 row mixing, Table 9 `F_register` mean misprint, per-fold shot budgets; companion [4] 19,412 opt/s throughput/energy/audit conflict; the public d=3 QASM’s 4 syndrome bits and 9+4 structure; companion [3]’s Hilbert–Pólya arithmetic ladder, invalid P≠NP proof-complexity bridge, Table 2 vs Appendix A QPU-time/cost/scaling contradictions, and non-reproducible Hardy-Z residuals; and companion [36]’s phenomenological She–Leveque fit treated as certified regularity evidence.
+
+### Changed
+
+- Independent re-validation of all 72 prior issue files: no retractions and no severity changes; 18 candidates merged as addenda/corrections, 2 held, and duplicate W4-VAL4-01 folded into the 067 cluster.
+- Wave-4 addenda/corrections applied to existing issues including 002, 004 (Litinski 15-to-1 arithmetic; §13.12 and third four-requirement contradiction), 009, 012, 014, 015, 017, 018 (wall times, cost caps, heaviest-by-T), 021, 022 (zero-padded H10 MRCI+Q), 024 (exact reference-coded min-norm), 026, 027 (SK48 381 non-reset action records), 031, 037, 038, 042, 043, 045, 046, 048, 049 (interaction-variance denominator and Szendro et al. 2013 attribution), 050, 051, 059 (varying thresholds), 062 (RY sign), 063, 064, 065, 066, 067 (Table 17 −1.402955 Ha; “different days” correction), and 068.
+- Dropped the wave-4 PublicData “OCR misread” correction to Issue 049: primary scan of Science 312 p.112 Table 1 confirms TEM-20 32/rank 6 and tenth-row “None” 23/rank 7, and the original 0.12451/0.25729 values reproduce; retracted the false “§22 does not exist” allegation in 063; held W4-COMP1-10 (cache wording), W4-CIT-02 (vendor-site drift), and W4-VAL-03 (Table 4 Ising observation).
+- Active register now 82 severity-counted active issues (4 Critical, 11 Major, 35 Medium, 32 Minor) plus 1 boundary note (83 active files) and 1 merged duplicate (84 files total); 15 detailed reports.
+- README and comprehensive audit updated for the four-wave audit, 84 issue files, 15 detailed reports, and wave-4 top findings.
+
 ## [0.3.0] - 2026-12-27
 
 ### Added

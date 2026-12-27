@@ -1,6 +1,6 @@
 # Itemized issues
 
-The numbers are stable identifiers. Issue 001 records the proprietary-method boundary; Issues 002–035 and 037–072 are active substantive findings; Issue 036 is a merged duplicate of 012. **Active register: 4 Critical, 11 Major, 28 Medium, 27 Minor, 1 boundary note (71 active files); 1 merged duplicate; 72 total issue files.** See [`VALIDATED_ISSUE_REGISTER.md`](../VALIDATED_ISSUE_REGISTER.md) for normalized counts, status, and evidence.
+The numbers are stable identifiers. Issue 001 records the proprietary-method boundary; Issues 002–035 and 037–084 are active substantive findings; Issue 036 is a merged duplicate of 012. **Active register: 4 Critical, 11 Major, 35 Medium, 32 Minor, 1 boundary note (83 active files); 1 merged duplicate; 84 total issue files.** See [`VALIDATED_ISSUE_REGISTER.md`](../VALIDATED_ISSUE_REGISTER.md) for normalized counts, status, and evidence.
 
 - [001 · Scope of the review and proprietary boundary](001.md) — Scope/boundary note
 - [002 · “Surpassing AlphaFold” attributes a fitted pairwise comparator result to AlphaFold; no AlphaFold evaluation is reported](002.md) — **Critical**
@@ -50,7 +50,7 @@ The numbers are stable identifiers. Issue 001 records the proprietary-method bou
 - [046 · Pairwise-ceiling theorem is overgeneralized to “every pairwise method” and “an entire model class”](046.md) — **Medium**
 - [047 · “Governance as engineering dissipative dynamics” inverts companion [1]’s substrate-noise Lindblad/GKSL model](047.md) — **Medium**
 - [048 · Rank-48 “surpasses AlphaEvolve / same benchmark objectives” substitutes a secondary addition-count metric and direct-evaluation baseline](048.md) — **Medium**
-- [049 · Figure 33’s cited β-lactamase 68.4% (and E. coli 33.9%) are not reproducible from the cited primary data; denominator/scale is undisclosed](049.md) — **Medium**
+- [049 · Figure 33’s cited β-lactamase 68.4% (and E. coli 33.9%) are not reproducible from the cited primary data; scale/transform conventions are undisclosed](049.md) — **Medium**
 - [050 · Public Lean 4 package for companion [3] lacks the claimed six closed finals, `gftqc_*` certificates, and 27-theorem table; 404 lines not 427](050.md) — **Medium**
 - [051 · Figure 2D labels the order-≤3 held-out R² bar “Pair · triple · quadruple”](051.md) — **Minor**
 - [052 · Figure 3’s “QUANTUM ADVANTAGE +0.2685 above the pairwise ceiling” mixes a held-out R² with the full-grid mean-completed ceiling](052.md) — **Minor**
@@ -74,3 +74,15 @@ The numbers are stable identifiers. Issue 001 records the proprietary-method bou
 - [070 · p.3 “inadmissible result is never produced” contradicts the paper’s commitment gate](070.md) — **Minor**
 - [071 · “Two things are done with GB1” undercounts later GB1 uses](071.md) — **Minor**
 - [072 · Table 8 adenylate-kinase row presupposes a second state and mislabels hinge/refold as a state property](072.md) — **Minor**
+- [073 · Companion [1] and notebook misstate Google Willow’s below-threshold error suppression direction](073.md) — **Medium**
+- [074 · Companion [1] says vetoed terms are excluded from the committed sum, yet reports byte-identical energies across different accept sets](074.md) — **Medium**
+- [075 · Companion [4] 19,412 opt/s STAC-A2 throughput/energy/audit claims conflict with its own tens-of-seconds commits and 40–156 qubits per pricing instance](075.md) — **Medium**
+- [076 · Companion [1] QEC d=5 headline rests on 3 trials and d=1 row mixes binary `Fgoverned`/“0 errors” into a per-round LER column](076.md) — **Medium**
+- [077 · Public d=3 “surface-code” QASM declares only 4 syndrome bits and a 9+4 structure, inconsistent with a rotated d=3 surface-code patch](077.md) — **Medium**
+- [078 · Companion [3] Hilbert–Pólya phase quantization collapses to an arithmetic ladder, not the zeta zero ordinates](078.md) — **Medium**
+- [079 · Companion [3] P≠NP proof’s all-algorithm proof-complexity bridge is invalid for Resolution/PC/SOS](079.md) — **Medium**
+- [080 · Companion [1] Table 9 H₂O-Fez `F_register` mean is misprinted (0.6643 vs 0.6477)](080.md) — **Minor**
+- [081 · Companion [1] per-fold shot budgets are inconsistent with its published run totals by 3–6×](081.md) — **Minor**
+- [082 · Companion [3] Table 2 vs Appendix A QPU-time/cost, processor-count, and linear-scaling inconsistencies](082.md) — **Minor**
+- [083 · Companion [3] Tables 5/6 Hardy-Z residuals are not reproducible from printed ordinates (and frontier residuals are display-incompatible)](083.md) — **Minor**
+- [084 · Companion [36] §8.1 treats phenomenological She–Leveque multifractal model as certified regularity evidence and misstates singularity implication](084.md) — **Minor**
