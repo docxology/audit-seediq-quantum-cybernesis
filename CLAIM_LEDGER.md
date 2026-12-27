@@ -1,0 +1,65 @@
+# Claim ledger — how every claim was analyzed
+
+This is the coverage/index ledger for the complete claim inventory. The full row-level tables (claim ID, page/section, quotation/paraphrase, evidence offered, evidence type, sufficiency verdict, notes) live in the 12 reports under [`audits/`](audits/). This ledger maps page ranges, row counts, and the issues they feed.
+
+**Totals:** 65 printed pages covered; 617 claim-row entries across 12 reports (some rows are cross-referenced or repeated across slices, references, companion, math, biology, and CogSec reports; this is not a unique-claim count). No page is unassigned.
+
+## 1. Report-level coverage
+
+| Report | Pages / slice | Claim-row entries | Key issue links |
+|---|---:|---:|---|
+| [01-claims-pages-01-09.md](audits/01-claims-pages-01-09.md) | 1–9 | 67 | 002, 005, 006, 007, 008, 010 |
+| [02-claims-pages-10-17.md](audits/02-claims-pages-10-17.md) | 10–17 | 90 | 002, 006, 009, 015, 016, 029, 033, 035 |
+| [03-claims-pages-18-24.md](audits/03-claims-pages-18-24.md) | 18–24 | 54 | 006, 009, 011, 012, 013, 027, 028 |
+| [04-claims-pages-25-35.md](audits/04-claims-pages-25-35.md) | 25–35 | 53 | 003, 005, 013, 015, 020, 021, 023 |
+| [05-claims-pages-36-49.md](audits/05-claims-pages-36-49.md) | 36–49 | 53 | 003, 006, 007, 008, 009, 010, 018, 019, 021, 022, 024 |
+| [06-claims-pages-50-65.md](audits/06-claims-pages-50-65.md) | 50–65 | 63 | 004, 006, 012, 014, 018, 019, 020, 021, 022, 026, 035–040, 044, 045 |
+| [07-references-001-021.md](audits/07-references-001-021.md) | References [1]–[21] + uses | 46 | 005, 014, 015, 016, 038, 039, 043 |
+| [08-references-022-043.md](audits/08-references-022-043.md) | References [22]–[43] + uses | 28 | 002, 010, 016, 018, 027, 028, 038, 043 |
+| [09-companion-dependencies.md](audits/09-companion-dependencies.md) | [1],[2],[3],[4],[36],[38],[40] | 25 | 004, 010, 012, 013, 014, 018, 023, 028 |
+| [10-math-verification.md](audits/10-math-verification.md) | Independent formulas/statistics | 44 | 005, 006, 007, 015, 019, 020, 024, 025, 034, 037 |
+| [11-biology-verification.md](audits/11-biology-verification.md) | PDB/GB1/biology | 47 | 007, 008, 009, 024, 025, 026, 032 |
+| [12-cogsec-architecture-provenance.md](audits/12-cogsec-architecture-provenance.md) | Architecture/security/provenance | 47 | 004, 016, 017, 021, 023, 027, 029, 030, 041, 042, 043 |
+
+## 2. Page-by-page map
+
+| Pages | Content | Detailed claim inventory | Disposition / key issues |
+|---|---|---|---|
+| 1 | Title, abstract, subtitle | [01](audits/01-claims-pages-01-09.md) | Headline claims overstated: 002, 003, 034, 043, 045 |
+| 2–5 | Introduction, architecture summary, Table 1 | [01](audits/01-claims-pages-01-09.md) | 002–005, 015, 033, 034 |
+| 6–9 | Fig. 1, Table 2, Fig. 2, GB1/KaiB summary | [01](audits/01-claims-pages-01-09.md) | 002, 006, 007, 008, 010, 022 |
+| 10–12 | Benchmarks, scoring, KaiB/AdK/GB1 protocol, math suite | [02](audits/02-claims-pages-10-17.md) | 002, 006, 009, 015, 029, 033, 035 |
+| 12–17 | Seed IQ/AMAC, zero-comm, recursive updating, Table 3, Figs. 5–9 | [02](audits/02-claims-pages-10-17.md) | 006, 015, 016, 029, 032, 043 |
+| 18 | Fig. 10, Table 4, learning setup | [03](audits/03-claims-pages-18-24.md) | 006, 009, 012, 035, 036 |
+| 19 | Fig. 11, SK48 timing/stall claims | [03](audits/03-claims-pages-18-24.md) | 006, 010, 022, 027 |
+| 20–21 | ARC-AGI-3, Fig. 12, Table 5 | [03](audits/03-claims-pages-18-24.md) | 011, 027, 034 |
+| 21–22 | §3.7–3.8, Navier–Stokes, Fig. 13 | [03](audits/03-claims-pages-18-24.md) | 014 |
+| 22–23 | §3.9 Yang–Mills, Fig. 14 | [03](audits/03-claims-pages-18-24.md) | 013 |
+| 23–24 | §3.10 FeMoCo, Fig. 15, §4 opening | [03](audits/03-claims-pages-18-24.md) | 028, 015 |
+| 25–28 | AlphaEvolve benchmarks, LABS, Ruzsa, discrepancy, search/proof | [04](audits/04-claims-pages-25-35.md) | 005, 015, 020, 034 |
+| 29–35 | §5 GFTQC, Figs. 20–26, Tables 7–8 | [04](audits/04-claims-pages-25-35.md) | 003, 004, 010, 018, 023 |
+| 36–39 | §6.1, KaiB blind/ground-state | [05](audits/05-claims-pages-36-49.md) | 008, 022, 032 |
+| 39–42 | AdK, severity ladder, GB1 ceiling/prediction | [05](audits/05-claims-pages-36-49.md) | 006, 009, 022, 026 |
+| 42–44 | Synthetic fold, inverse design | [05](audits/05-claims-pages-36-49.md) | 007, 019 |
+| 45–49 | Resources, Tables 10–12, detailed results, protocol | [05](audits/05-claims-pages-36-49.md) | 010, 018, 021, 024 |
+| 50–55 | Cybernetics, SeedLock, Turing example, §18 | [06](audits/06-claims-pages-50-65.md) | 016, 017, 035, 045 |
+| 56–59 | Conclusion, scope, FAQ | [06](audits/06-claims-pages-50-65.md) | 002–006, 017, 018, 021–024, 030 |
+| 59–63 | Appendices A–F, Tables 15–22 | [06](audits/06-claims-pages-50-65.md) | 008, 009, 022, 026, 037, 040, 044 |
+| 64–65 | References | [06](audits/06-claims-pages-50-65.md), [07](audits/07-references-001-021.md), [08](audits/08-references-022-043.md) | 038–040, 043 |
+
+Every substantive claim in each range is tabulated in the linked report; claim-ID schemes are local to each report.
+
+## 3. How to read a claim row
+
+Each report's claim table uses the same evidence model:
+
+- `[OBSERVED]` — directly in the audited PDF or a retrieved primary record/dataset.
+- `[DERIVED]` — independent calculation or logical consequence.
+- `[INFERENCE]` — calibrated judgment.
+- `[UNVERIFIED]` — depends on unavailable material/withheld mechanism; not treated as false.
+
+Sufficiency verdicts: `supported`, `partial`, `overclaim`, `underclaim`, `unsupported`, `contradicted`, `unverified`. Severity in the itemized issues follows [METHODOLOGY.md](METHODOLOGY.md).
+
+## 4. Issue ownership and deduplication
+
+Each issue file carries its source audit IDs. Several audit findings map to one issue or vice versa (e.g., beat-the-average appears in A01, A04, A07, A10; mean-fill in A01, A02, A05, A06, A10, A11; KaiB in A01, A02, A06, A11). The [VALIDATED_ISSUE_REGISTER.md](VALIDATED_ISSUE_REGISTER.md) is the normalized, deduplicated severity table; the per-report tables retain raw cross-references.

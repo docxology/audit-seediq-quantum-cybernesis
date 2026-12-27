@@ -1,0 +1,345 @@
+#!/usr/bin/env python3
+"""Offline verification of arithmetic and public-data checks for the Quantum Cybernesis audit.
+
+Default run uses Python's standard library only and requires no network access.
+Optional flags verify checks that need public source data (not redistributed here):
+  --gb1-csv PATH   four_mutations_full_data.csv from FLIP / Wu et al. (2016)
+  --pdb-dir DIR    directory containing 2QKE.pdb, 5JYT.pdb, 4AKE.pdb, 1AKE.pdb, ...
+  --arc-json PATH  public ARC Prize scorecard JSON for record 29cc8510-...
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import itertools
+import json
+import math
+import sys
+from pathlib import Path
+
+
+def check(condition: bool, message: str) -> None:
+    if not condition:
+        raise AssertionError(message)
+    print(f"PASS  {message}")
+
+
+def close(a: float, b: float, tol: float = 1e-9) -> bool:
+    return abs(a - b) <= tol
+
+
+def discrepancy_checks() -> None:
+    witness = [1, -1, -1, 1, -1, 1, 1, -1, -1, 1, 1]
+    check(len(witness) == 11, "C=1 witness length is 11")
+    max_abs = 0
+    for d in range(1, len(witness) + 1):
+        s = 0
+        for k in range(d, len(witness) + 1, d):
+            s += witness[k - 1]
+            max_abs = max(max_abs, abs(s))
+    check(max_abs <= 1, "C=1 witness has all homogeneous AP partial sums within 1")
+    # Exact exhaustive search for length 12 with C=1 (small finite check)
+    valid_nodes = 0
+    solutions_12 = 0
+
+    def extend(seq: list[int]) -> None:
+        nonlocal valid_nodes, solutions_12
+        n = len(seq) + 1
+        for value in (1, -1):
+            s2 = seq + [value]
+            ok = True
+            for d in range(1, n + 1):
+                if n % d == 0:
+                    if abs(sum(s2[d - 1:n:d])) > 1:
+                        ok = False
+                        break
+            if ok:
+                valid_nodes += 1
+                if n == 12:
+                    solutions_12 += 1
+                elif n < 12:
+                    extend(s2)
+
+    extend([])
+    check(solutions_12 == 0, "no length-12 ±1 sequence has discrepancy ≤ 1")
+    check(valid_nodes == 32, "32 nonempty admissible prefixes exist through length 12 (root + 32 = 33 states)")
+
+
+def representation_and_gb1_checks() -> None:
+    counts = [math.comb(4, k) * 19**k for k in range(5)]
+    check(counts == [1, 76, 2166, 27436, 130321], "GB1 interaction basis dimensions are exact")
+    check(sum(counts) == 160000, "GB1 complete grid has 160,000 entries")
+    check(sum(counts[:3]) == 2243 and sum(counts[3:]) == 157757, "order ≤2 vs ≥3 dimension split is exact")
+    check(sum(counts[:4]) == 29679, "order ≤3 parameter count is 29,679")
+    raw = [0.185603, 0.429308, 0.308366, 0.076723]
+    check(close(sum(raw), 1.0, 1e-9), "raw-fitness order 1–4 fractions sum to 1")
+    check(close(raw[2] + raw[3], 0.385089, 1e-9), "order ≥3 raw variance fraction is 0.385089")
+    check(close(1 - (raw[2] + raw[3]), 0.614911, 1e-9), "mean-completed grid pairwise ceiling is 0.614911")
+    box = [0.472441, 0.266872, 0.116495, 0.144191]
+    check(close(sum(box), 1.0, 2e-6), "Box–Cox order 1–4 fractions sum to 1 within printed rounding")
+    nonadd = sum(box[1:])
+    check(close((box[2] + box[3]) / nonadd, 0.494138, 2e-6), "Box–Cox ≥3 share of non-additive variance is 0.494138 within rounding")
+    check(close(0.883546 - 0.614285, 0.269261, 1e-9), "Table 18 gain is exact")
+    check(close(1 - (1 - 0.883546) / (1 - 0.614285), 0.698083, 1e-5), "pairwise residual reduction is 69.8%")
+    n_vals = [1493, 2987, 7468, 14936, 37340, 74680, 119489]
+    check(all(abs(n - f * 149361) < 1.0 for n, f in zip(n_vals, [0.01, 0.02, 0.05, 0.10, 0.25, 0.50, 0.80])), "Table 19 training counts match fractions of 149,361 within one row (floor/round)")
+    # General counterexample to the claim that mean-filling can only lower higher-order share.
+    # 2x2 grid; one observed triple (1,1,0) has mean 2/3. Mean fill gives nonzero interaction;
+    # true completion (1,1)=0 is additive with zero interaction variance.
+    def interaction_share(a: float, b: float, c: float, d: float) -> float:
+        g = [a, b, c, d]
+        m = sum(g) / 4
+        cent = [x - m for x in g]
+        # 2x2 interaction component: (+1,-1,-1,+1) contrast, value ±(a-b-c+d)/4
+        inter = (cent[0] - cent[1] - cent[2] + cent[3]) / 4
+        var_inter = inter * inter
+        var_total_excl_mean = sum(x * x for x in cent) / 4
+        return var_inter / var_total_excl_mean if var_total_excl_mean else 0.0
+
+    mean_fill = interaction_share(1, 1, 0, 2 / 3)
+    true_comp = interaction_share(1, 1, 0, 0)
+    check(mean_fill > 0 and close(true_comp, 0.0), "2x2 counterexample: mean filling can inflate interaction variance vs a true completion")
+
+
+def benchmark_checks() -> None:
+    # Beat-the-average bounds from Bellec & Fritz (arXiv:2412.15179)
+    lower, upper = 0.400695, 0.417
+    claimed = 0.40070
+    check(lower < claimed < upper, "0.40070 lies strictly inside the published bounds [0.400695, 0.417]")
+    check(not close(claimed, lower, 1e-8), "0.40070 is not equal to the 0.400695 lower bound")
+    # Ruzsa / AlphaEvolve Problem 6.44 arithmetic
+    raw_ratio = math.log(807667) / math.log(93803)
+    check(close(raw_ratio, 1.188048040059, 1e-9), "log(807667)/log(93803) = 1.188048040059")
+    max_u = 1040200
+    c644 = 1 + math.log(807667 / 93803) / math.log(2 * max_u + 1)
+    check(close(c644, 1.147988896509, 1e-9), "AlphaEvolve U1 Problem 6.44 bound is 1.147988896509, not 1.188048")
+    check(2 * max_u + 1 == 2080401 and 2080401 > 2003, "2*max(U)+1 is a maximum-element bound, not a 2,000-element set cap")
+    log10_p = 100 * math.log10(2003)
+    check(close(log10_p, 330.168094929, 1e-6), "|P_100| = 2003^100 has log10 ≈ 330.168 (~1.47e330)")
+    check(close(log10_p - math.log10(2003), 326.866413980, 1e-6), "cardinality growth vs base is ~326.87 orders (rounds to 327)")
+    # Matrix multiplication / discrepancy / LABS arithmetic
+    check(close((1264 - 404) / 1264, 0.6803797468, 1e-6), "404 vs 1264 additions is a 68.04% reduction")
+    check(close((520 - 380) / 380, 0.3684210526, 1e-6), "520 vs 380 discrepancy length is +36.84%")
+    check(4096 == 16**3 and 112 == 48 + 48 + 16, "4,096 tensor entries and 112 linear forms decompose structurally")
+    check(close(49 / 6, 8.1666667, 1e-3) and close(121 / 10, 12.1) and close(169 / 12, 14.0833333, 1e-3), "Barker merit factors 7/11/13 match")
+
+
+def structural_and_arc_checks() -> None:
+    # Figure 14 is exactly the closed-form lattice dispersion
+    paper_vals = [4.361494235, 4.380230977, 4.384925207, 4.386099394, 4.386392979, 4.386466378, 4.386484728, 4.386489316]
+    calc = [2 * L * L * (1 - math.cos(2 * math.pi / (3 * L))) for L in (8, 16, 32, 64, 128, 256, 512, 1024)]
+    check(all(abs(a - b) < 5e-9 for a, b in zip(paper_vals, calc)), "Figure 14's eight 'computed' gaps equal 2L²(1-cos(2π/(3L)))")
+    limit = (2 * math.pi / 3) ** 2
+    check(close(limit, 4.3864908449286, 1e-9), "Yang–Mills limit is (2π/3)² = 4.386490845")
+    check(close(limit / 2, 2.1932454224643, 1e-9), "'uniform floor' 2.193245 is exactly half the limit")
+    check(close(limit - paper_vals[-1], 1.529e-6, 2e-9), "final gap difference is 1.529e-6 to printed precision")
+    x = [0.923, -0.027, -0.138, -0.171, -0.218, -0.229]
+    y = [36.66, 21.06, 20.91, 21.04, 21.15, 21.45]
+
+    def pearson(a: list[float], b: list[float]) -> float:
+        ma, mb = sum(a) / len(a), sum(b) / len(b)
+        num = sum((i - ma) * (j - mb) for i, j in zip(a, b))
+        den = math.sqrt(sum((i - ma) ** 2 for i in a) * sum((j - mb) ** 2 for j in b))
+        return num / den
+
+    check(close(pearson(x, y), 0.983739549717, 1e-9), "Table 22 all-six Pearson r = 0.98373955")
+    check(pearson(x[1:], y[1:]) < -0.5, "Table 22 closed-only r is negative (~-0.55), showing single-open-structure leverage")
+    # Table 12 scaling
+    anchor_lanes, q_lo, q_hi, anchor_inj = 21, 68.0, 84.0, 1476
+    rows = [42, 70, 13, 308, 5, 52]
+    check(sum(rows) == 490, "Table 12 lane total is 490")
+    check(round(sum(rows) * anchor_inj / anchor_lanes) == 34440, "Table 12 T-injection total is 34,440")
+    check(close(sum(rows) * q_lo / anchor_lanes, 1586.6666667, 1e-6) and close(sum(rows) * q_hi / anchor_lanes, 1960.0, 1e-6), "Table 12 QPU seconds scale 1,586.67–1,960")
+    check(close(1586.6666667 * 1.6, 2538.6667, 1e-3) and close(1960 * 1.6, 3136.0, 1e-9), "Table 12 cost at $1.60/QPU-s is $2,538.67–$3,136")
+    # AlphaFold resource arithmetic
+    check(256 * (10 + 3 + 5 + 2) * 24 == 122880, "AlphaFold 3 256 A100 × 20 days = 122,880 A100-hours")
+    check(close(62 / 60, 1.0333333, 1e-4) and close(2547 / 60, 42.45, 1e-9), "AF3 62–2,547 s = 1.03–42.45 A100-min")
+    # Rounding/consistency
+    check(close(-3.141009 - (-13.991065), 10.850056, 1e-9), "Fig 30 displayed energies give gap 10.850056 (paper prints 10.850055)")
+    check(close(0.690649 - 0.000831, 0.689818, 1e-9), "Table 15 KaiB gap λ2−λ1 = 0.689818")
+    check(close(0.5025635 / (0.5025635 + 0.0141839), 0.972551579, 1e-6), "NS attribution share = 97.255%")
+    check(close(17135 / 6921, 2.475798295, 1e-6), "ARC human-baseline/action ratio = 2.4758× (~2.5×)")
+    check(close((112.35 * 183 - 168 * 115) / 15, 82.67, 1e-2), "ARC mean 112.35 leaves 15 sub-115 levels averaging ~82.67")
+
+
+def optional_gb1(path: Path) -> None:
+    aa = "ACDEFGHIKLMNPQRSTVWY"
+    rows = list(csv.DictReader(path.open(newline="")))
+    check(len(rows) == 149361, "GB1 CSV has 149,361 measured variants")
+    vals = []
+    seen = set()
+    for row in rows:
+        v = row["Variants"]
+        if len(v) != 4 or any(c not in aa for c in v):
+            raise AssertionError(f"unexpected variant {v!r}")
+        seen.add(v)
+        vals.append(float(row["Fitness"]))
+    check(len(seen) == 149361, "GB1 variants are unique")
+    missing = 160000 - 149361
+    check(missing == 10639 and close(100 * missing / 160000, 6.649375, 1e-6), "GB1 missing count is 10,639 (6.65%)")
+    zeros = sum(1 for x in vals if x == 0.0)
+    check(zeros == 29477, "GB1 has 29,477 exact-zero fitness rows (19.73% of measured; 18.42% of full 160k grid); Box–Cox is undefined at zero")
+    mean_obs = sum(vals) / len(vals)
+    check(close(mean_obs, 0.08050968517384409, 1e-12), "GB1 observed mean is 0.08050968517")
+    check(close(max(vals), 8.76196565571, 1e-12), "FWAA is measured maximum 8.76196565571")
+    fw = next(r for r in rows if r["Variants"] == "FWAA")
+    wt = next(r for r in rows if r["Variants"] == "VDGV")
+    check(close(float(fw["Fitness"]) / float(wt["Fitness"]), 8.76196565571, 1e-12), "FWAA/wild type ratio is 8.76196565571×")
+    try:
+        import numpy as np
+    except Exception:  # pragma: no cover
+        print("SKIP  optional full ANOVA/Box–Cox recomputation needs numpy")
+        return
+    G = np.full((20, 20, 20, 20), np.nan, dtype=float)
+    for row in rows:
+        idx = tuple(aa.index(c) for c in row["Variants"])
+        G[idx] = float(row["Fitness"])
+    obs = ~np.isnan(G)
+    check(obs.sum() == 149361, "numpy grid observed count matches")
+    C = np.where(obs, G, mean_obs)
+
+    def anova_fracs(M: np.ndarray, order_groups: bool = True):
+        comps = {}
+        for mask in range(16):
+            X = M.copy()
+            for d in range(4):
+                if not (mask >> d) & 1:
+                    X = X.mean(axis=d, keepdims=True)
+            for d in range(4):
+                if (mask >> d) & 1:
+                    X = X - X.mean(axis=d, keepdims=True)
+            comps[mask] = X
+        total = sum(float(np.mean(comps[m] ** 2)) for m in range(16) if m != 0)
+        fracs = [sum(float(np.mean(comps[m] ** 2)) for m in range(16) if bin(m).count("1") == k) / total for k in range(1, 5)]
+        return fracs, total
+
+    fracs, total = anova_fracs(C)
+    check(all(close(a, b, 1e-5) for a, b in zip(fracs, [0.185603, 0.429308, 0.308366, 0.076723])), "raw GB1 variance fractions reproduce Table 17/§11")
+    check(close(fracs[2] + fracs[3], 0.385089, 1e-5) and close(1 - (fracs[2] + fracs[3]), 0.614911, 1e-5), "mean-filled higher-order share and ceiling reproduce")
+    # Box-Cox lambda=-0.5 with undisclosed +0.01 shift reproduces Table 17 exactly
+    T = (C + 0.01) ** -0.5
+    bfracs, btotal = anova_fracs(T)
+    check(all(close(a, b, 1e-5) for a, b in zip(bfracs, [0.472441, 0.266872, 0.116495, 0.144191])), "Box–Cox λ=-0.5 reproduces Table 17 only with an undisclosed +0.01 shift")
+    # A constant offset on missing cells lowers the order≥3 share, refuting 'lower bound'
+    A = C.copy()
+    A[obs == False] = mean_obs + 1.0  # noqa: E712
+    cfracs, _ = anova_fracs(A)
+    check(cfracs[2] + cfracs[3] < 0.385089, "constant completion on missing cells lowers order≥3 share (mean-fill not a general lower bound)")
+    print(f"INFO  GB1 raw order≥3 share={fracs[2]+fracs[3]:.6f}; with +1 missing-cell offset={cfracs[2]+cfracs[3]:.6f}")
+
+
+def optional_pdb(dirpath: Path) -> None:
+    aa3 = {"ALA": "A", "ARG": "R", "ASN": "N", "ASP": "D", "CYS": "C", "GLN": "Q", "GLU": "E", "GLY": "G", "HIS": "H", "ILE": "I", "LEU": "L", "LYS": "K", "MET": "M", "PHE": "F", "PRO": "P", "SER": "S", "THR": "T", "TRP": "W", "TYR": "Y", "VAL": "V"}
+
+    def first_model_ca(path: Path, chain: str = "A"):
+        models = []
+        cur = []
+        for line in path.read_text(errors="replace").splitlines():
+            if line.startswith("MODEL"):
+                if cur:
+                    models.append(cur)
+                    cur = []
+            elif line.startswith("ENDMDL"):
+                if cur:
+                    models.append(cur)
+                    cur = []
+            elif line.startswith("ATOM") and line[12:16].strip() == "CA" and line[21] == chain and line[17:20].strip() in aa3 and line[16] in (" ", "A"):
+                cur.append((int(line[22:26]), aa3[line[17:20].strip()], (float(line[30:38]), float(line[38:46]), float(line[46:54]))))
+        if cur:
+            models.append(cur)
+        return models
+
+    import numpy as np
+    m2 = first_model_ca(dirpath / "2QKE.pdb")
+    m5 = first_model_ca(dirpath / "5JYT.pdb")
+    check(len(m2) == 1 and len(m5) == 20, "2QKE is one crystal model; 5JYT has 20 NMR models")
+    # 2QKE has six chains; check chain count via lines
+    chains = sorted({line[21] for line in (dirpath / "2QKE.pdb").read_text(errors="replace").splitlines() if line.startswith("ATOM") and line[12:16].strip() == "CA"})
+    check(chains == ["A", "B", "C", "D", "E", "F"], "2QKE has six chains A–F")
+    a, b = m2[0], m5[0]
+    sa = "".join(x[1] for x in a)
+    sb = "".join(x[1] for x in b)
+    check(sa == "MAPLRKTYVLKLYVAGNTPNSVRALKTLNNILEKEFKGVYALKVIDVLKNPQLAEEDKILATPTLAKVLPPPVRRIIGDLSNREKVLIGLDLLYEEIG", "2QKE chain A sequence matches")
+    check(sb.endswith("DYKDDDDK"), "5JYT carries a C-terminal DYKDDDDK expression tag")
+    core = sb[:-8]
+    check(len(sa) == len(core) == 98 and sum(x == y for x, y in zip(sa, core)) == 93, "2QKE/5JYT core has 98 aligned Cα and 93/98 = 94.9% identity")
+    five_jyt = (dirpath / "5JYT.pdb").read_text(errors="replace")
+    muts = [line for line in five_jyt.splitlines() if line.startswith("SEQADV") and "ENGINEERED MUTATION" in line]
+    check(len(muts) == 5, "5JYT has five engineered mutations vs UniProt KaiB")
+
+    def kabsch_rmse(P, Q):
+        P = np.asarray(P, dtype=float)
+        Q = np.asarray(Q, dtype=float)
+        Pc = P - P.mean(0)
+        Qc = Q - Q.mean(0)
+        H = Qc.T @ Pc
+        U, S, Vt = np.linalg.svd(H)
+        d = np.linalg.det(U @ Vt)
+        D = np.diag([1.0, 1.0, 1.0 if d > 0 else -1.0])
+        R = U @ D @ Vt
+        diff = Pc - Qc @ R
+        return math.sqrt(float((diff * diff).sum() / len(P)))
+
+    rmsd = kabsch_rmse([x[2] for x in a], [x[2] for x in b[:98]])
+    check(close(rmsd, 9.21045, 1e-3), "2QKE A vs 5JYT model 1 core98 Kabsch RMSD = 9.210 Å")
+    check(close(kabsch_rmse([x[2] for x in a[:97]], [x[2] for x in b[:97]]), 9.01008, 1e-3), "97-residue subset gives 9.010 Å (alignment sensitivity)")
+    check(close(kabsch_rmse([x[2] for x in a[:94]], [x[2] for x in b[:94]]), 8.57469, 1e-3), "94-residue subset gives 8.575 Å (alignment sensitivity)")
+    # AdK 4AKE vs 1AKE
+    a4 = first_model_ca(dirpath / "4AKE.pdb")[0]
+    a1 = first_model_ca(dirpath / "1AKE.pdb")[0]
+    check(len(a4) == len(a1) == 214, "AdK 4AKE and 1AKE have 214 Cα residues")
+    check(close(kabsch_rmse([x[2] for x in a4], [x[2] for x in a1]), 7.1307, 1e-3), "AdK 4AKE/1AKE Cα RMSD = 7.131 Å")
+    print("INFO  PDB optional checks passed; mutation SEQADV rows:", len(muts))
+
+
+def optional_arc(path: Path) -> None:
+    d = json.loads(path.read_text())
+    check(d["score"] == 100 and d["total_environments"] == d["total_environments_completed"] == 25, "ARC scorecard: 100% and 25/25 environments")
+    check(d["total_levels"] == d["total_levels_completed"] == 183 and d["total_actions"] == 6921, "ARC scorecard: 183/183 levels, 6,921 actions")
+    envs = d["environments"]
+    check(len(envs) == 25 and all(len(e.get("runs", [])) == 1 for e in envs), "ARC scorecard has one run per environment")
+    scores, actions, baseline, n115, total_levels, total_actions, resets = [], 0, 0, 0, 0, 0, 0
+    for e in envs:
+        r = e["runs"][0]
+        scores.extend(r["level_scores"])
+        n115 += sum(1 for x in r["level_scores"] if abs(x - 115) < 1e-9)
+        baseline += sum(r["level_baseline_actions"])
+        total_levels += r["levels_completed"]
+        total_actions += r["actions"]
+        resets += r["resets"]
+    check(n115 == 168 and close(sum(scores) / len(scores), 112.34742094, 1e-6), "ARC: 168 levels at 115; mean 112.3474 (~112.35)")
+    check(baseline == 17135 and total_levels == 183 and total_actions == 6921 and resets == 0, "ARC sums match scorecard claims")
+    final = {"dc22": (6, 422), "sk48": (8, 377), "s5i5": (8, 270), "m0r0": (6, 223), "lf52": (10, 716)}
+    got = {}
+    for e in envs:
+        key = e["id"].split("-")[0]
+        if key in final:
+            got[key] = (e["levels_completed"], e["actions"])
+    check(got == final and sum(v[0] for v in got.values()) == 38 and sum(v[1] for v in got.values()) == 2008, "ARC final-five rows/sums match Table 5")
+    below = [(e["id"], i + 1, r["level_scores"][i]) for e in envs for r in e["runs"] for i in range(len(r["level_scores"])) if r["level_scores"][i] < 100]
+    check(len(below) == 7, "ARC has 7/183 levels below the human baseline (unqualified 'exceeded' omits them)")
+    print("INFO  ARC records with sub-100 level scores:", below)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--gb1-csv", type=Path)
+    ap.add_argument("--pdb-dir", type=Path)
+    ap.add_argument("--arc-json", type=Path)
+    args = ap.parse_args(argv)
+    discrepancy_checks()
+    representation_and_gb1_checks()
+    benchmark_checks()
+    structural_and_arc_checks()
+    if args.gb1_csv:
+        optional_gb1(args.gb1_csv)
+    if args.pdb_dir:
+        optional_pdb(args.pdb_dir)
+    if args.arc_json:
+        optional_arc(args.arc_json)
+    print("ALL CHECKS PASSED")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

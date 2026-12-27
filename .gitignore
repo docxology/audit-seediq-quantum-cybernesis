@@ -1,0 +1,16 @@
+# Third-party PDFs and derivative extractions (all rights reserved; keep local only)
+*.pdf
+*.layout.txt
+*.flow.txt
+sources/**/pdf/
+sources/**/pages/
+sources/**/text/
+
+# Local scratch, caches, environments
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+__pycache__/
+*.pyc
+.venv/
+output/

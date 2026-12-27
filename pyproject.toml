@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audit-seediq-quantum-cybernesis"
+version = "0.1.0"
+description = "Private CogSecSkills audit of Holt and Ovseyenko, Quantum Cybernesis (Zenodo 22901503)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "CC-BY-4.0 (notes and documentation); MIT (checks/)" }
+authors = [
+  { name = "Daniel Ari Friedman", email = "daniel@activeinference.institute" },
+]
+keywords = ["audit", "cogsecskills", "quantum cybernesis", "seed iq", "reproducibility"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,66 @@
+{
+  "id": 22901503,
+  "doi": "10.5281/zenodo.22901503",
+  "metadata": {
+    "title": "Quantum Cybernesis: Seed IQ-Enabled Higher-Order Intelligence - An Intelligence That Recognizes the Limits of Its Own Representation, Reforms It, Computes Beyond Classical Reach with Quantum, and Continues Discovering From the Result Recursively - Surpassing AlphaFold, AlphaEvolve, and Dream-RSI Across Molecular Biology and Mathematics",
+    "creators": [
+      {
+        "name": "Holt, Denise",
+        "affiliation": "AIX Global",
+        "orcid": "0009-0005-1588-1968"
+      },
+      {
+        "name": "Ovseyenko, Denis",
+        "affiliation": "AIX Global",
+        "orcid": "0009-0004-2853-9961"
+      }
+    ],
+    "publication_date": "2026-09-22",
+    "license": null,
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.20585365",
+        "relation": "references",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.22134167",
+        "relation": "references",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.22179463",
+        "relation": "references",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.22236207",
+        "relation": "references",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.22776953",
+        "relation": "references",
+        "resource_type": "publication-preprint",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "https://arcprize.org/scorecards/29cc8510-ad14-4966-919d-44b8b76d4e11",
+        "relation": "references",
+        "resource_type": "publication-milestone",
+        "scheme": "url"
+      }
+    ]
+  },
+  "files": [
+    {
+      "key": "Quantum Cybernesis - Seed IQ-Enabled Higher-Order Intelligence_v1.pdf",
+      "size": 17838388,
+      "checksum": "md5:8c4d559012ec0d2ce721c14c4e415bc8"
+    }
+  ]
+}

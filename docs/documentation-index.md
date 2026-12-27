@@ -1,0 +1,17 @@
+# Documentation index
+
+| Document | Purpose |
+| --- | --- |
+| [README.md](../README.md) | Repository front door and scope |
+| [AGENTS.md](../AGENTS.md) | Contributor and agent rules |
+| [METHODOLOGY.md](../METHODOLOGY.md) | Evidence labels, CogSecSkills methods, severity rubric |
+| [VALIDATED_ISSUE_REGISTER.md](../VALIDATED_ISSUE_REGISTER.md) | Normalized triaged issues |
+| [COMPREHENSIVE_AUDIT.md](../COMPREHENSIVE_AUDIT.md) | Synthesis and headline findings |
+| [CLAIM_LEDGER.md](../CLAIM_LEDGER.md) | Claim coverage by page and audit report |
+| [issues/README.md](../issues/README.md) | Index of itemized issues |
+| [audits/](../audits/) | Detailed per-slice, citation, companion, math, biology, and CogSec reports |
+| [checks/verify_claims.py](../checks/verify_claims.py) | Offline arithmetic and optional public-data checks |
+| [sources/zenodo-22901503/README.md](../sources/zenodo-22901503/README.md) | Source PDF provenance and checksum |
+| [sources/public-data.md](../sources/public-data.md) | Public datasets, checksums, and retrieval notes |
+| [docs/README.md](README.md) | Documentation front door |
+| [docs/verification.md](verification.md) | Exact verification commands and limits |
