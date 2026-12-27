@@ -10,6 +10,7 @@
 | [CLAIM_LEDGER.md](../CLAIM_LEDGER.md) | Claim coverage by page and audit report |
 | [issues/README.md](../issues/README.md) | Index of itemized issues |
 | [audits/](../audits/) | Detailed per-slice, citation, companion, math, biology, and CogSec reports |
+| [audits/13-wave2-validation-discovery.md](../audits/13-wave2-validation-discovery.md) | Wave-2 independent validation of all 45 issues, candidate red-team triage, and discovery of Issues 046–057 |
 | [checks/verify_claims.py](../checks/verify_claims.py) | Offline arithmetic and optional public-data checks |
 | [sources/zenodo-22901503/README.md](../sources/zenodo-22901503/README.md) | Source PDF provenance and checksum |
 | [sources/public-data.md](../sources/public-data.md) | Public datasets, checksums, and retrieval notes |

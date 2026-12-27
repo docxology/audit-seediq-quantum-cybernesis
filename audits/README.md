@@ -1,6 +1,6 @@
 # Detailed audit reports
 
-All reports are dated 2026-12-27. Claim inventories use distinct local IDs; findings are normalized into Issues 002–045 in the [validated register](../VALIDATED_ISSUE_REGISTER.md).
+All reports are dated 2026-12-27. Claim inventories use distinct local IDs; findings are normalized into Issues 002–035 and 037–057 (Issue 036 is merged into 012) in the [validated register](../VALIDATED_ISSUE_REGISTER.md).
 
 | Report | Coverage | Claim rows | Findings |
 |---|---|---:|---:|
@@ -16,5 +16,6 @@ All reports are dated 2026-12-27. Claim inventories use distinct local IDs; find
 | [10-math-verification.md](10-math-verification.md) | Independent mathematical/statistical verification | 44 | 7 |
 | [11-biology-verification.md](11-biology-verification.md) | Public PDB/GB1 reproduction and biological claims | 47 | 15 |
 | [12-cogsec-architecture-provenance.md](12-cogsec-architecture-provenance.md) | CogSec architecture, security, provenance, embedded note | 47 | 16 |
+| [13-wave2-validation-discovery.md](13-wave2-validation-discovery.md) | Independent validation of all 45 issues; full-paper discovery across pp.1–65; citations/companions; math/biology/public-data reanalysis | 45 verdicts / 30 candidates | 12 new issues (046–057) |
 
-Claim rows total 617 entries across reports (some rows are cross-referenced or repeated in slices; this is not a count of unique claims). Full per-claim verdicts and exact quotations are in each report.
+Initial claim rows total 617 entries across reports 01–12 (some rows are cross-referenced or repeated in slices; this is not a count of unique claims). Report 13 is a wave-2 validation/discovery pass covering all 45 prior issue files and 30 unique candidates: 12 promoted to Issues 046–057, 14 merged into existing issues, 3 dropped, 1 held `[UNVERIFIED]`; 11 existing issues were recalibrated (7 Major→Medium, 4 Medium→Minor) and Issue 036 was merged into 012. Full per-claim verdicts and exact quotations are in each report.

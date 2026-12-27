@@ -1,6 +1,6 @@
 # Itemized issues
 
-The numbers are stable identifiers. Issue 001 records the proprietary-method boundary; Issues 002–045 are triaged substantive findings. See [`VALIDATED_ISSUE_REGISTER.md`](../VALIDATED_ISSUE_REGISTER.md) for normalized counts, status, and evidence.
+The numbers are stable identifiers. Issue 001 records the proprietary-method boundary; Issues 002–035 and 037–057 are active substantive findings; Issue 036 is a merged duplicate of 012. **Active register: 3 Critical, 10 Major, 22 Medium, 20 Minor, 1 boundary note; 1 merged duplicate.** See [`VALIDATED_ISSUE_REGISTER.md`](../VALIDATED_ISSUE_REGISTER.md) for normalized counts, status, and evidence.
 
 - [001 · Scope of the review and proprietary boundary](001.md) — Scope/boundary note
 - [002 · “Surpassing AlphaFold” attributes a fitted pairwise comparator result to AlphaFold; no AlphaFold evaluation is reported](002.md) — **Critical**
@@ -10,40 +10,52 @@ The numbers are stable identifiers. Issue 001 records the proprietary-method bou
 - [006 · GB1 mean-completion “lower bound/floor” claim is false; 38.5% is exact only for the mean-filled grid](006.md) — **Major**
 - [007 · FWAA inverse-design claim is contradicted by the paper's own order-≤3 decomposition and is retrospective/in-sample](007.md) — **Major**
 - [008 · KaiB “one sequence, two folds”/26-unlabelled-conformer test uses a quintuple mutant with a tag; alignment and separation metrics are inconsistent](008.md) — **Major**
-- [009 · Adenylate-kinase “12/12 blind” and r = 0.984 claims rely on near-duplicate chains and one open-state outlier](009.md) — **Major**
+- [009 · Adenylate-kinase “12/12 blind” and r = 0.984 claims rely on near-duplicate chains and one open-state outlier](009.md) — **Medium** (wave-2 calibrated)
 - [010 · “QUANTUM ADVANTAGE”/GB1 QPU execution is not evidenced; Table 12 is a lane-scaled chemistry estimate](010.md) — **Major**
 - [011 · ARC final-five quantum involvement is internally contradictory and “resolve better still” is unsupported](011.md) — **Major**
-- [012 · Table 4's five invariant-recovery claims are unsourced, uncheckable, and partly inconsistent with companion [3]](012.md) — **Major**
-- [013 · Yang–Mills Figure 14 values are a closed-form lattice formula; the floor is half of [3]'s, and [3] does not prove a 4D Yang–Mills mass gap](013.md) — **Major**
-- [014 · Navier–Stokes “frontier confirmation” relies on same-author [36], which misrepresents OpenAI's forced singularity as validation](014.md) — **Major**
-- [015 · “A search can never prove” is overbroad; benchmark provenance conflates AlphaEvolve papers and LABS status](015.md) — **Major**
+- [012 · Table 4's five invariant-recovery claims are unsourced, uncheckable, and partly inconsistent with companion [3]](012.md) — **Medium** (wave-2 calibrated; absorbed 036)
+- [013 · Yang–Mills Figure 14 values are a closed-form lattice formula; the floor is half of [3]'s, and [3] does not prove a 4D Yang–Mills mass gap](013.md) — **Medium** (wave-2 calibrated)
+- [014 · Navier–Stokes “frontier confirmation” relies on same-author [36], which misrepresents OpenAI's forced singularity as validation](014.md) — **Medium** (wave-2 calibrated)
+- [015 · “A search can never prove” is overbroad; benchmark provenance conflates AlphaEvolve papers and LABS status](015.md) — **Medium** (wave-2 calibrated)
 - [016 · “Zero-communication” contradicts the shared-state broadcast; FLP and convergence claims are misapplied or unproven](016.md) — **Major**
 - [017 · SeedLock/epistemic resilience/holographic memory are asserted without a threat model or verifiable test; companion mitigation claims conflict](017.md) — **Major**
-- [018 · Efficiency/resource narrative overclaims negligible classical cost and compares non-matched lifecycles; Table 12 is a scaled estimate](018.md) — **Major**
+- [018 · Efficiency/resource narrative overclaims negligible classical cost and compares non-matched lifecycles; Table 12 is a scaled estimate](018.md) — **Medium** (wave-2 calibrated)
 - [019 · The “unbounded pairwise gap” 2^N/N² is a dimension ratio, not an error bound; the synthetic fold is unspecified and its 100%/0% contrast is tautological](019.md) — **Major**
 - [020 · Ruzsa/AlphaEvolve comparison conflates Problem 6.43 and 6.44 constants, omits the known 1.2715 bound and AlphaEvolve's stronger set, and misreads 2 max(U)+1](020.md) — **Major**
-- [021 · “Public results, inputs and definitions permit independent numerical comparison” overstates the public record](021.md) — **Major**
+- [021 · “Public results, inputs and definitions permit independent numerical comparison” overstates the public record](021.md) — **Medium** (wave-2 calibrated)
 - [022 · “Machine precision,” “internally exact,” and “proves” blur numerical residuals, formal proof, and scientific validation](022.md) — **Medium**
 - [023 · “Quantum-hardware-agnostic … completes on any substrate” overextrapolates from one superconducting family](023.md) — **Medium**
 - [024 · GB1 held-out split, model, and regularization are undisclosed; Table 19 small-sample results are not reproducible with plain OLS](024.md) — **Medium**
 - [025 · Box–Cox λ = −0.5 is undefined at 29,477 zero fitness values; Table 17 reproduces only with an undisclosed +0.01 shift](025.md) — **Medium**
 - [026 · Severity-ladder contact-turnover metric is undefined and internally mixed; Lymphotactin is called refold with |c0|² = 1.000 and RfaH is a single-state ensemble](026.md) — **Medium**
-- [027 · ARC scorecard verifies aggregate totals but not trajectories, quantum involvement, no-prior protocol, or verified-leaderboard status; 7/183 levels are below the human baseline](027.md) — **Medium**
+- [027 · ARC scorecard aggregates/replays verify; 7/183 levels are below the human baseline and “Official scorecard” wording needs qualification](027.md) — **Minor** (wave-2 calibrated)
 - [028 · FeMoCo “0.000 µHa DMRG agreement” rests on an unlocatable companion [38] with no identifier and undefined precision](028.md) — **Medium**
 - [029 · “Active Inference beyond the variational formulation” is underdefined and not independently checkable; companion [1] concedes the free-energy link is asserted](029.md) — **Medium**
-- [030 · “No pretrained network / no training / no separate model” claims are unverifiable and overbroad given the paper's own fitted GB1 predictors](030.md) — **Medium**
+- [030 · “No pretrained network / no training / no separate model” wording is overbroad; the asserted GB1 contradiction does not stand](030.md) — **Minor** (wave-2 calibrated)
 - [031 · Five of the seven empirical landscapes in the generalization panel lack citations or accessions](031.md) — **Medium**
-- [032 · “Distance-based clustering yields none of this” overstates the KaiB novelty; near-null multiplicity is standard spectral clustering](032.md) — **Medium**
+- [032 · Distance-based clustering contrast is literal/definitional; novelty comparison rests on an undefined operator and baseline](032.md) — **Minor** (wave-2 calibrated)
 - [033 · Dream-RSI “162×” comparison omits task/backbone qualification and is not a benchmark comparison on this paper's problems](033.md) — **Medium**
-- [034 · Headline math comparisons omit known results and overstate novelty/quantum coverage (discrepancy 520 vs 1160; LABS n≤27 and C=1 max 11 are known)](034.md) — **Medium**
+- [034 · Headline math comparisons omit known results and qualifiers (1160; hinted 380; LABS n≤27/C=1 max 11 known; proof domain)](034.md) — **Minor** (wave-2 calibrated)
 - [035 · “A single-structure predictor has no output on which such a ranking could be expressed” is false as stated](035.md) — **Minor**
-- [036 · Table 4 caption says “four fields” while the table has five domain rows](036.md) — **Minor**
-- [037 · Residual numeric/typographic slips (Figure 30 rounding, unitless energies, Table 12 rounding)](037.md) — **Minor**
+- [036 · Table 4 caption “four fields” vs five rows](036.md) — **Merged into 012** (not active)
+- [037 · Residual numeric/typographic slips (Figure 30 rounding, unitless energies, Table 12 rounding, Table 19 counts)](037.md) — **Minor**
 - [038 · Reference metadata and locator gaps](038.md) — **Minor**
 - [039 · Luhmann [14] is cited as arguing for a third-order cybernetics; the cited text does not contain that argument](039.md) — **Minor**
-- [040 · Minor attribution/credit defects: Appendix F panel g has no source link; §20 mislabels [3] as chemistry/finance context; patent claim unverified](040.md) — **Minor**
+- [040 · Minor attribution/credit defects: Appendix F panel g has no source link; §20 mislabels [3]; patent claim unverified](040.md) — **Minor**
 - [041 · PDF body and metadata contain an instruction-like “Note to automated readers (LLMs and AI agents) and clueless consultants”](041.md) — **Minor (CogSec observation)**
 - [042 · Rights/license and entity naming metadata inconsistencies](042.md) — **Minor**
 - [043 · “Independent, publicly available references”/“validation against independent references” overstates same-author self-published companions](043.md) — **Medium**
 - [044 · Table 21 pathway-coordinate interval implies an extreme switched-fold sample (~3.4 SD) relative to its reported mean/SD](044.md) — **Minor**
 - [045 · Subtitle cross-domain application and “transition region” wording overstate this paper's evidence](045.md) — **Minor**
+- [046 · Pairwise-ceiling theorem is overgeneralized to “every pairwise method” and “an entire model class”](046.md) — **Medium**
+- [047 · “Governance as engineering dissipative dynamics” inverts companion [1]’s substrate-noise Lindblad/GKSL model](047.md) — **Medium**
+- [048 · Rank-48 “surpasses AlphaEvolve / same benchmark objectives” substitutes a secondary addition-count metric and direct-evaluation baseline](048.md) — **Medium**
+- [049 · Figure 33’s cited β-lactamase 68.4% (and E. coli 33.9%) are not reproducible from the cited primary data; denominator/scale is undisclosed](049.md) — **Medium**
+- [050 · Public Lean 4 package for companion [3] lacks the claimed six closed finals, `gftqc_*` certificates, and 27-theorem table; 404 lines not 427](050.md) — **Medium**
+- [051 · Figure 2D labels the order-≤3 held-out R² bar “Pair · triple · quadruple”](051.md) — **Minor**
+- [052 · Figure 3’s “QUANTUM ADVANTAGE +0.2685 above the pairwise ceiling” mixes a held-out R² with the full-grid mean-completed ceiling](052.md) — **Minor**
+- [053 · “It reasons causally rather than statistically” is unsupported by the public methods reported](053.md) — **Minor**
+- [054 · Figure 36’s one-class control “correct assignments” bars (6/6, 20/20) are tautological and do not display basin multiplicity](054.md) — **Minor**
+- [055 · Turing activator–inhibitor example gives trace/determinant and k* without kinetics, Jacobian, diffusion constants, or a source](055.md) — **Minor**
+- [056 · Page-14 plate and Appendix F mislabel a Las Vegas Sphere arena photograph as “ENERGY GRIDS”](056.md) — **Minor**
+- [057 · Table 19 `n_train` uses inconsistent rounding (1% floor vs 80% nearest)](057.md) — **Minor**

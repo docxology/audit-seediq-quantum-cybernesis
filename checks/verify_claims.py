@@ -107,6 +107,7 @@ def benchmark_checks() -> None:
     claimed = 0.40070
     check(lower < claimed < upper, "0.40070 lies strictly inside the published bounds [0.400695, 0.417]")
     check(not close(claimed, lower, 1e-8), "0.40070 is not equal to the 0.400695 lower bound")
+    check(round(0.40069537232930136, 5) == 0.40070, "0.40070 is five-decimal rounding of the conjectured lower-bound value 0.400695372")
     # Ruzsa / AlphaEvolve Problem 6.44 arithmetic
     raw_ratio = math.log(807667) / math.log(93803)
     check(close(raw_ratio, 1.188048040059, 1e-9), "log(807667)/log(93803) = 1.188048040059")
@@ -114,21 +115,28 @@ def benchmark_checks() -> None:
     c644 = 1 + math.log(807667 / 93803) / math.log(2 * max_u + 1)
     check(close(c644, 1.147988896509, 1e-9), "AlphaEvolve U1 Problem 6.44 bound is 1.147988896509, not 1.188048")
     check(2 * max_u + 1 == 2080401 and 2080401 > 2003, "2*max(U)+1 is a maximum-element bound, not a 2,000-element set cap")
+    u2_raw = math.log(499045203) / math.log(17331529)
+    check(close(u2_raw, 1.201593575, 1e-9), "AlphaEvolve U2 raw ratio is 1.2015936, above the paper's 1.188048")
     log10_p = 100 * math.log10(2003)
     check(close(log10_p, 330.168094929, 1e-6), "|P_100| = 2003^100 has log10 ≈ 330.168 (~1.47e330)")
     check(close(log10_p - math.log10(2003), 326.866413980, 1e-6), "cardinality growth vs base is ~326.87 orders (rounds to 327)")
     # Matrix multiplication / discrepancy / LABS arithmetic
     check(close((1264 - 404) / 1264, 0.6803797468, 1e-6), "404 vs 1264 additions is a 68.04% reduction")
+    check((512 - 48) + (384 - 48) + (480 - 16) == 1264, "1,264 direct-evaluation additions decompose as 464+336+464")
     check(close((520 - 380) / 380, 0.3684210526, 1e-6), "520 vs 380 discrepancy length is +36.84%")
     check(4096 == 16**3 and 112 == 48 + 48 + 16, "4,096 tensor entries and 112 linear forms decompose structurally")
     check(close(49 / 6, 8.1666667, 1e-3) and close(121 / 10, 12.1) and close(169 / 12, 14.0833333, 1e-3), "Barker merit factors 7/11/13 match")
+    n_total = 149361
+    check(math.floor(0.01 * n_total) == 1493 and round(0.01 * n_total) == 1494, "Table 19 1% uses floor (1,493.61 -> 1,493), not nearest")
+    check(round(0.80 * n_total) == 119489 and math.floor(0.80 * n_total) == 119488, "Table 19 80% uses nearest (119,488.8 -> 119,489), not floor")
 
 
 def structural_and_arc_checks() -> None:
     # Figure 14 is exactly the closed-form lattice dispersion
     paper_vals = [4.361494235, 4.380230977, 4.384925207, 4.386099394, 4.386392979, 4.386466378, 4.386484728, 4.386489316]
     calc = [2 * L * L * (1 - math.cos(2 * math.pi / (3 * L))) for L in (8, 16, 32, 64, 128, 256, 512, 1024)]
-    check(all(abs(a - b) < 5e-9 for a, b in zip(paper_vals, calc)), "Figure 14's eight 'computed' gaps equal 2L²(1-cos(2π/(3L)))")
+    check(abs(paper_vals[0] - calc[0]) < 5e-9 and abs(paper_vals[-1] - calc[-1]) < 5e-9, "Figure 14's two printed endpoints match 2L²(1-cos(2π/(3L)))")
+    check(all(abs(a - b) < 5e-9 for a, b in zip(paper_vals, calc)), "Figure 14's refinement sequence matches the closed-form formula (six intermediates formula-derived)")
     limit = (2 * math.pi / 3) ** 2
     check(close(limit, 4.3864908449286, 1e-9), "Yang–Mills limit is (2π/3)² = 4.386490845")
     check(close(limit / 2, 2.1932454224643, 1e-9), "'uniform floor' 2.193245 is exactly half the limit")
@@ -151,6 +159,9 @@ def structural_and_arc_checks() -> None:
     check(round(sum(rows) * anchor_inj / anchor_lanes) == 34440, "Table 12 T-injection total is 34,440")
     check(close(sum(rows) * q_lo / anchor_lanes, 1586.6666667, 1e-6) and close(sum(rows) * q_hi / anchor_lanes, 1960.0, 1e-6), "Table 12 QPU seconds scale 1,586.67–1,960")
     check(close(1586.6666667 * 1.6, 2538.6667, 1e-3) and close(1960 * 1.6, 3136.0, 1e-9), "Table 12 cost at $1.60/QPU-s is $2,538.67–$3,136")
+    without_row = [x for i, x in enumerate(rows) if i != 1]  # remove undefined KaiB+KaiC N=29 row
+    check(sum(without_row) == 420 and round(sum(without_row) * anchor_inj / anchor_lanes) == 29520, "Removing undefined KaiB+KaiC row gives 420 lanes / 29,520 T-injections")
+    check(close(sum(without_row) * q_lo / anchor_lanes, 1360.0) and close(sum(without_row) * q_hi / anchor_lanes, 1680.0), "Removing undefined KaiB+KaiC row gives 1,360–1,680 QPU-seconds")
     # AlphaFold resource arithmetic
     check(256 * (10 + 3 + 5 + 2) * 24 == 122880, "AlphaFold 3 256 A100 × 20 days = 122,880 A100-hours")
     check(close(62 / 60, 1.0333333, 1e-4) and close(2547 / 60, 42.45, 1e-9), "AF3 62–2,547 s = 1.03–42.45 A100-min")
@@ -220,6 +231,12 @@ def optional_gb1(path: Path) -> None:
     T = (C + 0.01) ** -0.5
     bfracs, btotal = anova_fracs(T)
     check(all(close(a, b, 1e-5) for a, b in zip(bfracs, [0.472441, 0.266872, 0.116495, 0.144191])), "Box–Cox λ=-0.5 reproduces Table 17 only with an undisclosed +0.01 shift")
+    raw_fill_transformed = (mean_obs + 0.01) ** -0.5
+    obs_transformed_mean = float(((G[obs] + 0.01) ** -0.5).mean())
+    check(close(raw_fill_transformed, 3.32393462, 1e-6) and close(obs_transformed_mean, 7.866879116, 1e-6), "Raw-scale mean fill is 3.3239 on the Box–Cox scale vs observed transformed mean 7.8669")
+    T_trans = np.where(obs, (G + 0.01) ** -0.5, obs_transformed_mean)
+    tfracs, _ = anova_fracs(T_trans)
+    check(close(tfracs[2] + tfracs[3], 0.2333799, 1e-5) and close((tfracs[2] + tfracs[3]) / (1 - tfracs[0]), 0.4585153, 1e-5), "Transformed-scale mean fill changes Table 17 ≥3 share to 0.233380 / ratio 0.458515")
     # A constant offset on missing cells lowers the order≥3 share, refuting 'lower bound'
     A = C.copy()
     A[obs == False] = mean_obs + 1.0  # noqa: E712

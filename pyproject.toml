@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "audit-seediq-quantum-cybernesis"
-version = "0.1.0"
+version = "0.2.0"
 description = "Private CogSecSkills audit of Holt and Ovseyenko, Quantum Cybernesis (Zenodo 22901503)"
 readme = "README.md"
 requires-python = ">=3.11"
