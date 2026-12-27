@@ -4,6 +4,23 @@ All notable changes to `audit-seediq-quantum-cybernesis` are documented here.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-27
+
+### Added
+
+- Wave-5 independent validation and discovery report (`audits/16-wave5-validation-discovery.md`).
+- 18 validated new issue files (085–102): 2 Major (085–086), 10 Medium (087–096), and 6 Minor (097–102).
+- Wave-5 findings covering companion [1]’s H₂ Hamiltonian/full-weight YY term and electronic-only energy convention, truncated active-space “exact FCI” references and reversed CCSD comparison, active-space description contradictions, classically seeded state-prep/trial-manifold overclaim, “Nothing was simulated” contradiction, Table 20 Pauli-term counts, ~100× memory-lifetime claim, readout-calibration conflicts, and audit-ledger/metadata slips; companion [4]’s path-count contradiction, unreconciled backtest counts/caption, unlabeled N(0,1) VaR/ES constants, undefined 7-T magic-state budget, and FRTB PLA misstatement; companion [36]’s 10⁸-zero/5.3×10⁻²⁴ certification conflict with [3]’s public record and companion [3]’s GFTQC-oracle Hodge/BSD arguments; and the main PDF outline omission/mis-nesting.
+
+### Changed
+
+- Independent re-validation of all 84 prior issue files: no retractions and no severity changes; 54 candidates triaged (18 promoted to 085–102, 23 merged as addenda/corrections including 4 promoted minors redirected to 063/014/073/021, 10 dropped, 3 held).
+- Corrected Issue 024 GB1 values: converged reference-coded min-norm 0.87392568 (A(0))/0.88088781 (Y(19)), baseline span 0.87392568–0.88095323 across 20 references; nullity 488 = 491 training-missing triple indicators − 3 linear relations from the missing pair categories (A,D),(D,D),(T,D). Withdrew wave-4’s 0.87463548 and wave-5 PublicData’s 0.87398288/0.88088681.
+- Wave-5 addenda/corrections applied to existing issues including 002, 003, 004, 005, 006, 008, 010, 013, 014, 015, 017, 018, 019, 020, 021, 022, 024, 026, 027, 031, 037, 038, 042, 043, 045, 046, 047, 049, 050, 059, 060, 061, 062, 063, 067, 068, 073, 075, 076, 077, 079, 082, 083, and 084.
+- Corrected historical wave-4 report statements on Issue 024 and wave-5 coverage per the wave-5 severity calibration; no existing severity changed.
+- Active register now 100 severity-counted active issues (4 Critical, 13 Major, 45 Medium, 38 Minor) plus 1 boundary note (101 active files) and 1 merged duplicate (102 files total); 16 detailed reports.
+- README and comprehensive audit updated for the five-wave audit, 102 issue files, 16 detailed reports, and wave-5 chemistry/companion findings.
+
 ## [0.4.0] - 2026-12-27
 
 ### Added

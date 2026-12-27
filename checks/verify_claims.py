@@ -16,6 +16,7 @@ import json
 import math
 import sys
 from pathlib import Path
+from statistics import NormalDist
 
 
 def check(condition: bool, message: str) -> None:
@@ -265,6 +266,111 @@ def wave4_arithmetic_checks() -> None:
     check(close(-5.6533000000 - (-5.65330271), 2.71e-6, 1e-9), "H10 cc-pVTZ -5.6533000000 vs -5.65330271 differs by +2.71e-6 Ha")
 
 
+def wave5_arithmetic_checks() -> None:
+    # H2/STO-3G parity-tapered five-term electronic Hamiltonian vs the paper's hybrid
+    # six-term operator (cXX=cYY=+0.180931 on the five-term diagonal, no E_nuc).
+    def two_state_block(diag_a: float, diag_b: float, coupling: float) -> tuple[float, float]:
+        mid = (diag_a + diag_b) / 2
+        half_gap = math.hypot((diag_a - diag_b) / 2, coupling)
+        return mid - half_gap, mid + half_gap
+
+    cII = -1.052373245772859
+    cZI = +0.39793742484318045
+    cIZ = -0.39793742484318045
+    cZZ = -0.01128010425623538
+    cXX = +0.18093119978423156
+    d00 = cII + cZI + cIZ + cZZ
+    d11 = cII - cZI - cIZ + cZZ
+    d01 = cII + cZI - cIZ - cZZ
+    d10 = cII - cZI + cIZ - cZZ
+    true_single = two_state_block(d00, d11, cXX)  # |00>,|11> block
+    true_double = two_state_block(d01, d10, cXX)  # |01>,|10> block
+    check(close(true_double[0], -1.857275030202, 1e-9), "five-term H2 electronic E_min = -1.857275030202 Ha")
+    check(close(true_double[1], -0.224911252831, 1e-9), "five-term H2 upper |01>,|10> eigenvalue = -0.224911253 Ha")
+    check(close(true_single[0], -1.244584549813, 1e-9) and close(true_single[1], -0.882722150245, 1e-9), "five-term H2 single-excitation eigenvalues split by +/-0.180931 (exchange)")
+    check(close(d10, -1.836967991203, 1e-9), "five-term H2 electronic HF |10> energy = -1.836967991 Ha")
+
+    pII, pZI, pIZ, pZZ = -1.052373, +0.397936, -0.397936, -0.011280
+    pXX = pYY = +0.180931
+    pd00 = pII + pZI + pIZ + pZZ
+    pd11 = pII - pZI - pIZ + pZZ
+    pd01 = pII + pZI - pIZ - pZZ
+    pd10 = pII - pZI + pIZ - pZZ
+    paper_single = two_state_block(pd00, pd11, pXX - pYY)
+    paper_double = two_state_block(pd01, pd10, pXX + pYY)
+    check(close(paper_double[0], -1.915367755113, 1e-9), "paper six-term H2 electronic E_min = -1.915367755 Ha (~-1.9153678)")
+    check(close(paper_single[0], -1.063653, 1e-9) and close(paper_single[1], -1.063653, 1e-9), "paper cXX=cYY cancels exchange splitting, leaving degenerate -1.063653 Ha states")
+    check(close(pd10, -1.836965, 1e-9), "paper six-term diagonal HF energy = -1.836965 Ha")
+
+    gap_mha = (true_double[0] - paper_double[0]) * 1000
+    check(close(gap_mha, 58.09272491, 1e-6) and close(gap_mha, 58.09, 0.01), "paper six-term E_min is 58.0927 mHa (~58.09) below true electronic FCI")
+    paper_corr_mha = (pd10 - paper_double[0]) * 1000
+    true_corr_mha = (d10 - true_double[0]) * 1000
+    check(close(paper_corr_mha, 78.402755, 1e-5) and close(true_corr_mha, 20.307039, 1e-5), "H2 correlation energy: paper 78.403 mHa vs true 20.307 mHa")
+    check(close(paper_corr_mha / true_corr_mha, 3.8608659, 1e-5), "paper H2 correlation energy is 3.86x true")
+
+    e_nuc = 0.7199689944489797
+    total_fci = true_double[0] + e_nuc
+    check(close(total_fci, -1.137306035753, 1e-9), "H2 E_nuc + true electronic FCI = -1.137306036 Ha total")
+    check(close(-1.857275030 + 0.719968994, -1.137306036, 1e-9), "printed -1.857275030 + 0.719968994 = -1.137306036 Ha")
+    check(close(cII + e_nuc, -0.332404251324, 1e-9) and not close(cII, -0.332404251324, 1e-3), "paper cII=-1.052373 is electronic-only; nuclear-inclusive constant would be -0.332404")
+
+    # Companion [4] Table 2 vs Table 5 Monte-Carlo path counts
+    n_2_21 = 2**21
+    n_required = (14.49 / 1e-6) ** 2
+    ratio = n_required / n_2_21
+    check(close(ratio / 1e8, 1.0011677742, 1e-6), "Table 5 2^21 paths vs Table 2 requirement (14.49/1e-6)^2 = 2.10e14 gives ratio 1.001e8 (~1e8)")
+    check(close(14.49 / math.sqrt(n_2_21), 0.0100058372, 1e-9), "2^21 paths imply error ~1.0e-2 under Table 2 scaling, not 1e-6")
+    check(close(210 / 1e-12, 2.1e14, 1e8), "Table 2 210*eps^-2 at eps=1e-6 gives 2.1e14 paths")
+
+    # Companion [4] Table 8 CVA error column vs claimed 1e-6 bp
+    cva_errors_bp = [0.000026, 0.000358, 0.000026, 0.000001]
+    cva_ratios = [round(err / 1e-6) for err in cva_errors_bp]
+    check(cva_ratios == [26, 358, 26, 1], "Table 8 CVA errors are 26x/358x/26x/1x the claimed 1e-6 bp tolerance")
+    check(sum(r > 1 for r in cva_ratios) == 3, "three of four Table 8 CVA rows exceed 1e-6 bp")
+    check(close(19.090668 - 19.090310, 0.000358, 1e-9), "Table 8 rho=0.00 row: 19.090668 - 19.090310 = 0.000358 bp")
+
+    # Companion [4] Table 6 VaR/ES are exact standardized N(0,1) constants
+    nd = NormalDist()
+    z99 = nd.inv_cdf(0.99)
+    z999 = nd.inv_cdf(0.999)
+    es999 = nd.pdf(z999) / 0.001
+    check(close(z99, 2.3263478740408408, 1e-12) and close(round(z99, 8), 2.32634787, 1e-12), "N(0,1) 99% VaR quantile = 2.3263478740, rounds to printed 2.32634787")
+    check(close(es999, 3.3670900770639958, 1e-12) and close(round(es999, 8), 3.36709008, 1e-12), "N(0,1) 99.9% ES = phi(z)/0.001 = 3.3670900771, rounds to printed 3.36709008")
+
+    # Companion [1] register and Table 20 / Table 16 / Fig. 45 / tightening arithmetic
+    check(150 * 2 == 300 and 300 > 156 and 300 - 156 == 144, "150 two-qubit Bell-pair patches would occupy 300 qubits, 144 more than the 156-qubit carrier")
+    check(6 - 5 == 52 - 51 == 62 - 61 == 34 - 33 == 1, "Table 20 total-minus-measured Pauli counts are 1 throughout (H2 6/5, LiH 52/51, TS 62/61, BeH2 34/33)")
+    check(33 != 34, "Table 20 prints BeH2 equilibrium 33 measured terms while §12.1/Fig. 31/cell 4 print 34 total terms")
+    readout_table16 = [0.84, 1.10, 1.27, 1.42]
+    check(close(min(readout_table16), 0.84) and close(max(readout_table16), 1.42), "Table 16 readout error spans 0.84-1.42%")
+    check(close(0.0125 * 100, 1.25), "§19.5 Kingston certificate readout 0.0125 equals 1.25%")
+    check(close(1.25 - 0.84, 0.41) and close(1.85 - 1.42, 0.43) and sum(x < 1.25 for x in readout_table16) == 2, "Fig. 45 1.25-1.85% disagrees with Table 16 0.84-1.42% at both endpoints")
+    tightening_from_printed = 5.287 / 94.6
+    check(close(tightening_from_printed, 0.0558879493, 1e-9) and close(tightening_from_printed, 0.0559, 5e-5), "5.287 mHa / 94.6 = 0.055888 mHa (~0.0559)")
+    check(close(5.287 / 0.056, 94.4107143, 1e-6) and not close(5.287 / 0.056, 94.6, 0.1), "printed 5.287/0.056 = 94.41, not the stated 94.6 tightening")
+
+    # Companion [1] H2O/BeH2 active-space dimensions and full-basis STO-3G CCSD residuals
+    h2o_dim = math.comb(4, 3) ** 2
+    beh2_dim = math.comb(3, 2) ** 2
+    check(h2o_dim == 16, "H2O CAS(6e,4o) fixed-Sz determinant dimension C(4,3)^2 = 16")
+    check(beh2_dim == 9, "BeH2 CAS(4e,3o) fixed-Sz determinant dimension C(3,2)^2 = 9")
+    check(1 + 2 * 3 + 3**2 == h2o_dim and 1 + 2 * 2 + 2**2 == beh2_dim, "reference+singles+doubles span the 16/9 Sz=0 determinants: CCSD is exact in both active spaces")
+    ccsd_residuals_mha = [
+        (-1.137306193 - (-1.137306036)) * 1000,
+        (-7.882391438 - (-7.882401932)) * 1000,
+        (-75.012453112 - (-75.012569957)) * 1000,
+        (-15.594631158 - (-15.595030952)) * 1000,
+    ]
+    expected_residuals = [-0.000157, 0.010494, 0.116845, 0.399794]
+    check(all(close(a, b, 1e-5) for a, b in zip(ccsd_residuals_mha, expected_residuals)), "full-basis STO-3G CCSD residuals H2/LiH/H2O/BeH2 = 0.000/0.010/0.117/0.400 mHa")
+    h2o_cas_gap_mha = (-74.967318 - (-75.012569957)) * 1000
+    beh2_cas_gap_mha = (-15.562873151389 - (-15.595030952)) * 1000
+    check(close(h2o_cas_gap_mha, 45.252, 1e-3), "H2O reported 'FCI' -74.967318 lies 45.252 mHa above full STO-3G FCI -75.012569957")
+    check(close(beh2_cas_gap_mha, 32.1578, 1e-3), "BeH2 reported 'FCI' -15.562873151389 lies 32.1578 mHa above full STO-3G FCI -15.595030952")
+    check(close((-74.967266786 - (-75.012569957)) * 1000, 45.303171, 1e-6), "H2O committed -74.967266786 lies 45.303 mHa above full STO-3G FCI")
+
+
 def optional_gb1(path: Path) -> None:
     aa = "ACDEFGHIKLMNPQRSTVWY"
     rows = list(csv.DictReader(path.open(newline="")))
@@ -442,6 +548,7 @@ def main(argv: list[str] | None = None) -> int:
     structural_and_arc_checks()
     wave3_arithmetic_checks()
     wave4_arithmetic_checks()
+    wave5_arithmetic_checks()
     if args.gb1_csv:
         optional_gb1(args.gb1_csv)
     if args.pdb_dir:

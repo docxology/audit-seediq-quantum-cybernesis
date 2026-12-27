@@ -1,6 +1,6 @@
 # Itemized issues
 
-The numbers are stable identifiers. Issue 001 records the proprietary-method boundary; Issues 002–035 and 037–084 are active substantive findings; Issue 036 is a merged duplicate of 012. **Active register: 4 Critical, 11 Major, 35 Medium, 32 Minor, 1 boundary note (83 active files); 1 merged duplicate; 84 total issue files.** See [`VALIDATED_ISSUE_REGISTER.md`](../VALIDATED_ISSUE_REGISTER.md) for normalized counts, status, and evidence.
+The numbers are stable identifiers. Issue 001 records the proprietary-method boundary; Issues 002–035 and 037–102 are active substantive findings; Issue 036 is a merged duplicate of 012. **Active register: 4 Critical, 13 Major, 45 Medium, 38 Minor, 1 boundary note (101 active files); 1 merged duplicate; 102 total issue files.** See [`VALIDATED_ISSUE_REGISTER.md`](../VALIDATED_ISSUE_REGISTER.md) for normalized counts, status, and evidence.
 
 - [001 · Scope of the review and proprietary boundary](001.md) — Scope/boundary note
 - [002 · “Surpassing AlphaFold” attributes a fitted pairwise comparator result to AlphaFold; no AlphaFold evaluation is reported](002.md) — **Critical**
@@ -86,3 +86,21 @@ The numbers are stable identifiers. Issue 001 records the proprietary-method bou
 - [082 · Companion [3] Table 2 vs Appendix A QPU-time/cost, processor-count, and linear-scaling inconsistencies](082.md) — **Minor**
 - [083 · Companion [3] Tables 5/6 Hardy-Z residuals are not reproducible from printed ordinates (and frontier residuals are display-incompatible)](083.md) — **Minor**
 - [084 · Companion [36] §8.1 treats phenomenological She–Leveque multifractal model as certified regularity evidence and misstates singularity implication](084.md) — **Minor**
+- [085 · Companion [1] H₂ Hamiltonian adds a full-weight YY term to the parity-tapered diagonal and misstates nuclear repulsion; “exact FCI” −1.9153678 Ha is not H₂/STO-3G FCI](085.md) — **Major**
+- [086 · Companion [1] “exact FCI” references are truncated active-space CAS energies; full-basis CCSD reverses “matched/exceeded CCSD”](086.md) — **Major**
+- [087 · Companion [1] active-space descriptions contradict Hamiltonians/references: H₂O 5→4 orbitals, BeH₂ 4→3 orbitals, TS CASSCF(6e,6o)](087.md) — **Medium**
+- [088 · Companion [1] state-preparation angles are seeded from classically diagonalized dense ground eigenvector; 2-D trial manifold does not span “full active-space configuration space”](088.md) — **Medium**
+- [089 · Companion [4] Table 2 ε⁻² path counts conflict with Table 5 “2,097,152 paths reach 10⁻⁶” by 10⁸](089.md) — **Medium**
+- [090 · Companion [4] Table 3 backtest counts/rates do not reconcile; caption “1.4–3.2 points” is wrong (1.08–3.22)](090.md) — **Medium**
+- [091 · Companion [36] claims certification of 10⁸ zeros at |ζ| ≤ 5.3×10⁻²⁴, inconsistent with [3]’s public 300-zero / worst 3.06×10⁻¹³ record](091.md) — **Medium**
+- [092 · Companion [3] Hodge closure relies on an unproved GFTQC oracle; public Lean support is only finite Künneth and vacuous tower aliases](092.md) — **Medium**
+- [093 · Companion [3] BSD “proof” is circular/oracle-dependent: m-Selmer equality asserted, algebraic-rank parity misapplied, Theorem 11.10 a GFTQC oracle](093.md) — **Medium**
+- [094 · Companion [1] “Nothing was simulated / every fidelity is real hardware output” contradicts its disclosed GKLS/Lindblad substrate model and model-derived observables](094.md) — **Medium**
+- [095 · Companion [4] Table 6 VaR 99% / ES 99.9% are unlabeled standard-normal constants; VaR is a quantile, not an expectation/eigenvalue](095.md) — **Medium**
+- [096 · Companion [4] “7-T magic-state budget” for the full risk workload is undefined and implausible against companion [1] T-count accounting](096.md) — **Medium**
+- [097 · Companion [1] Table 20 Pauli-term counts mix total/measured conventions; BeH₂ equilibrium 33 contradicts §12.1/Fig. 31/notebook 34](097.md) — **Minor**
+- [098 · Companion [1] logical-memory “~100× lifetime extension” contradicts “F < 0.5 by round 12” (≈8.3× threshold crossing; ~29–60× exponential)](098.md) — **Minor**
+- [099 · Companion [1] readout-error calibration conflicts across Table 16, Figure 45 and §19.5 certificate](099.md) — **Minor**
+- [100 · Companion [1] audit-ledger/metadata slips: “30 identifiers per run”, Pittsburgh log date, Table 18 0.911 vs 0.910, Marrakesh/Fez 0.65× vs 0.695×](100.md) — **Minor**
+- [101 · Companion [4] FRTB P&L Attribution claim misstates Basel MAR32 PLA](101.md) — **Minor**
+- [102 · Main PDF outline omits Appendix F and References and mis-nests §14–§21 under the p.39 divider](102.md) — **Minor**

@@ -150,6 +150,8 @@ Wave-3 candidate-text corrections incorporated into the final issue/addendum tex
 
 ### 5.1 Issue 024 — GB1 solver/rank deficiency and corrected OLS arithmetic
 
+**Wave-5 note (2026-12-27):** the reference-coded min-norm value **0.87392568** reported here is correct. The later wave-4 claim that this value was an under-converged iterate was wrong and has been withdrawn (see [Wave-4 report](15-wave4-validation-discovery.md) §5.2 and [Wave-5 report](16-wave5-validation-discovery.md) §5.1). Wave-3 values are otherwise unchanged.
+
 The wave-2 statement that “converged orthonormal order-≤3 OLS gives ~0.8795–0.8809” was not well-defined: the order-≤3 design is rank-deficient on the natural 80/20 split, so the test R² of an unregularized OLS minimizer is not unique. Corrected evidence (seed-0 `default_rng(0).permutation(149361)`, 119,489 train/29,872 test):
 
 - Order-≤3 has 1+4·19+6·19²+4·19³ = **29,679 parameters**. The measured GB1 table omits **3 of 400** site-39×site-54 pair categories (A-D, D-D, T-D) and **440** triple categories globally; the 80% training split has **491** zero triple categories, of which **51** are test-only (**59** affected test rows). Training design columns are therefore linearly dependent/zero.
