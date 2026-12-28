@@ -16,6 +16,7 @@
 | [audits/16-wave5-validation-discovery.md](../audits/16-wave5-validation-discovery.md) | Wave-5 independent validation of all 84 prior issues, candidate red-team triage, and discovery of Issues 085–102 |
 | [audits/17-wave6-validation-discovery.md](../audits/17-wave6-validation-discovery.md) | Wave-6 independent validation of all 102 prior issues, candidate red-team triage, severity calibration, and discovery of Issues 103–116 |
 | [audits/18-wave7-validation-discovery.md](../audits/18-wave7-validation-discovery.md) | Wave-7 independent validation of all 116 prior issues, candidate red-team triage, severity calibration, and discovery of Issues 117–131 |
+| [audits/19-wave8-validation-discovery.md](../audits/19-wave8-validation-discovery.md) | Wave-8 independent validation of all 131 prior issues, 55-candidate triage, severity calibration, discovery of Issues 132–140 |
 | [checks/verify_claims.py](../checks/verify_claims.py) | Offline arithmetic and optional public-data checks |
 | [sources/zenodo-22901503/README.md](../sources/zenodo-22901503/README.md) | Source PDF provenance and checksum |
 | [sources/public-data.md](../sources/public-data.md) | Public datasets, checksums, and retrieval notes |

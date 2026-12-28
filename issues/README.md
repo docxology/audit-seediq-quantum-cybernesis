@@ -1,6 +1,6 @@
 # Itemized issues
 
-The numbers are stable identifiers. Issue 001 records the proprietary-method boundary; Issues 002–035 and 037–131 are active substantive findings; Issue 036 is a merged duplicate of 012. **Active register (seven-wave): 4 Critical, 14 Major, 55 Medium, 56 Minor (129 severity-counted active issues), 1 boundary note (130 active files including 001); 1 merged duplicate; 131 total issue files.** See [`VALIDATED_ISSUE_REGISTER.md`](../VALIDATED_ISSUE_REGISTER.md) for normalized counts, status, and evidence.
+The numbers are stable identifiers. Issue 001 records the proprietary-method boundary; Issues 002–035 and 037–140 are active substantive findings; Issue 036 is a merged duplicate of 012. **Active register (eight-wave): 4 Critical, 14 Major, 56 Medium, 64 Minor (138 severity-counted active issues), 1 boundary note (139 active files including 001); 1 merged duplicate; 140 total issue files.** See [`VALIDATED_ISSUE_REGISTER.md`](../VALIDATED_ISSUE_REGISTER.md) for normalized counts, status, and evidence.
 
 - [001 · Scope of the review and proprietary boundary](001.md) — Scope/boundary note
 - [002 · “Surpassing AlphaFold” attributes a fitted pairwise comparator result to AlphaFold; no AlphaFold evaluation is reported](002.md) — **Critical**
@@ -88,7 +88,7 @@ The numbers are stable identifiers. Issue 001 records the proprietary-method bou
 - [084 · Companion [36] §8.1 treats phenomenological She–Leveque multifractal model as certified regularity evidence and misstates singularity implication](084.md) — **Minor**
 - [085 · Companion [1] H₂ Hamiltonian adds a full-weight YY term to the parity-tapered diagonal and misstates nuclear repulsion; “exact FCI” −1.9153678 Ha is not H₂/STO-3G FCI](085.md) — **Major**
 - [086 · Companion [1] “exact FCI” references are truncated active-space CAS energies; full-basis CCSD reverses “matched/exceeded CCSD”](086.md) — **Major**
-- [087 · Companion [1] active-space descriptions contradict Hamiltonians/references: H₂O 5→4 orbitals, BeH₂ 4→3 orbitals, TS CASSCF(6e,6o)](087.md) — **Medium**
+- [087 · Companion [1] active-space descriptions contradict Hamiltonians/references: H₂O 5→3 orbitals, BeH₂ 4→3 orbitals, TS CASSCF(6e,6o)](087.md) — **Medium**
 - [088 · Companion [1] state-preparation angles are seeded from classically diagonalized dense ground eigenvector; 2-D trial manifold does not span “full active-space configuration space”](088.md) — **Medium**
 - [089 · Companion [4] Table 2 ε⁻² path counts conflict with Table 5 “2,097,152 paths reach 10⁻⁶” by 10⁸](089.md) — **Medium**
 - [090 · Companion [4] Table 3 backtest counts/rates do not reconcile; caption “1.4–3.2 points” is wrong (1.08–3.22)](090.md) — **Medium**
@@ -103,7 +103,7 @@ The numbers are stable identifiers. Issue 001 records the proprietary-method bou
 - [099 · Companion [1] readout-error calibration conflicts across Table 16, Figure 45 and §19.5 certificate](099.md) — **Minor**
 - [100 · Companion [1] audit-ledger/metadata slips: “30 identifiers per run”, Pittsburgh log date, Table 18 0.911 vs 0.910, Marrakesh/Fez 0.65× vs 0.695×](100.md) — **Minor**
 - [101 · Companion [4] FRTB P&L Attribution claim misstates Basel MAR32 PLA](101.md) — **Minor**
-- [102 · Main PDF outline omits Appendix F and References and mis-nests §14–§21 under the p.39 divider](102.md) — **Minor**
+- [102 · Main PDF outline omits Appendix F and References and groups §11–§21 under the p.39 divider](102.md) — **Minor**
 - [103 · Companion [1] FAQ says all three BeH₂ transition-state runs committed byte-identically despite differing veto profiles; the 4-D run differs by 5.546 µHa and all three TS runs had zero vetoes](103.md) — **Medium**
 - [104 · Companion [3] Poincaré positive-control Lemma 3.3 states a false normalized-Ricci-flow monotonicity bound](104.md) — **Medium**
 - [105 · Companion [3] Theorem 9.5 “class-wide” Navier–Stokes depletion constants are scaling-impossible and `Sσ` is undefined](105.md) — **Medium**
@@ -133,3 +133,12 @@ The numbers are stable identifiers. Issue 001 records the proprietary-method bou
 - [129 · Companion [4] Table 9 hard-cardinality “184,756 subsets” and 3.5×10⁻¹⁸ gap do not support combinatorial-infeasibility or “without enumerating” scaling claims](129.md) — **Minor**
 - [130 · Companion [1] NISQ baseline and cost/time comparison values are uncited, internally inconsistent, and mislabel an in-house estimator as “published”](130.md) — **Minor**
 - [131 · Notebook §19 “Reproducibility manifest” is empty and the cell-73 claim that every dataset/figure traces to logs/lab_runs/QASM is false for literal/hard-coded tables](131.md) — **Minor**
+- [132 · Companion [1] says “no cached Clifford+T word” while §13.13–§13.14/Tables 21–22 require a keyed per-lane compile cache](132.md) — **Medium**
+- [133 · Companion [1] §13.2 spin-parity eigenvalue is wrong: `P_S=(-1)^{N↑}` is −1, not +1, in the H₂ singlet sector](133.md) — **Minor**
+- [134 · Companion [1] §16.2 says the LiH campaign added “three additional chips”; only IBM Boston was new (Fez and Marrakesh were already used for H₂)](134.md) — **Minor**
+- [135 · Companion [1] §13.12 raw circuit-error budget `L·61·6·εcz` crosses budget near L≈1.37, not “L∼50”](135.md) — **Minor**
+- [136 · Companion [1] §13.7 Lindblad model double-counts dephasing by labeling total `e^{−t/T2}` decay as “pure dephasing” alongside T₁ amplitude damping](136.md) — **Minor**
+- [137 · Companion [1] §13.9/Table 19 stabilizer/heralding explanation is wrong: rotated `X₀X₁`/`Y₀Y₁` stabilize the rotated state, and the Y-basis gate order makes the simultaneous claims inconsistent](137.md) — **Minor**
+- [138 · Companion [1] states contradictory evaluation timing for the three admissibility gates (“all at the run-done barrier” vs pre-dispatch and during-execution gates)](138.md) — **Minor**
+- [139 · Companion [1] §13.13 universal admissibility-gate specification embeds H₂-specific inputs (“three QWC lanes”; parity-tapered H₂ anti-symmetry diagnostic) and leaves boundary-flux/parity-digest observables undefined](139.md) — **Minor**
+- [140 · Companion [4] calls 10⁻¹² the “industry-standard” precision that “closes a valuation for booking” without citation, while its own Fig. 1 calls it a “desk target”](140.md) — **Minor**

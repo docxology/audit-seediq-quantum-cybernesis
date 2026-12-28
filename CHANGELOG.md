@@ -4,6 +4,16 @@ All notable changes to `audit-seediq-quantum-cybernesis` are documented here.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-27
+
+### Added
+
+- Wave-8 independent validation and discovery report (`audits/19-wave8-validation-discovery.md`) and wave-8 severity calibration; 9 new issue files (132–140): 1 Medium (132), 8 Minor (133–140); wave-8 findings: companion [1] compile-cache vs “no cached Clifford+T word” contradiction (132, Medium); §13.2 H₂ spin-parity sign (133); §16.2 LiH added one new chip not three (134); §13.12 error-budget crossing L≈1.37 not L∼50 (135); §13.7 Lindblad T₂ double-count (136); §13.9/Table 19 stabilizer/heralding algebra and Y gate order (137); contradictory admissibility-gate evaluation timing (138); H₂-specific universal gate spec/undefined observables (139); companion [4] unsupported “industry-standard 10⁻¹²” booking precision (140).
+
+### Changed
+
+- All 131 prior issues revalidated, no retractions/downgrades/upgrades or new merges; 55 candidate headings triaged (9 promoted 132–140, 32 merged, 14 dropped, 0 held); wave-8 addenda/corrections applied to existing issues (003, 004, 008, 009, 010, 012, 013, 014, 017, 018, 021, 022, 024, 026, 029, 034, 035, 037, 038, 040, 046, 049, 050, 058, 060, 062, 063, 064, 065, 067, 068, 075, 076, 081, 085, 086, 087, 088, 089, 090, 093, 100, 106, 107, 113, 114, 121, 123, 131); active register now 138 severity-counted (4 Critical, 14 Major, 56 Medium, 64 Minor) + boundary 001 (139 active files) + merged 036 (140 total); 19 detailed reports; corrected wave-7 report 18/top-doc statements and errata to reports 17/18 (Issue 034 4/2/32/33 counts, 026 7 Å not printed, 038 29 URI annotations, 046 attribution, 064 H10 formula, 065 printed decade labels, 087 H₂O 5-orbital/LiH π and withdrawal of the 252-term claim, 089 convention/Fig. 5, 114 13 composition, 106 §14 Conclusion).
+
 ## [0.7.0] - 2026-12-27
 
 ### Added

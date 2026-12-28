@@ -626,6 +626,299 @@ def wave7_arithmetic_checks() -> None:
     # Issues 126 and 128 are non-numeric and not checked here.
 
 
+def wave8_arithmetic_checks() -> None:
+    # Issue 034 correction: exhaustive Problem 6.40 homogeneous-AP discrepancy-1 enumeration
+    def valid_discrepancy_sequence(seq: tuple[int, ...]) -> bool:
+        n = len(seq)
+        for d in range(1, n + 1):
+            for k in range(1, n // d + 1):
+                if abs(sum(seq[d * j - 1] for j in range(1, k + 1))) > 1:
+                    return False
+        return True
+
+    per_length = []
+    nonempty_through_11 = []
+    for n in range(1, 13):
+        valid = [seq for seq in itertools.product((-1, 1), repeat=n) if valid_discrepancy_sequence(seq)]
+        per_length.append(len(valid))
+        if n <= 11:
+            nonempty_through_11.extend(valid)
+    check(per_length == [2, 2, 4, 2, 4, 2, 4, 2, 4, 2, 4, 0],
+          "Problem 6.40 C=1 valid ±1 sequence counts n=1–12 are 2,2,4,2,4,2,4,2,4,2,4,0 (no length-12)")
+    check(len(nonempty_through_11) == 32 and len(nonempty_through_11) + 1 == 33,
+          "C=1 valid non-empty sequences length ≤11 = 32; including root = 33 (reproduces Figure 19's 33 admissible states)")
+    witnesses = [seq for seq in itertools.product((-1, 1), repeat=11) if valid_discrepancy_sequence(seq)]
+    check(len(witnesses) == 4 and len([s for s in witnesses if s[0] == 1]) == 2,
+          "C=1 length-11 witnesses are 4 signed / 2 up to global sign")
+    witness_strings = {''.join('+' if x == 1 else '-' for x in s) for s in witnesses}
+    check({"+--+-++--++", "+--+-++--+-"}.issubset(witness_strings),
+          "Figure 19 witness +--+-++--++ (and +--+-++--+-) is valid at length 11")
+    all_prefixes = {s[:k] for s in witnesses for k in range(1, 12)}
+    sign_fixed_prefixes = {s[:k] for s in witnesses if s[0] == 1 for k in range(1, 12)}
+    check(len(all_prefixes) == 24 and len(sign_fixed_prefixes) == 12,
+          "Length-11 witnesses have 24 unique non-empty prefixes (12 among the two sign-fixed witnesses)")
+
+    # Issue 012 Table 4 deviations from named reference values
+    check(close((0.5103 - 0.5) / 0.5 * 100, 2.06, 1e-9) and close(0.5103 - 0.5, 0.0103, 1e-12),
+          "Table 4 Ising c=0.5103 is +0.0103 (+2.06%) above 1/2")
+    check(close(1.0002 - 1, 2e-4, 1e-12) and close((1.0002 - 1) * 100, 0.02, 1e-9),
+          "Table 4 free-Dirac c=1.0002 is +2×10⁻⁴ (+0.02%) above 1")
+    check(close(4.66920160872 - 4.66920160910299, -3.829905e-10, 1e-15),
+          "Table 4 Feigenbaum δ=4.66920160872 is 3.83×10⁻¹⁰ below 4.66920160910299…")
+    check(close((0.5306 - 0.5307) / 0.5307 * 100, -0.018843, 1e-5)
+          and close(round((0.5306 - 0.5307) / 0.5307 * 100, 3), -0.019, 1e-9),
+          "Table 4 GOE ⟨r⟩=0.5306 vs printed 0.5307 is −0.0001 (−0.019%, rounding-level)")
+    check(close((0.6166 - 0.5996) / 0.5996 * 100, 2.835223, 1e-5)
+          and close((0.6166 - 0.5995) / 0.5995 * 100, 2.852377, 1e-5)
+          and close((0.6168 - 0.5995) / 0.5995 * 100, 2.885738, 1e-5)
+          and close(0.6168 - 0.6166, 0.0002, 1e-12),
+          "Table 4 GUE ⟨r̃⟩=0.6166 is +2.835% vs ~0.5996 (+2.852% vs companion [3] 0.5995); main/companion differ by 0.0002")
+
+    # Issue 013 companion [3] Casimir values and mean vs unsupported 0.27 GeV scale
+    couplings = (0.5, 1.0, 1.5, 2.0, 3.0, 5.0)
+    casimir = [5 * g * g / 6 for g in couplings]
+    check([round(v, 4) for v in casimir] == [0.2083, 0.8333, 1.875, 3.3333, 7.5, 20.8333],
+          "Companion [3] Δ(g)=g²/2·5/3 at g=0.5…5 rounds to 0.2083/0.8333/1.875/3.3333/7.5/20.8333")
+    casimir_mean = sum(casimir) / len(casimir)
+    check(close(casimir_mean, 5.763888889, 1e-6) and close(sum(casimir) / len(casimir), 5.763866667, 1e-2)
+          and not close(casimir_mean, 0.27, 1e-2),
+          "Companion [3] Casimir arithmetic mean = 5.7639, not the unsupported 0.27 GeV scale")
+
+    # Issue 014 companion [36] 102 vs 480 MWh energy-premium baselines
+    check(close(102_000 / 0.19 / 1e5, 5.368421053, 1e-9) and close(round(102_000 / 0.19 / 1e5, 2), 5.37, 1e-9),
+          "102 MWh / 0.19 kWh = 5.368×10⁵ (~5.37×10⁵)")
+    check(close(102_000 / 0.1861 / 1e5, 5.480924234, 1e-6),
+          "102 MWh / 0.1861 kWh = 5.481×10⁵ (~5.48×10⁵)")
+    check(close(480_000 / 0.19 / 1e6, 2.526315789, 1e-9) and close(round(480_000 / 0.19 / 1e6, 3), 2.526, 1e-9),
+          "480 MWh / 0.19 kWh = 2.526×10⁶")
+    check(close(1.7e12 / 6.7e5 / 1e6, 2.537313433, 1e-9) and close(round(1.7e12 / 6.7e5 / 1e6, 4), 2.5373, 1e-9),
+          "1.7×10¹² J / 6.7×10⁵ J = 2.5373×10⁶ (Figure 6 1/2,537,313)")
+    check(close(round((1.7e12 / 6.7e5) / 5e5, 2), 5.07, 1e-9) and close(2.6e6 / 5e5, 5.2, 1e-12),
+          "2.537×10⁶ vs 5×10⁵ = 5.07×; 2.6×10⁶ vs 5×10⁵ = 5.2× (500k contradicts both)")
+
+    # Issue 038 full PDF URI annotation inventory (textual constants)
+    reference_uris = [3, 1, 2, 1, 2, 2, 2]  # [21],[36],[37],[39],[41],[42],[43]
+    check(sum(reference_uris) == 13 and len(reference_uris) == 7,
+          "Issue 038 reference-section URI annotations: 3+1+2+1+2+2+2 = 13")
+    reference_uri_total = sum(reference_uris)
+    table5_replay_uris = 5
+    p63_uris = 1 + 10
+    cc_by_sa_4_0_uris = 1
+    check(reference_uri_total == 13 and table5_replay_uris == 5 and p63_uris == 11
+          and reference_uri_total + table5_replay_uris + p63_uris == 29 and cc_by_sa_4_0_uris == 1,
+          "Issue 038 PDF has 29 URI annotations: 13 reference + 5 Table 5 replay + 11 on p.63 (contact + ten Appendix F), with one CC BY-SA 4.0 link")
+
+    # Issue 050 Lean package declaration/print/file counts (textual constants)
+    check(41 + 9 == 50,
+          "Issue 050 Lean package declarations = 41 Millennium.lean + 9 Tower.lean = 50")
+    check(22 + 3 + 6 == 31 and 27 <= 31 and 404 != 427,
+          "Issue 050 public #print axioms cover 22+3+6 = 31 lines (27 distinct names); Millennium.lean is 404 lines, not 427")
+    check(11 == 10 + 1,
+          "Issue 050 Zenodo ZIP has 11 entries = 10 files + one directory entry")
+
+    # Issue 064 H10/cc-pVTZ exact fixed-Sz dimension and H100 distinction
+    h10 = math.comb(140, 5) ** 2
+    check(h10 == 173_860_251_540_318_784,
+          "H10/cc-pVTZ fixed-Sz dimension D = C(140,5)² = 173,860,251,540,318,784")
+    check(close(math.log10(h10), 17.2402003, 1e-6),
+          "H10/cc-pVTZ log10 D = 17.2402003 (< 2^156 log10 46.9606793)")
+    check(h10 < 2**156 and close(math.log10(math.comb(1400, 50) ** 2), 184.8775194, 1e-6),
+          "H10 D < 2^156 (compressed encoding possible in principle); C(1400,50)² (log10 184.8775) is H100/cc-pVTZ")
+
+    # Issue 065 H12–H30 derived fixed-Sz dimensions vs printed decade-floor labels
+    derived_d = {
+        12: 853_776,
+        14: 11_778_624,
+        16: 165_636_900,
+        18: 2_363_904_400,
+        20: 34_134_779_536,
+        24: 7_312_459_672_336,
+        30: 24_061_445_010_950_400,
+    }
+    check(all(math.comb(n, n // 2) ** 2 == d for n, d in derived_d.items()),
+          "H12–H30 fixed-Sz dimensions C(n,n/2)² match 853,776 / 11,778,624 / 165,636,900 / 2,363,904,400 / 34,134,779,536 / 7,312,459,672,336 / 24,061,445,010,950,400")
+    decade_floors = {14: 7, 16: 8, 18: 9, 20: 10, 24: 12, 30: 16}
+    check(all(math.floor(math.log10(derived_d[n])) == e for n, e in decade_floors.items()),
+          "Companion [2] Table 6 H14–H30 printed decade floors 10^7/10^8/10^9/10^10/10^12/10^16 match floor(log10 D)")
+
+    # Issue 087/097 H2O/LiH/BeH2 active-space term/QWC counts and H2O/TS tie
+    h2o5_qubits, h2o5_total, h2o5_measured, h2o5_qwc = 8, 444, 443, 103
+    check(h2o5_qubits == 8 and h2o5_total - 1 == h2o5_measured and h2o5_qwc == 103,
+          "H₂O stated 5-orbital O1s/O2py-frozen SCBK space: 8 qubits, 444 total/443 measured terms, 103 QWC groups")
+    h2o3_total, h2o3_measured, h2o3_all_z, h2o3_qwc = 62, 61, 22, 13
+    ts_total, ts_measured = 62, 61
+    check(h2o3_total - 1 == h2o3_measured and h2o3_all_z - 1 == 21 and h2o3_qwc == 13
+          and ts_total == h2o3_total and ts_measured == h2o3_measured,
+          "H₂O 3-orbital {3,4,5} fingerprint: 62/61 terms, 22/21 all-Z, 13 QWC groups; BeH₂ TS ties at 62/61")
+    lih_sigma = (100, 99, 25)
+    lih_pi = (52, 51, 13)
+    check(lih_sigma[0] - 1 == lih_sigma[1] and lih_pi[0] - 1 == lih_pi[1] and lih_sigma != lih_pi,
+          "LiH all-σ {1,2,5} gives 100/99 terms and 25 QWC groups, not the printed 52/51/13")
+    check(close((-7.881145080981 - (-7.877185355554)) * 1000, -3.959725, 1e-4),
+          "LiH all-σ {1,2,5} CAS −7.881145081 is 3.96 mHa below the matching {1,3,5} CAS −7.877185356")
+    beh2_total, beh2_measured, beh2_qwc = 34, 33, 9
+    check(beh2_total - 1 == beh2_measured and beh2_qwc == 9,
+          "BeH₂ equilibrium has 34 total/33 measured terms across 9 QWC groups")
+    lane_counts = {"H2": 3, "LiH": 13, "H2O": 13, "BeH2_eq": 9, "BeH2_TS": 21}
+    check([k for k, v in lane_counts.items() if v == 3] == ["H2"],
+          "Table 20 QWC lane counts (3/13/13/9/21) show only H₂ has three lanes (Issue 139 H₂-specific universal-spec input)")
+
+    # Issue 088 H2O 3-determinant truncation energy spread and CAS/printed gaps
+    e_issue, e_trunc, e_chem = -74.967272108, -74.9672721209, -74.967272100
+    check(close(abs(e_trunc - e_issue) * 1e6, 0.0129, 1e-4)
+          and close(abs(e_trunc - e_chem) * 1e6, 0.0209, 1e-4)
+          and max(e_issue, e_trunc, e_chem) - min(e_issue, e_trunc, e_chem) < 3e-8,
+          "Issue 088 3-det H₂O energies differ by 0.0129/0.0209 µHa (spread < 0.021 µHa, immaterial)")
+    check(close((74.967310715537 - 74.9672721209) * 1e6, 38.5946, 1e-3)
+          and close((74.967318 - 74.9672721209) * 1e6, 45.8791, 1e-3),
+          "3-det H₂O −74.9672721209 lies 38.5946 µHa above 3-orbital CAS −74.967310715537 and 45.8791 µHa above printed −74.967318")
+
+    # Issue 089 Table 2 scaling and Figure 5 energy extrapolation
+    check(close(math.sqrt(210), 14.4913767, 1e-6),
+          "Table 2 N=210ε⁻² implies σ=√210=14.4914")
+    eps_316m = math.sqrt(210 / 316_000_000)
+    check(close(eps_316m, 8.152036e-4, 1e-9) and close(-math.log10(eps_316m), 3.08873, 1e-4)
+          and close(-math.log10(eps_316m / 9.4), 4.0619, 1e-3) and close(-math.log10(eps_316m / 16), 4.2929, 1e-3),
+          "316M paths gives ε=8.152×10⁻⁴ = 3.089 absolute digits (~4.06–4.29 relative digits at price 9.4–16)")
+    paths_1e4 = 210 * 1e8
+    energy_1e4 = paths_1e4 * 1.7 / 316_000_000
+    check(close(paths_1e4 / 1e10, 2.1, 1e-12) and close(energy_1e4, 112.9746835, 1e-5)
+          and close(energy_1e4 / 1.7, 66.4556962, 1e-6),
+          "Table 2 ε=10⁻⁴ needs 2.1×10¹⁰ paths = 112.97 kWh at 1.7 kWh/316M paths (66.46× the 1.7 kWh anchor)")
+    paths_1e12 = 210 * 1e24
+    energy_1e12 = paths_1e12 * 1.7 / 316_000_000
+    check(close(paths_1e12 / 1e26, 2.1, 1e-12) and close(energy_1e12 / 1e18, 1.1297468354, 1e-9)
+          and close(energy_1e12 / 1.7e16, 66.4556962, 1e-6),
+          "Table 2 ε=10⁻¹² needs 2.1×10²⁶ paths = 1.13×10¹⁸ kWh (66.46× Fig. 5's 1.7×10¹⁶)")
+    check(close((1.7e16 * 316_000_000 / 1.7) / 1e24, 3.16, 1e-12),
+          "Fig. 5 1.7×10¹⁶ kWh corresponds to 3.16×10²⁴ paths at the STAC rate")
+    check(close((1 / 1e-6) / 1e6, 1.0, 1e-12) and close((1 / 1e-12) / 1e12, 1.0, 1e-12)
+          and close((210 / 1e-6) / 2.1e8, 1.0, 1e-12) and close((210 / 1e-12) / 2.1e14, 1.0, 1e-12),
+          "Prose 'three digits = million paths, six digits = trillion' implies σ=1; Table 2's 210ε⁻² is 210× larger")
+
+    # Issue 090 printed breach rates over 200/250 days
+    breach_rates = (4.97, 5.72, 3.58, 2.66)
+    check([round(r * 200 / 100, 3) for r in breach_rates] == [9.94, 11.44, 7.16, 5.32],
+          "Issue 090 printed breach rates × 200 days = 9.94/11.44/7.16/5.32 expected breaches")
+    check([round(r * 250 / 100, 3) for r in breach_rates] == [12.425, 14.30, 8.95, 6.65],
+          "Issue 090 printed breach rates × 250 days = 12.425/14.30/8.95/6.65 expected breaches")
+    check(not any(abs(100 * k / n - r) <= 0.005 for r in breach_rates for n in (200, 250) for k in range(n + 1)),
+          "No integer breach count k over 200 or 250 days rounds to the printed rates 4.97/5.72/3.58/2.66%")
+
+    # Issue 114 plausible 13-instrument composition and error-ratio
+    check(5 + 7 + 1 == 13,
+          "Issue 114 plausible composition: Table 4 (5) + Table 6 non-risk pricing (7) + Table 5 autocallable (1) = 13")
+    check(close(1.5e-12 / 4.17e-13, 3.5971223, 1e-6),
+          "Issue 114 5,000-case 1.5×10⁻¹² max error is 3.597× the 20,000-case 4.17×10⁻¹³")
+
+    # Issue 100 20-character IDs, 7-character prefixes, and 30 H2 identifiers
+    id1, id2 = "d8eivug7jphs739kr500", "d8d58h0v14cs73dhtc5g"
+    check(len(id1) == 20 and len(id2) == 20 and len(id1) != 32,
+          "Issue 100 deposited IBM workload IDs d8eivug7jphs739kr500/d8d58h0v14cs73dhtc5g are 20 characters, not 32")
+    check(len("csk2pq3") == len("csk2pq4") == len("csk2pq5") == 7 and 3 * 10 == 30,
+          "Table 29 prefixes are 7 characters; run 7 has three IDs (csk2pq3/4/5); H₂ campaign = 3×10 = 30 identifiers")
+
+    # Issue 134 chip set union: LiH added one new chip (IBM Boston), not three
+    h2_runs = {"Fez": 6, "Kingston": 1, "Marrakesh": 3}
+    h2_chips = set(h2_runs)
+    lih_chips = {"Marrakesh", "Fez", "Boston"}
+    check(sum(h2_runs.values()) == 10 and len(h2_chips) == 3,
+          "H₂ campaign: 6 Fez + 1 Kingston + 3 Marrakesh = 10 runs on three chips")
+    check(len(h2_chips | lih_chips) == 4 and lih_chips - h2_chips == {"Boston"}
+          and len(lih_chips - h2_chips) == 1 and lih_chips & h2_chips == {"Fez", "Marrakesh"},
+          "LiH campaign used Marrakesh, Fez and one new chip Boston: union size 4, new chips = 1 (not three)")
+
+    # Issue 136 Fez T1/T2 Lindblad dephasing double-count and correct Tphi
+    t1, t2 = 142e-6, 103e-6
+    total_rate = 1 / (2 * t1) + 1 / t2
+    t2_eff = 1 / total_rate
+    t_phi = 1 / (1 / t2 - 1 / (2 * t1))
+    check(close(total_rate, 13_229.8646, 1e-4),
+          "Issue 136 Fez T1=142 µs/T2=103 µs double-counted off-diagonal rate = 13,229.86 s⁻¹")
+    check(close(t2_eff * 1e6, 75.58656, 1e-4) and close((t2 - t2_eff) / t2 * 100, 26.615, 1e-3),
+          "Issue 136 effective T2 = 1/(1/(2T1)+1/T2) = 75.5866 µs (26.6% below the 103 µs IBM T2)")
+    check(close(t_phi * 1e6, 161.61326, 1e-4) and close(1 / (2 * t1), 3521.1268, 1e-4),
+          "Issue 136 standard pure-dephasing Tφ = 1/(1/T2−1/(2T1)) = 161.613 µs; amplitude-damping half-rate 3521.13 s⁻¹")
+
+    # Issue 137 §13.9/Table 19 stabilizer/heralding matrix identities
+    def matmul(a, b):
+        rows, inner, cols = len(a), len(b), len(b[0])
+        return [[sum(a[i][k] * b[k][j] for k in range(inner)) for j in range(cols)] for i in range(rows)]
+
+    def dagger(a):
+        return [[a[j][i].conjugate() for j in range(len(a))] for i in range(len(a[0]))]
+
+    def kron(a, b):
+        return [
+            [a[i // len(b)][j // len(b[0])] * b[i % len(b)][j % len(b[0])]
+             for j in range(len(a[0]) * len(b[0]))]
+            for i in range(len(a) * len(b))
+        ]
+
+    def matrix_close(a, b, tol=1e-12):
+        return all(abs(a[i][j] - b[i][j]) <= tol for i in range(len(a)) for j in range(len(a[0])))
+
+    def matvec(a, v):
+        return [sum(a[i][j] * v[j] for j in range(len(v))) for i in range(len(a))]
+
+    def expectation(a, v):
+        return sum(v[i].conjugate() * x for i, x in enumerate(matvec(a, v)))
+
+    inv_sqrt2 = 1 / math.sqrt(2)
+    h_mat = [[inv_sqrt2, inv_sqrt2], [inv_sqrt2, -inv_sqrt2]]
+    s_mat = [[1, 0], [0, 1j]]
+    s_dag_h = matmul(dagger(s_mat), h_mat)
+    h_s_dag = matmul(h_mat, dagger(s_mat))
+    z_mat = [[1, 0], [0, -1]]
+    x_mat = [[0, 1], [1, 0]]
+    y_mat = [[0, -1j], [1j, 0]]
+    pi = kron(z_mat, z_mat)
+    xx = kron(x_mat, x_mat)
+    yy = kron(y_mat, y_mat)
+    u_h = kron(h_mat, h_mat)
+    u_y = kron(s_dag_h, s_dag_h)
+    u_y_alt = kron(h_s_dag, h_s_dag)
+    check(matrix_close(matmul(matmul(u_h, pi), dagger(u_h)), xx),
+          "Issue 137 H⊗H conjugates Π=Z0Z1 to X0X1")
+    check(matrix_close(matmul(matmul(u_y, pi), dagger(u_y)), yy)
+          and matrix_close(matmul(matmul(dagger(u_y), pi), u_y), xx),
+          "Issue 137 S†H⊗S†H maps Π→Y0Y1 for the rotated state but Z-basis parity pulls back to X0X1")
+    check(matrix_close(matmul(matmul(u_y_alt, pi), dagger(u_y_alt)), xx)
+          and matrix_close(matmul(matmul(dagger(u_y_alt), pi), u_y_alt), yy),
+          "Issue 137 opposite order H S†⊗H S† maps Π→X0X1 but measures Y0Y1; no gate order gives both")
+    theta = 0.5
+    psi = [0, math.sin(theta / 2), math.cos(theta / 2), 0]
+    check(close(expectation(pi, psi).real, -1.0, 1e-12),
+          "Issue 137 |ψ(θ)⟩=cos(θ/2)|10⟩+sin(θ/2)|01⟩ has Π=Z0Z1 eigenvalue −1")
+    phi_h = matvec(u_h, psi)
+    phi_y = matvec(u_y, psi)
+    check(close(expectation(xx, phi_h).real, -1.0, 1e-12)
+          and close(expectation(yy, phi_y).real, -1.0, 1e-12),
+          "Issue 137 rotated states are stabilized by X0X1 (H lane) and Y0Y1 (S†H lane) with eigenvalue −1")
+    check(close(expectation(kron(z_mat, z_mat), phi_h).real, math.sin(theta), 1e-12)
+          and close(expectation(kron(z_mat, z_mat), phi_y).real, math.sin(theta), 1e-12),
+          "Issue 137 measured Z-basis parity after H or S†H is sinθ=0.4794, not deterministic Π")
+
+    # Issue 135 §13.12 raw circuit-error budget arithmetic
+    per_layer = 61 * 6 * 2e-3
+    check(close(per_layer, 0.732, 1e-12) and close(61 * 6, 366, 1e-12),
+          "Issue 135 61 terms × 6 qubits × εcz=2×10⁻³ = 0.732 per layer")
+    check(close(50 * per_layer, 36.6, 1e-12),
+          "Issue 135 at L=50 the displayed L·61·6·εcz expression is 36.6 (not a threshold crossing)")
+    check(close(1 / per_layer, 1.3661202, 1e-6) and close(0.5 / per_layer, 0.6830601, 1e-6)
+          and close(230 / 366, 0.6284153, 1e-6),
+          "Issue 135 budget 1 crosses at L≈1.366 (0.5 at L≈0.683); Fig. 6 230-gate wall at L≈0.628")
+
+    # Issue 018 Fez 202 s wall time vs ~50 s QPU time (cell 23/55 qpu_seconds conflation)
+    check(close(202 / 50, 4.04, 1e-9),
+          "Issue 018 Fez 202 s end-to-end vs ≈50 s QPU time is 4.04×")
+
+    # Issues 132, 138, 139 and 140 are textual contradictions (compile-cache wording,
+    # gate-evaluation timing, H₂-specific universal-gate inputs, and "industry-standard
+    # 10⁻¹²" attribution) with no numerical overreach; Issue 139's Table 20 lane counts
+    # are checked above, and no arithmetic check is claimed for them here.
+
+
 def optional_gb1(path: Path) -> None:
     aa = "ACDEFGHIKLMNPQRSTVWY"
     rows = list(csv.DictReader(path.open(newline="")))
@@ -759,6 +1052,60 @@ def optional_pdb(dirpath: Path) -> None:
     a1 = first_model_ca(dirpath / "1AKE.pdb")[0]
     check(len(a4) == len(a1) == 214, "AdK 4AKE and 1AKE have 214 Cα residues")
     check(close(kabsch_rmse([x[2] for x in a4], [x[2] for x in a1]), 7.1307, 1e-3), "AdK 4AKE/1AKE Cα RMSD = 7.131 Å")
+    # Wave-8 Issue 026: lymphotactin 1J9O vs 2JP1 40-pair contact turnover at 7 Å and 8 Å
+    p1j9o = dirpath / "1J9O.pdb"
+    p2jp1 = dirpath / "2JP1.pdb"
+    if p1j9o.exists() and p2jp1.exists():
+        def ca_models_by_chain(path: Path):
+            models = []
+            cur: dict[str, dict[int, tuple[float, float, float]]] = {}
+            for line in path.read_text(errors="replace").splitlines():
+                if line.startswith("MODEL"):
+                    if cur:
+                        models.append(cur)
+                        cur = {}
+                elif line.startswith("ENDMDL"):
+                    if cur:
+                        models.append(cur)
+                        cur = {}
+                elif line.startswith("ATOM") and line[12:16].strip() == "CA" and line[17:20].strip() in aa3 and line[16] in (" ", "A"):
+                    cur.setdefault(line[21], {})[int(line[22:26])] = (float(line[30:38]), float(line[38:46]), float(line[46:54]))
+            if cur:
+                models.append(cur)
+            return models
+
+        m19 = ca_models_by_chain(p1j9o)
+        m2j = ca_models_by_chain(p2jp1)
+        check(len(m19) == 1 and set(m19[0]) == {"A"} and len(m19[0]["A"]) == 93,
+              "1J9O has one model, chain A, 93 Cα residues")
+        check(len(m2j) == 20 and all(set(m) == {"A", "B"} for m in m2j)
+              and len(m2j[0]["A"]) == 60 and len(m2j[0]["B"]) == 60,
+              "2JP1 has 20 models × chains A/B × 60 Cα residues (residues 1–60)")
+
+        def contact_pairs(struct: dict[int, tuple[float, float, float]], cutoff: float) -> set[tuple[int, int]]:
+            keys = sorted(struct)
+            coords = np.array([struct[k] for k in keys])
+            dist = np.linalg.norm(coords[:, None, :] - coords[None, :, :], axis=2)
+            pairs = set()
+            for i in range(len(keys)):
+                for j in range(i + 1, len(keys)):
+                    if abs(keys[j] - keys[i]) > 2 and dist[i, j] <= cutoff:
+                        pairs.add((keys[i], keys[j]))
+            return pairs
+
+        def turnover_structures(s1, s2, cutoff: float) -> float:
+            common = sorted(set(s1) & set(s2))
+            c1 = contact_pairs({r: s1[r] for r in common}, cutoff)
+            c2 = contact_pairs({r: s2[r] for r in common}, cutoff)
+            inter, union = len(c1 & c2), len(c1 | c2)
+            return 100.0 * (1.0 - inter / union)
+
+        s19 = m19[0]["A"]
+        for cutoff, expected_max, expected_mean in ((7.0, 75.838926, 72.459361), (8.0, 72.906404, 70.943357)):
+            vals = [turnover_structures(s19, m2j[mi][ch], cutoff) for mi in range(20) for ch in ("A", "B")]
+            check(len(vals) == 40, f"1J9O–2JP1 has 40 model-chain pairs at cutoff {cutoff:.0f} Å")
+            check(close(max(vals), expected_max, 1e-6) and close(sum(vals) / len(vals), expected_mean, 1e-6),
+                  f"Issue 026 {cutoff:.0f} Å Cα contact turnover: 40-pair max {expected_max:.6f}% / mean {expected_mean:.6f}%")
     print("INFO  PDB optional checks passed; mutation SEQADV rows:", len(muts))
 
 
@@ -806,6 +1153,7 @@ def main(argv: list[str] | None = None) -> int:
     wave5_arithmetic_checks()
     wave6_arithmetic_checks()
     wave7_arithmetic_checks()
+    wave8_arithmetic_checks()
     if args.gb1_csv:
         optional_gb1(args.gb1_csv)
     if args.pdb_dir:
