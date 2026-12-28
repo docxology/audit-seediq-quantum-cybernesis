@@ -4,6 +4,19 @@ All notable changes to `audit-seediq-quantum-cybernesis` are documented here.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-27
+
+### Added
+
+- Wave-10 independent validation and discovery report (`audits/21-wave10-validation-discovery.md`); 2 new Minor issue files (144–145): companion [2] QPE reach-map contradiction and companion [3] Appendix C QASM shared-register correction coupling.
+- Wave-10 addenda to Issues 066, 082, 106, 135, 143; independent verification of wave-9 corrections.
+
+### Changed
+
+- All 143 prior issues revalidated; no retractions, upgrades, downgrades, or new merges. Final register: 145 total files (144 active incl. 001), 143 severity-counted active issues (4 Critical, 13 Major, 57 Medium, 69 Minor), 1 merged duplicate, 21 detailed reports.
+- Corrected wave-9 artifacts: report-20 Issue 137 two-qubit sign statement, Issue 066 bracket/Appendix ambiguity, Issue 142 wording, Issue 101 severity header, Issue 008 5JYT tag wording, check-script smooth-count labels. Rejected a false notebook-output-absence scout claim after direct JSON inspection (37 executed cells with outputs).
+- Version 0.10.0.
+
 ## [0.9.0] - 2026-12-27
 
 ### Added

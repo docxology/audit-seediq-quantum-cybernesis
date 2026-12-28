@@ -90,8 +90,12 @@ Wave-9 access limits: Seed IQ internals, private QPU records, full 214-line QEC 
 - `rg -n -i '\bprivate\b'` on public-facing README/metadata/docs leaves no self-visibility claim (technical “private methods/oracle” wording in audit text is intentional).
 - An absolute-path scan over the published tree leaves no machine-local root path or named third-party username (approved redacted placeholders only).
 - Secret scan (`api[_-]?key|secret|password|token|ghp_|github_pat_|AKIA|-----BEGIN`) finds no credentials; no PDF/extraction/notebook/Lean zip/raw data files are tracked.
-- LICENSE, CITATION.cff, codemeta.json, pyproject.toml, README, PROVENANCE.md, THIRD_PARTY_NOTICES.md agree on CC BY 4.0 docs/analysis + MIT code and 0.9.0.
+- LICENSE, CITATION.cff, codemeta.json, pyproject.toml, README, PROVENANCE.md, THIRD_PARTY_NOTICES.md agree on CC BY 4.0 docs/analysis + MIT code and 0.10.0.
 - All relative Markdown links resolve; public repository URL returns HTTP 200 after visibility switch; Zenodo/DOI/GB1/ARC/RCSB links are live as of 2026-12-27.
+
+## Wave-10 (2026-12-27)
+
+The wave-10 validation and discovery round is documented in [audits/21-wave10-validation-discovery.md](../audits/21-wave10-validation-discovery.md). It re-reviewed all 143 prior issue files (no retractions/upgrades/downgrades/new merges), promoted 2 new Minor issues (144–145), and applied corrections/addenda including Issue 008 tag wording, Issue 066 bracket/Appendix wording, Issue 101 severity normalization, Issue 142 nine-lane/four-qubit wording, report-20 Issue 137 sign statement, and check-script smooth-count labels. Wave-9 corrections (H₂O 0.9572 Å/104.50°, exact `N(10^6)=1,747,146`, Issues 141–143) were independently verified; a scout claim that notebook outputs were absent was rejected after direct JSON inspection (37 executed cells with outputs). Version is 0.10.0; final register 145 total files / 143 severity-counted active issues / 21 reports.
 
 ## What is not checked
 

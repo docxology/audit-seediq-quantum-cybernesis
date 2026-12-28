@@ -1,6 +1,6 @@
 # Itemized issues
 
-The numbers are stable identifiers. Issue 001 records the proprietary-method boundary; Issues 002–143 (excluding the merged duplicate 036) are active substantive findings; Issue 036 is a merged duplicate of 012. **Active register (nine-wave): 4 Critical, 13 Major, 57 Medium, 67 Minor (141 severity-counted active issues), 1 boundary note (142 active files including 001); 1 merged duplicate; 143 total issue files.** See [`VALIDATED_ISSUE_REGISTER.md`](../VALIDATED_ISSUE_REGISTER.md) for normalized counts, status, and evidence.
+The numbers are stable identifiers. Issue 001 records the proprietary-method boundary; Issues 002–145 (excluding the merged duplicate 036) are active substantive findings; Issue 036 is a merged duplicate of 012. **Active register (ten-wave): 4 Critical, 13 Major, 57 Medium, 69 Minor (143 severity-counted active issues), 1 boundary note (144 active files including 001); 1 merged duplicate; 145 total issue files.** See [`VALIDATED_ISSUE_REGISTER.md`](../VALIDATED_ISSUE_REGISTER.md) for normalized counts, status, and evidence.
 
 - [001 · Scope of the review and proprietary boundary](001.md) — Scope/boundary note
 - [002 · “Surpassing AlphaFold” attributes a fitted pairwise comparator result to AlphaFold; no AlphaFold evaluation is reported](002.md) — **Critical**
@@ -145,3 +145,5 @@ The numbers are stable identifiers. Issue 001 records the proprietary-method bou
 - [141 · Companion [1] H₂ shot budget conflates ≈90,000 shots per run with 90,000 per per-Pauli-term circuit; quoted σ≈3×10⁻³ floor follows only from the per-term total](141.md) — **Minor**
 - [142 · Companion [1] “selected coupling edges” include edges outside the named chemistry register; “each lane on its own coupling edge” conflicts with the shared register](142.md) — **Minor**
 - [143 · Companion [3]/Lean overstate kernel-checked content: `pvsnp_theta_gap_strict` proves only `2<√5` and `pvsnp_size_superpoly` is an unused real-analysis fact](143.md) — **Minor**
+- [144 · Companion [2] Figure 6(b) says “QPE: no molecular hardware result at any n,” contradicted by companion [1]’s own Quantinuum H₂-2 QPE+QEC record](144.md) — **Minor**
+- [145 · Companion [3] Appendix C QASM couples two “disjoint” lane corrections through a shared `bit[2] mc`; `if (mc == 2)` drops the $109 correction when both lanes herald 1](145.md) — **Minor**

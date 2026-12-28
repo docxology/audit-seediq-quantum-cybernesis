@@ -212,8 +212,8 @@ def wave3_arithmetic_checks() -> None:
             t -= (n_zeros(t) - n) / (math.log(t / (2 * math.pi)) / (2 * math.pi))
         return t
 
-    check(close(n_zeros(1e6), 1747145.51, 0.01), "N(10^6) = 1,747,145.51 matches Table 7's 10^6 row")
-    check(close(n_zeros(1e30) / 1e31, 1.054237182, 1e-6), "N(10^30) = 1.0542e31 matches Table 7's 10^30 row")
+    check(close(n_zeros(1e6), 1747145.51, 0.01), "smooth N̄(10^6) = 1,747,145.51 matches Table 7's 10^6 row")
+    check(close(n_zeros(1e30) / 1e31, 1.054237182, 1e-6), "smooth N̄(10^30) = 1.0542e31 matches Table 7's 10^30 row")
     t6 = zero_ordinate(1e6)
     t30 = zero_ordinate(1e30)
     check(close(t6, 600269.91, 0.1) and t6 < 1e6, "actual t(10^6) ≈ 600,270 is smaller than Table 7's 1,747,145.51")

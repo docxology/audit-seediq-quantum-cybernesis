@@ -1,9 +1,9 @@
 # Validated issue register — audit-seediq-quantum-cybernesis
 
-**Audit ID:** `audit-seediq-quantum-cybernesis-2026-12-27` (nine-wave)
+**Audit ID:** `audit-seediq-quantum-cybernesis-2026-12-27` (ten-wave)
 **Target:** D. Holt and D. Ovseyenko, *Quantum Cybernesis: Seed IQ-Enabled Higher-Order Intelligence*, AIX Global, 22 Sep 2026, Zenodo record 22901503, DOI `10.5281/zenodo.22901503`, 65 pages.
 **Scope:** public PDF, public datasets/structures, cited literature, companion preprints, and public supplements (Zenodo 20680917 notebook, 22226553 Lean package); proprietary Seed IQ methods respected and not requested (Issue 001).
-**Date:** 2026-12-27. **Repository:** public — https://github.com/docxology/audit-seediq-quantum-cybernesis. **Wave-2 report:** [audits/13-wave2-validation-discovery.md](audits/13-wave2-validation-discovery.md). **Wave-3 report:** [audits/14-wave3-validation-discovery.md](audits/14-wave3-validation-discovery.md). **Wave-4 report:** [audits/15-wave4-validation-discovery.md](audits/15-wave4-validation-discovery.md). **Wave-5 report:** [audits/16-wave5-validation-discovery.md](audits/16-wave5-validation-discovery.md). **Wave-6 report:** [audits/17-wave6-validation-discovery.md](audits/17-wave6-validation-discovery.md). **Wave-7 report:** [audits/18-wave7-validation-discovery.md](audits/18-wave7-validation-discovery.md). **Wave-8 report:** [audits/19-wave8-validation-discovery.md](audits/19-wave8-validation-discovery.md). **Wave-9 report:** [audits/20-wave9-validation-discovery.md](audits/20-wave9-validation-discovery.md). **Detailed reports:** 20.
+**Date:** 2026-12-27. **Repository:** public — https://github.com/docxology/audit-seediq-quantum-cybernesis. **Wave-2 report:** [audits/13-wave2-validation-discovery.md](audits/13-wave2-validation-discovery.md). **Wave-3 report:** [audits/14-wave3-validation-discovery.md](audits/14-wave3-validation-discovery.md). **Wave-4 report:** [audits/15-wave4-validation-discovery.md](audits/15-wave4-validation-discovery.md). **Wave-5 report:** [audits/16-wave5-validation-discovery.md](audits/16-wave5-validation-discovery.md). **Wave-6 report:** [audits/17-wave6-validation-discovery.md](audits/17-wave6-validation-discovery.md). **Wave-7 report:** [audits/18-wave7-validation-discovery.md](audits/18-wave7-validation-discovery.md). **Wave-8 report:** [audits/19-wave8-validation-discovery.md](audits/19-wave8-validation-discovery.md). **Wave-9 report:** [audits/20-wave9-validation-discovery.md](audits/20-wave9-validation-discovery.md). **Wave-10 report:** [audits/21-wave10-validation-discovery.md](audits/21-wave10-validation-discovery.md). **Detailed reports:** 21.
 
 ## Overall assessment
 
@@ -23,6 +23,8 @@ Wave 8 independently re-reviewed all 131 prior issue files, found no retractions
 
 Wave 9 independently re-reviewed all 140 prior issue files, found no retractions, upgrades, or new merges of existing issues, downgraded Issue 005 Major→Medium after the post-publication Zaytsev–Bellec proof (arXiv:2611.29223, 22 Nov 2026), triaged 46 candidate headings (3 promoted to Issues 141–143; 1 dropped; remainder merged/addenda/context/non-promoted), applied corrections/addenda across chemistry, QEC, math/Lean, citations and notebook issues, and added public-release provenance/licensing/path-redaction hygiene. Its most material additions are companion- and Lean-level: companion [1] conflates ≈90,000 H₂ shots per run with 90,000 per per-Pauli-term circuit, so the quoted σ≈3×10⁻³ floor is inconsistent with the per-run total (141, Minor); “selected coupling edges” include 2/5 edges outside the named 6-qubit chemistry register (1/3 for 4-qubit) while §13.12/Table 19 assign each lane its own edge (142, Minor); companion [3]/Lean comments call `pvsnp_theta_gap_strict` a kernel-checked `ϑ(C5)=√5>2=α(C5)` inequality though Lean proves only `2<√5`, and `pvsnp_size_superpoly` is an unused generic real-analysis fact (143, Minor). It also corrected H₂O geometry to 0.9572 Å/104.50° (CAS match 0.180 µHa, full FCI −75.012413103, CCSD−FCI 0.116298 mHa, 3-det gap 38.610 µHa) and exact `N(10^6)=1,747,146`, and recorded the AIX→Inception Dynamics rename and the AMM/Willow live updates. Four red-team API dispatches failed on provider credit/key limits; the orchestrator completed their adjudication directly.
 
+Wave 10 independently re-reviewed all 143 prior issue files, found no retractions, upgrades, downgrades, or new merges, triaged 8 discovery candidate headings (2 promoted to Issues 144–145; 5 merged as addenda; 1 already covered; an extracted-text binomial glyph was checked on rendered pages and rejected), and corrected wave-9 summary/locator artifacts. Its new findings are companion-level: companion [2] Figure 6(b) “QPE: no molecular hardware result at any n” is contradicted by companion [1]’s own Quantinuum H₂-2 QPE record (144, Minor), and companion [3] Appendix C QASM couples two “disjoint” lane corrections through one `bit[2] mc` register (`if (mc == 2)` drops the $109 correction when both lanes herald 1) (145, Minor).
+
 ## Severity summary
 
 | Severity / status | Count |
@@ -30,16 +32,16 @@ Wave 9 independently re-reviewed all 140 prior issue files, found no retractions
 | Critical | 4 |
 | Major | 13 |
 | Medium | 57 |
-| Minor | 67 |
-| **Active severity-counted** | **141** |
+| Minor | 69 |
+| **Active severity-counted** | **143** |
 | Scope/boundary note | 1 |
 | Merged / duplicate | 1 |
-| **Active files incl. 001** | **142** |
-| **Total issue files** | **143** |
+| **Active files incl. 001** | **144** |
+| **Total issue files** | **145** |
 
 Definitions: **Critical** invalidates a headline thesis/public claim; **Major** is a material load-bearing error or overstatement substantially weakening a central claim; **Medium** is a local error/gap weakening a claim; **Minor** is metadata, typography, notation, or isolated citation/typographic issue. **Merged** files retain their stable ID but are excluded from active severity counts.
 
-**Active severity-counted issues:** 141 (4 Critical + 13 Major + 57 Medium + 67 Minor). Including boundary note 001: **142 active files**; plus merged 036: **143 total files**. Arithmetic checks: `4+13+57+67=141`; `141+1=142`; `142+1=143`; Major `14−1=13`; Medium `56+1=57`; Minor `64+3=67`.
+**Active severity-counted issues:** 143 (4 Critical + 13 Major + 57 Medium + 69 Minor). Including boundary note 001: **144 active files**; plus merged 036: **145 total files**. Arithmetic checks: `4+13+57+69=143`; `143+1=144`; `144+1=145`; Major `14−1=13`; Medium `56+1=57`; Minor `67+2=69`.
 
 ## Register by severity
 
@@ -132,7 +134,7 @@ Definitions: **Critical** invalidates a headline thesis/public claim; **Major** 
 | [123](issues/123.md) | Governed W/Fchannel/Fprocess values are undefined and unreconciled with directly measured QPU Bell readouts; §19.5 certificate does not fit W=½−F | Main p.33:43–50, p.34:4–44; [1] Table 3 :899–911, §6.1, §10.4, §13.7, §19.5 :4372–4374 |
 | [132](issues/132.md) | Companion [1] says “no cached Clifford+T word” while §13.13–§13.14/Tables 21–22 require a keyed per-lane compile cache (lookup key, cache eviction, lane-reassignment invariants) | Companion [1] §8.2 :1134–1136; §11.2 :1692–1695; §12.2 :2016–2019; §13.13 :3132–3136; §13.14 :3169–3171; Tables 21–22 :3207–3220; notebook cell 16; cross-ref 067, 062, 004 |
 
-### Minor (67)
+### Minor (69)
 
 | Issue | Finding | Primary locations |
 | --- | --- | --- |
@@ -203,6 +205,8 @@ Definitions: **Critical** invalidates a headline thesis/public claim; **Major** 
 | [141](issues/141.md) | Companion [1] H₂ shot budget conflates ≈90,000 per run with 90,000 per per-Pauli-term circuit; σ≈3×10⁻³ follows only from 90,000 per term | [1] :1160; Table 5 :1195–1197; §9.3 :1264–1265; §13.4 :2681; §13.10 :2944; Table 15 :2711; Table 29 :4278–4287; §19.5 :4371 |
 | [142](issues/142.md) | Companion [1] “selected coupling edges” include 2/5 edges outside the named 6-qubit chemistry register (1/3 for 4-qubit); “each lane on its own coupling edge” conflicts with shared register | [1] :1441–1443, :1462–1463, :1477–1479, :1723–1725, :1746–1749, :1771–1773, :2052–2054, :2076–2078; §13.12 :3035–3037; Table 19 :3050–3052 |
 | [143](issues/143.md) | Companion [3]/Lean overstate kernel-checked content: `pvsnp_theta_gap_strict` proves only `2<√5`; `pvsnp_size_superpoly` is a generic real-analysis fact unused by `P_neq_NP_of_proof_lower_bound` | Lean `Millennium.lean:282–303, 316–333`; [3] :2243–2248, :2304–2307, :2510, :2524–2525, Table 4 :2567–2570 |
+| [144](issues/144.md) | Companion [2] Figure 6(b) says “QPE: no molecular hardware result at any n,” contradicted by companion [1]’s own Quantinuum H₂-2 QPE+QEC record (May 2025) | [2] §4.3 :536–548; Fig. 6(b) :556–575; [1] §2.2 :455–461; §16 :3548–3552 |
+| [145](issues/145.md) | Companion [3] Appendix C QASM couples two “disjoint” lane corrections through shared `bit[2] mc`; `if (mc == 2)` drops the $109 correction when both lanes herald 1 | [3] Appendix C :2836–2844; Fig. 11 :2815–2818; Fig. 13 :2850–2853 |
 
 ### Scope / boundary note (1)
 
@@ -305,6 +309,13 @@ Definitions: **Critical** invalidates a headline thesis/public claim; **Major** 
 - **Other corrections:** Issue 076 citation locators/d=5 baseline; 049 10-face 0.5588629 and drop-one-locus 0.5469666 reproduced; 078 S(0+)=−1; 079/106/143 Lean/undefined constants; 109/110/111/113/114/119/121/131/134/137 locators/sign checks; 013 1/a; 017/021 38/129 IDs; 022 multiplicity; 037 TS 35.682; 050 README:147/rfl; 058–064/073/081/085/092/107 addenda.
 - **Live updates:** Zaytsev–Bellec proof (Issue 005); AIX Global→Inception Dynamics rename (Issue 042; owner announcement 27 Dec 2026); AMM [8] online/print dates (Issue 038); Willow Author Correction (Issue 073; content-neutral).
 - **Limits:** 4 red-team API dispatches failed on provider credit/key limits; orchestrator adjudicated remaining candidates directly. No proprietary method reconstruction.
+
+## Wave-10 validation and discovery notes (2026-12-27)
+
+- **Revalidation:** all 143 prior issue files revalidated; no retractions, upgrades, downgrades, or new merges. 2 new Minor issues (144–145); 8 discovery candidate headings triaged (2 promoted, 5 merged as addenda, 1 already covered); an extracted-text binomial glyph question was rejected after rendered-page check (PDF prints `C(n,k)(q−1)^k` correctly).
+- **New issues:** 144 companion [2] QPE reach-map contradiction; 145 companion [3] Appendix C QASM shared-register conditional correction.
+- **Corrections:** report 20 Issue 137 two-qubit sign statement; Issue 066 bracket 999,999.793417127 and Appendix A ambiguity; Issue 142 nine-lane/four-qubit wording; Issue 101 severity header; Issue 008 5JYT tag/native-D99 wording; check-script smooth-count labels. Addenda to 082 (40–160× cold baseline), 106 (BKW citation/δ≈0.31), 135 (≈700,000-gate claim), 143 (`WHY_THIS_IS_PROOF.md`), 066.
+- **Verified wave-9 fixes:** H₂O 0.9572 Å/104.50° (CAS 0.180 µHa; FCI −75.012413103; CCSD−FCI 0.116298 mHa; 3-det gap 38.610 µHa); `N(10^6)=1,747,146`; Issue 137 rotated Y₀Y₁ eigenvalue −1; Issues 141–143 valid. A scout claim that notebook outputs were absent was rejected after direct JSON inspection (37 executed cells with outputs).
 
 ## Access limits / `[UNVERIFIED]`
 
