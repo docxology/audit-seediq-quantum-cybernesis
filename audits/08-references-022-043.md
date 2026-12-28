@@ -22,7 +22,7 @@
 - Local `data/gb1/four_mutations_full_data.csv` row count checked.
 - Local `arc-scorecard.json` totals checked (`25` environments, `183` levels, `6,921` actions, all score 100).
 - Publisher SI for AlphaFold 3 (ref [5], outside slice but requested in task) was not directly fetchable (Springer returned HTTP 503); Table 6 day counts were cross-checked via a published reproduction of Table 6 and arithmetic against the paper text.
-- No project gates/tests/formatters were run. No file other than this report was edited; scratch work was in `/tmp/a08work`.
+- No project gates/tests/formatters were run. No file other than this report was edited; scratch work was in `temporary scratch (not committed)`.
 
 ### 1.3 Evidence labels
 `[OBSERVED]` directly in the PDF/primary record; `[DERIVED]` independent calculation/logical consequence; `[INFERENCE]` calibrated judgment; `[UNVERIFIED]` requires unavailable material/withheld disclosure.
@@ -103,7 +103,7 @@
 - **Problem:** Reference [38], *Demonstrating Quantum Value on FeMoCo*, has no DOI, URL, repository identifier, or page count. It is absent from the supplied companion set (which contains [1], [2], [3], [36]), is not listed on AIX Global's research-publications page (fetched 2026-12-27; only the Hydrogen Chain and Six Millennium problems appear under quantum chemistry), and Zenodo/web searches did not locate a paper with that title. The main text withholds reaction pathways, intermediate energies, and catalytic mechanisms, so the public reader has no route to the underlying number.
 - **Concrete evidence:**
   - Reference [38] text (p. 65) has no DOI/URL.
-  - Supplied companion directory `/Volumes/GitVault/Local/tmp/audit-seediq-qc-20261227/companions/` contains only zenodo-20585365 [1], 22134167 [2], 22179463 [3], 22776953 [36].
+  - Supplied companion directory `the supplied companion directory (not committed)` contains only zenodo-20585365 [1], 22134167 [2], 22179463 [3], 22776953 [36].
   - `https://aix.us.com/research-publications/` (via reader, 2026-12-27) lists no FeMoco paper.
   - Zenodo API queries `q=FeMoco Holt Ovseyenko` and exact-title search return no matching record.
   - Displayed `0.000 µHa` (3 decimal places in µHa) corresponds to a difference below 0.0005 µHa = 5×10⁻¹⁰ Ha; this is an extraordinary agreement precision that especially requires an accessible source or clear caveat.

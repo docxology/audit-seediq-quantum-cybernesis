@@ -14,3 +14,11 @@ __pycache__/
 *.pyc
 .venv/
 output/
+.DS_Store
+*.egg-info/
+.idea/
+.vscode/
+*.swp
+*.swo
+htmlcov/
+.coverage

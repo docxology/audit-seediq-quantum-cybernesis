@@ -1,6 +1,6 @@
 # Public data used in checks
 
-Retrieved 2026-12-27. Raw third-party data are not redistributed in this repository; local copies were kept only in machine scratch.
+Retrieved 2026-12-27. Raw third-party data are not redistributed in this repository; local copies were kept only in machine scratch. See [`PROVENANCE.md`](../PROVENANCE.md) for the complete source/rights inventory and [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) for third-party notices.
 
 ## GB1 four-site fitness landscape
 
@@ -29,8 +29,9 @@ Retrieved from `https://files.rcsb.org/download/<ID>.pdb`:
 
 - AlphaEvolve white paper: arXiv:2506.13131v1 (16 Jun 2025).
 - AlphaEvolve mathematical exploration: Georgiev et al., arXiv:2511.02864v3 (2025); problem repository `google-deepmind/alphaevolve_repository_of_problems`; `sums_differences_problems.ipynb` U1 length 2003, max 1,040,200, |U−U|=807,667, |U+U|=93,803, raw log ratio 1.1880480401, Problem 6.44 bound 1.1479889.
-- Bellec and Fritz, arXiv:2412.15179v5; bounds 0.400695 ≤ C ≤ 0.417 and conjecture that lower bound is exact.
+- Bellec and Fritz, arXiv:2412.15179v5; bounds 0.400695 ≤ C ≤ 0.417 and conjecture that lower bound is exact. Post-publication Zaytsev–Bellec, arXiv:2611.29223 (22 Nov 2026), claim proof of the conjecture and Lean 4 formalization (abstract checked; proof not independently verified).
 - Dream-RSI: arXiv:2609.14858v2; up to 162× fewer agent calls for Lasso vs SimpleTES, different-backbone caveat.
-- Companion preprints: Zenodo 20585365, 22134167, 22179463, 22776953; retrieved texts used only in local scratch.
+- Companion preprints: [1] Zenodo 20585365; [2] 22134167; [3] 22179463; [4] 22236207; [36] 22776953; retrieved texts used only in local scratch. All are `license: null`/all-rights-reserved and not redistributed; checksums and dates are in `PROVENANCE.md`.
+- Public supplements: notebook Zenodo 20680917 / byte-identical superseded 20681133 (CC BY 4.0); MillenniumLean v1 22225697 and v2 22226553 (CC BY 4.0; cited package is 22226553); prior public audit 22243473 (MIT; context only); same-author follow-up *Game Over* 25309463 (all rights reserved; context only). See `PROVENANCE.md`.
 - OpenAI, *On the Navier–Stokes Millennium Prize Problem* (8 Sep 2026), `https://openai.com/index/navier-stokes-solution/`.
 - DeepMind docs: AlphaFold 3 `performance.md`; AlphaFold `README.md` speed table; AlphaFold-Multimer v2.3 technical note.

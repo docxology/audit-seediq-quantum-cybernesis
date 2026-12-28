@@ -3,6 +3,10 @@
 | Document | Purpose |
 | --- | --- |
 | [README.md](../README.md) | Repository front door and scope |
+| [PROVENANCE.md](../PROVENANCE.md) | Source inventory, checksums, rights, retrieval dates, quotation policy |
+| [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) | Third-party rights, attribution, correction/takedown contact |
+| [LICENSE](../LICENSE) | CC BY 4.0 docs/analysis + MIT code; third-party material excluded |
+| [CITATION.cff](../CITATION.cff) | Citation metadata and version |
 | [AGENTS.md](../AGENTS.md) | Contributor and agent rules |
 | [METHODOLOGY.md](../METHODOLOGY.md) | Evidence labels, CogSecSkills methods, severity rubric |
 | [VALIDATED_ISSUE_REGISTER.md](../VALIDATED_ISSUE_REGISTER.md) | Normalized triaged issues |
@@ -17,6 +21,7 @@
 | [audits/17-wave6-validation-discovery.md](../audits/17-wave6-validation-discovery.md) | Wave-6 independent validation of all 102 prior issues, candidate red-team triage, severity calibration, and discovery of Issues 103–116 |
 | [audits/18-wave7-validation-discovery.md](../audits/18-wave7-validation-discovery.md) | Wave-7 independent validation of all 116 prior issues, candidate red-team triage, severity calibration, and discovery of Issues 117–131 |
 | [audits/19-wave8-validation-discovery.md](../audits/19-wave8-validation-discovery.md) | Wave-8 independent validation of all 131 prior issues, 55-candidate triage, severity calibration, discovery of Issues 132–140 |
+| [audits/20-wave9-validation-discovery.md](../audits/20-wave9-validation-discovery.md) | Wave-9 independent validation of all 140 prior issues, 46-candidate triage, Issue 005 downgrade, discovery of Issues 141–143, public-release readiness |
 | [checks/verify_claims.py](../checks/verify_claims.py) | Offline arithmetic and optional public-data checks |
 | [sources/zenodo-22901503/README.md](../sources/zenodo-22901503/README.md) | Source PDF provenance and checksum |
 | [sources/public-data.md](../sources/public-data.md) | Public datasets, checksums, and retrieval notes |

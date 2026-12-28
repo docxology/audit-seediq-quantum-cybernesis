@@ -12,7 +12,7 @@
 
 ### 1.1 Procedure
 
-Applied CogSecSkills methods (from the checked-out CogSecSkills library, `/Volumes/GitVault/Username/docxology/Public/CogSecSkills`):
+Applied CogSecSkills methods (from the checked-out CogSecSkills library, `the CogSecSkills library`):
 
 - **`critical_review.citation_integrity_review`** (primary). Extracted the reference list and every in-text citation of [1]–[21]; located each source; retrieved metadata and, wherever accessible, source text; compared the specific in-text assertion against the source; rated the match and the support for the cited point. Per the workflow, existence alone was never treated as support, and a source whose text could not be retrieved was recorded as unverified rather than accurate.
 - **`critical_review.claim_evidence_audit`** for the claim–evidence table and verdicts (`supported` / `partial` / `overclaim` / `underclaim` / `unsupported` / `contradicted` / `unverified`).

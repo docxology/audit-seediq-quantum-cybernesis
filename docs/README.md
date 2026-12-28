@@ -1,6 +1,10 @@
 # Documentation — audit-seediq-quantum-cybernesis
 
 - [README.md](../README.md) — repository front door
+- [PROVENANCE.md](../PROVENANCE.md) — source inventory, checksums, rights, and quotation policy
+- [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) — third-party rights, attribution, and correction/takedown contact
+- [LICENSE](../LICENSE) — CC BY 4.0 documentation/analysis + MIT code; third-party material excluded
+- [CITATION.cff](../CITATION.cff) — citation metadata
 - [METHODOLOGY.md](../METHODOLOGY.md) — scope, evidence labels, CogSecSkills methods, severity rubric
 - [VALIDATED_ISSUE_REGISTER.md](../VALIDATED_ISSUE_REGISTER.md) — normalized triaged register
 - [COMPREHENSIVE_AUDIT.md](../COMPREHENSIVE_AUDIT.md) — synthesis and top findings

@@ -1,12 +1,12 @@
 # Itemized issues
 
-The numbers are stable identifiers. Issue 001 records the proprietary-method boundary; Issues 002–035 and 037–140 are active substantive findings; Issue 036 is a merged duplicate of 012. **Active register (eight-wave): 4 Critical, 14 Major, 56 Medium, 64 Minor (138 severity-counted active issues), 1 boundary note (139 active files including 001); 1 merged duplicate; 140 total issue files.** See [`VALIDATED_ISSUE_REGISTER.md`](../VALIDATED_ISSUE_REGISTER.md) for normalized counts, status, and evidence.
+The numbers are stable identifiers. Issue 001 records the proprietary-method boundary; Issues 002–143 (excluding the merged duplicate 036) are active substantive findings; Issue 036 is a merged duplicate of 012. **Active register (nine-wave): 4 Critical, 13 Major, 57 Medium, 67 Minor (141 severity-counted active issues), 1 boundary note (142 active files including 001); 1 merged duplicate; 143 total issue files.** See [`VALIDATED_ISSUE_REGISTER.md`](../VALIDATED_ISSUE_REGISTER.md) for normalized counts, status, and evidence.
 
 - [001 · Scope of the review and proprietary boundary](001.md) — Scope/boundary note
 - [002 · “Surpassing AlphaFold” attributes a fitted pairwise comparator result to AlphaFold; no AlphaFold evaluation is reported](002.md) — **Critical**
 - [003 · “Computes beyond classical reach” / “past classical feasibility” is not supported; all public demonstrations are classically tractable](003.md) — **Critical**
 - [004 · Fault-tolerance/depth/no-distillation claims contradict companion [1]](004.md) — **Critical**
-- [005 · Beat-the-average “analytic ceiling 0.400695” is a proven lower bound; the exact value is open](005.md) — **Major**
+- [005 · “Analytic ceiling 0.400695” was a conjectured lower bound at publication; Zaytsev–Bellec (arXiv:2611.29223) now proves the exact value, but attainment construction remains undisclosed](005.md) — **Medium** (wave-9 downgrade from Major)
 - [006 · GB1 mean-completion “lower bound/floor” claim is false; 38.5% is exact only for the mean-filled grid](006.md) — **Major**
 - [007 · FWAA inverse-design claim is contradicted by the paper's own order-≤3 decomposition and is retrospective/in-sample](007.md) — **Major**
 - [008 · KaiB “one sequence, two folds”/26-unlabelled-conformer test uses a quintuple mutant with a tag; alignment and separation metrics are inconsistent](008.md) — **Major**
@@ -142,3 +142,6 @@ The numbers are stable identifiers. Issue 001 records the proprietary-method bou
 - [138 · Companion [1] states contradictory evaluation timing for the three admissibility gates (“all at the run-done barrier” vs pre-dispatch and during-execution gates)](138.md) — **Minor**
 - [139 · Companion [1] §13.13 universal admissibility-gate specification embeds H₂-specific inputs (“three QWC lanes”; parity-tapered H₂ anti-symmetry diagnostic) and leaves boundary-flux/parity-digest observables undefined](139.md) — **Minor**
 - [140 · Companion [4] calls 10⁻¹² the “industry-standard” precision that “closes a valuation for booking” without citation, while its own Fig. 1 calls it a “desk target”](140.md) — **Minor**
+- [141 · Companion [1] H₂ shot budget conflates ≈90,000 shots per run with 90,000 per per-Pauli-term circuit; quoted σ≈3×10⁻³ floor follows only from the per-term total](141.md) — **Minor**
+- [142 · Companion [1] “selected coupling edges” include edges outside the named chemistry register; “each lane on its own coupling edge” conflicts with the shared register](142.md) — **Minor**
+- [143 · Companion [3]/Lean overstate kernel-checked content: `pvsnp_theta_gap_strict` proves only `2<√5` and `pvsnp_size_superpoly` is an unused real-analysis fact](143.md) — **Minor**

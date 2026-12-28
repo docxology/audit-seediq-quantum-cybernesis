@@ -1,5 +1,7 @@
 # Source record — Zenodo 22901503
 
+**Retrieved:** 2026-12-27 (checksums and page count verified against the frozen PDF).
+
 - **Record:** https://zenodo.org/records/22901503
 - **DOI:** 10.5281/zenodo.22901503
 - **Title:** Quantum Cybernesis: Seed IQ-Enabled Higher-Order Intelligence

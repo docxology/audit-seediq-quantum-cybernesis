@@ -54,3 +54,11 @@ Which claims in the deposited PDF are supported by the evidence offered, by the 
 - Some companion preprints are self-published, non-peer-reviewed, and one (`[38]`) has no locatable public identifier.
 - Arc Prize replay internals and AIX implementation records (`[40]`) are not independently auditable beyond the public scorecard.
 - Zenodo/ARC/GitHub pages change over time; snapshots in sources are dated.
+
+## 7. Independence, automation, and corrections
+
+This is an internal, AI-assisted multi-pass audit assembled with an orchestrator and parallel research/validation slices. “Independent validation” denotes a separate internal pass against primary sources, not external peer review or third-party replication. The repository owner is responsible for final judgment. Findings are dated and versioned; corrections, right-of-reply, and takedown requests are handled through the repository issue tracker or the contact in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Nine waves were run; live external updates are labeled and do not retroactively change what a source said at publication.
+
+## 8. Public release and versioning
+
+Version 0.9.0 (2026-12-27) is the first public release. Documentation and analysis are CC BY 4.0; original code in `checks/`, `tests/`, and `run.sh` is MIT; third-party material is excluded (see [`LICENSE`](LICENSE), [`PROVENANCE.md`](PROVENANCE.md), and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). Releases are date-stamped in [`CHANGELOG.md`](CHANGELOG.md); no DOI is minted by this repository. Source snapshots are volatile and dated in `PROVENANCE.md`.

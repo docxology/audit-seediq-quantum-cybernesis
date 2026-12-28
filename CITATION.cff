@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this audit, cite it using the metadata below."
-title: "Private audit of Quantum Cybernesis (Zenodo 22901503)"
+title: "Public audit of Quantum Cybernesis (Zenodo 22901503)"
 type: software
 authors:
   - given-names: "Daniel Ari"
@@ -10,6 +10,7 @@ authors:
 repository-code: "https://github.com/docxology/audit-seediq-quantum-cybernesis"
 url: "https://github.com/docxology/audit-seediq-quantum-cybernesis"
 license: "CC-BY-4.0"
-version: "0.8.0"
+version: "0.9.0"
 date-released: "2026-12-27"
-abstract: "Private CogSecSkills audit of the public claims, arithmetic, citations, and companion dependencies of Holt and Ovseyenko, Quantum Cybernesis (Zenodo 22901503)."
+abstract: "Public CogSecSkills audit of the public claims, arithmetic, citations, and companion dependencies of Holt and Ovseyenko, Quantum Cybernesis (Zenodo 22901503)."
+notes: "Audit documentation and analysis are CC BY 4.0; original code in checks/, tests/, and run.sh is MIT. Third-party material is excluded; see LICENSE and PROVENANCE.md."

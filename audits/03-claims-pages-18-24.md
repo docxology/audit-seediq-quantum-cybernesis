@@ -22,11 +22,11 @@ This report covers every substantive claim on pages 18–24:
 
 Source files used (machine-local, read-only):
 
-- Main paper: `/Volumes/GitVault/Local/tmp/audit-seediq-qc-20261227/source-layout.txt` and per-page files `pages/page-18.txt` … `page-24.txt`, plus pages 16–17 and 53–54 and Appendix C for internal context.
+- Main paper: `local source-layout.txt snapshot (not committed)` and per-page files `pages/page-18.txt` … `page-24.txt`, plus pages 16–17 and 53–54 and Appendix C for internal context.
 - Companions: `companions/zenodo-20585365.layout.txt` ([1]), `zenodo-22134167.layout.txt` ([2]), `zenodo-22179463.layout.txt` ([3]), `zenodo-22776953.layout.txt` ([36]) and their `.info.txt` metadata.
-- ARC scorecard snapshot: `/Volumes/GitVault/Local/tmp/audit-seediq-qc-20261227/arc-scorecard.json` (and saved scorecard HTML/JS chunks for replay-link structure).
-- GB1 dataset: `/Volumes/GitVault/Local/tmp/audit-seediq-qc-20261227/data/gb1/four_mutations_full_data.csv` and `FLIP-README.md`.
-- PDB files: `/Volumes/GitVault/Local/tmp/audit-seediq-qc-20261227/pdb/{3U7Q,4AKE,1AKE,1ANK,1E4V,1E4Y,2ECK}.pdb`.
+- ARC scorecard snapshot: `local ARC scorecard snapshot (not committed)` (and saved scorecard HTML/JS chunks for replay-link structure).
+- GB1 dataset: `local GB1 CSV snapshot (not committed)` and `FLIP-README.md`.
+- PDB files: `local PDB directory (not committed){3U7Q,4AKE,1AKE,1ANK,1E4V,1E4Y,2ECK}.pdb`.
 - AlphaEvolve white paper: `arxiv/alphaevolve.txt` ([6]).
 
 **Proprietary boundary.** The authors withhold Seed IQ methods; this audit does not request or reconstruct them. Claims whose truth depends on those undisclosed methods are marked `[UNVERIFIED]`, not false.

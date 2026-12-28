@@ -763,15 +763,20 @@ def wave8_arithmetic_checks() -> None:
     check([k for k, v in lane_counts.items() if v == 3] == ["H2"],
           "Table 20 QWC lane counts (3/13/13/9/21) show only H₂ has three lanes (Issue 139 H₂-specific universal-spec input)")
 
-    # Issue 088 H2O 3-determinant truncation energy spread and CAS/printed gaps
-    e_issue, e_trunc, e_chem = -74.967272108, -74.9672721209, -74.967272100
-    check(close(abs(e_trunc - e_issue) * 1e6, 0.0129, 1e-4)
-          and close(abs(e_trunc - e_chem) * 1e6, 0.0209, 1e-4)
-          and max(e_issue, e_trunc, e_chem) - min(e_issue, e_trunc, e_chem) < 3e-8,
-          "Issue 088 3-det H₂O energies differ by 0.0129/0.0209 µHa (spread < 0.021 µHa, immaterial)")
-    check(close((74.967310715537 - 74.9672721209) * 1e6, 38.5946, 1e-3)
-          and close((74.967318 - 74.9672721209) * 1e6, 45.8791, 1e-3),
-          "3-det H₂O −74.9672721209 lies 38.5946 µHa above 3-orbital CAS −74.967310715537 and 45.8791 µHa above printed −74.967318")
+    # Issue 086/087/088 H2O gaps at the paper-matching geometry 0.9572 Å / 104.50° (wave-9 correction of the 104.52° fit)
+    h2o_printed, h2o_cas, h2o_trunc3, h2o_commit = -74.967318, -74.967317820, -74.96727921040, -74.967266785986
+    h2o_fci, h2o_ccsd = -75.012413103, -75.012296805
+    check(close((h2o_cas - h2o_printed) * 1e6, 0.180, 1e-3),
+          "H₂O CAS(4e,3o) {3,4,5} at 0.9572 Å/104.50° lies 0.180 µHa above the printed −74.967318")
+    check(close((h2o_trunc3 - h2o_cas) * 1e6, 38.610, 1e-3)
+          and close((h2o_trunc3 - h2o_printed) * 1e6, 38.790, 1e-3)
+          and close((h2o_commit - h2o_cas) * 1e6, 51.034, 1e-3)
+          and close((h2o_commit - h2o_printed) * 1e6, 51.214, 1e-3),
+          "H₂O 3-det truncation is 38.610 µHa above CAS (38.790 above printed); committed energy is 51.034 µHa above CAS (51.214 above printed)")
+    check(close((h2o_commit - h2o_fci) * 1e3, 45.1463, 1e-3)
+          and close((h2o_ccsd - h2o_fci) * 1e3, 0.116298, 1e-4)
+          and close((h2o_commit - h2o_fci) / (h2o_ccsd - h2o_fci), 388.19, 1e-2),
+          "H₂O commit is 45.1463 mHa above full FCI, 388.2× the full-basis CCSD−FCI residual 0.116298 mHa")
 
     # Issue 089 Table 2 scaling and Figure 5 energy extrapolation
     check(close(math.sqrt(210), 14.4913767, 1e-6),
@@ -917,6 +922,37 @@ def wave8_arithmetic_checks() -> None:
     # gate-evaluation timing, H₂-specific universal-gate inputs, and "industry-standard
     # 10⁻¹²" attribution) with no numerical overreach; Issue 139's Table 20 lane counts
     # are checked above, and no arithmetic check is claimed for them here.
+
+
+def wave9_arithmetic_checks() -> None:
+    # Issue 141: H2 shot budget unit conflict
+    sigma_per_run = 1 / math.sqrt(90_000)
+    sigma_6 = 1 / math.sqrt(90_000 / 6)
+    sigma_5 = 1 / math.sqrt(90_000 / 5)
+    check(close(sigma_per_run, 3.333333333e-3, 1e-9)
+          and close(sigma_6, 8.164965809e-3, 1e-9)
+          and close(sigma_5, 7.453559925e-3, 1e-9),
+          "Issue 141: 90,000 shots gives σ=3.333×10⁻³; per-run split over 6 (5) circuits gives σ=8.165×10⁻³ (7.454×10⁻³)")
+
+    # Issue 142: selected coupling edges vs named chemistry register
+    cases = [
+        ({(147, 148), (131, 138), (91, 98)}, {147, 148, 131, 138}),
+        ({(1, 0), (31, 18), (14, 15)}, {1, 0, 31, 18}),
+        ({(114, 115), (147, 137), (74, 75), (141, 142), (110, 109)}, {114, 115, 147, 137, 74, 75}),
+        ({(7, 6), (129, 118), (34, 33), (94, 93), (18, 11)}, {7, 6, 129, 118, 34, 33}),
+        ({(67, 68), (148, 149), (88, 89), (109, 118), (129, 128)}, {67, 68, 148, 149, 88, 89}),
+        ({(145, 144), (153, 154), (113, 114), (2, 3), (122, 123)}, {145, 144, 153, 154, 113, 114}),
+    ]
+    outside = [sum(1 for a, b in edges if a not in reg or b not in reg) for edges, reg in cases]
+    check(outside == [1, 1, 2, 2, 2, 2],
+          "Issue 142: selected-edge lists contain 1/3 outside edges for 4-qubit runs and 2/5 for 6-qubit runs")
+
+    # Issue 143: kernel-checked theta gap and planted-parity counts
+    check(2 < math.sqrt(5), "Issue 143: 2 < √5 is elementary; Lean formalizes no θ(C5)/α(C5) equality")
+    check(math.comb(50, 25) == 126_410_606_437_752
+          and math.comb(50, 25) // 2 == 63_205_303_218_876
+          and math.comb(100, 25) == 242_519_269_720_337_121_015_504,
+          "Issue 143/106: planted-parity counts C(50,25)=126,410,606,437,752, half=63,205,303,218,876; C(100,25) differs")
 
 
 def optional_gb1(path: Path) -> None:
@@ -1154,6 +1190,7 @@ def main(argv: list[str] | None = None) -> int:
     wave6_arithmetic_checks()
     wave7_arithmetic_checks()
     wave8_arithmetic_checks()
+    wave9_arithmetic_checks()
     if args.gb1_csv:
         optional_gb1(args.gb1_csv)
     if args.pdb_dir:

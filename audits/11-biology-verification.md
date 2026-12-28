@@ -15,10 +15,10 @@
 This report independently checks the molecular-biology claims in pages 1–12, 32, 36–44, 47–49, 53, 56–57, and appendices A–E (pages 59–63), using the public PDB structures and the FLIP/Wu-et-al. GB1 dataset already fetched into scratch:
 
 - PDB structures: `2QKE`, `5JYT`, `4AKE`, `1AKE`, `1ANK`, `1E4V`, `1E4Y`, `2ECK`, `1D3Z`, `2LCL`, `1J9O`, `2JP1`.
-- GB1 dataset: `/Volumes/GitVault/Local/tmp/audit-seediq-qc-20261227/data/gb1/four_mutations_full_data.csv` (149,361 rows; SHA-256 `14cfb23e04edcaf99daa106743782b9289c1c673fcb6193ed90f8f19d33755f3`).
+- GB1 dataset: `local GB1 CSV snapshot (not committed)` (149,361 rows; SHA-256 `14cfb23e04edcaf99daa106743782b9289c1c673fcb6193ed90f8f19d33755f3`).
 - PDB SHA-256 checksums were computed for all input files (e.g., `2QKE` `2dfdbb6b…`, `5JYT` `27bd9e0b…`, `4AKE` `ff798ee8…`, `1AKE` `651e952f…`, `1D3Z` `21099cb8…`, `2LCL` `48743abd…`, `1J9O` `e8d99188…`, `2JP1` `450932dd…`).
 
-Independent calculations were performed in scratch (`/Volumes/GitVault/Local/tmp/audit-seediq-qc-20261227/scratch`) with Python 3.14/NumPy 2.5. No project gates, tests, or formatters were run, per assignment.
+Independent calculations were performed in scratch (`machine-local Wave-1 scratch (not committed)`) with Python 3.14/NumPy 2.5. No project gates, tests, or formatters were run, per assignment.
 
 ### 1.2 Methods
 
@@ -317,7 +317,7 @@ The following were checked and are **not** audit errors (some carry definitional
 - **AlphaFold:** no AlphaFold predictions were supplied or run; comparison is capability/literature only.
 - **PDB construct details:** 5JYT's fold-switch-stabilizing mutations and tags are documented in PDB; whether the authors' operator stripped residue identities before blind clustering is unknown. 2QKE chain heterogeneity/terminal disorder is documented in PDB; whether the authors supplied all six chains as 6 independent conformers or used a common-94 residue subset is inferred from Appendix A.
 - **RfaH 2LCL:** PDB records show one β-sheet-containing fold (5 SHEET, no HELIX); the alternate α-helical state is not supplied. Interpretation of "hinge" vs known fold switch is [INFERENCE] from the PDB citation title/domain knowledge.
-- **Local machine notes:** Scratch calculations and scripts are outside the repository under `/Volumes/GitVault/Local/tmp/audit-seediq-qc-20261227/scratch`; no repository files other than this report were modified.
+- **Local machine notes:** Scratch calculations and scripts are outside the repository under `machine-local Wave-1 scratch (not committed)`; no repository files other than this report were modified.
 
 ---
 

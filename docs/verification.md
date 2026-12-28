@@ -77,6 +77,22 @@ The wave-8 validation and discovery round is documented in [audits/19-wave8-vali
 
 Wave-8 access limits: H16–H100 energies remain `[UNVERIFIED]`; exact BeH₂ TS geometry/active orbitals, compile-cache contents, exact LiH active orbital identities, full QASM/PUB corpus, IBM calibration history/job records, Lean kernel build/toolchain, full 300-ordinate list, companion [4] QPU/portfolio/STAC attachments, and [38]/[40] locators remain `[UNVERIFIED]`; companion [4] Game Over context is partial only.
 
+## Wave-9 (2026-12-27)
+
+The wave-9 validation, discovery, and public-release round is documented in [audits/20-wave9-validation-discovery.md](../audits/20-wave9-validation-discovery.md). It re-reviewed all 140 prior issue files (no retractions, upgrades, or new merges; Issue 005 downgraded Major→Medium after the post-publication arXiv:2611.29223 proof), promoted 3 new Minor issues (141–143), triaged 46 candidate headings, and applied corrections/addenda including H₂O geometry 0.9572 Å/104.50°, exact `N(10^6)=1,747,146`, Issue 137 two-qubit sign check, and Issue 121/134 locators.
+
+`checks/verify_claims.py` now includes offline `wave9_arithmetic_checks()` covering the H₂O geometry/commit/3-det gaps, the H₂ shot-noise unit arithmetic, selected-edge membership, and kernel-check arithmetic. Optional public-data checks remain as above and were run against local GB1/PDB/ARC copies during the final verification pass.
+
+Wave-9 access limits: Seed IQ internals, private QPU records, full 214-line QEC QASM, full 300/10⁸-prior Riemann data, Lean toolchain build, exact BeH₂ TS geometry, five Figure 33 landscapes, and [38]/[40] locators remain unavailable (`[UNVERIFIED]`). Four red-team API dispatches failed on provider credit/key limits; remaining adjudication was done directly by the orchestrator.
+
+### Public-release checks (2026-12-27)
+
+- `rg -n -i '\bprivate\b'` on public-facing README/metadata/docs leaves no self-visibility claim (technical “private methods/oracle” wording in audit text is intentional).
+- An absolute-path scan over the published tree leaves no machine-local root path or named third-party username (approved redacted placeholders only).
+- Secret scan (`api[_-]?key|secret|password|token|ghp_|github_pat_|AKIA|-----BEGIN`) finds no credentials; no PDF/extraction/notebook/Lean zip/raw data files are tracked.
+- LICENSE, CITATION.cff, codemeta.json, pyproject.toml, README, PROVENANCE.md, THIRD_PARTY_NOTICES.md agree on CC BY 4.0 docs/analysis + MIT code and 0.9.0.
+- All relative Markdown links resolve; public repository URL returns HTTP 200 after visibility switch; Zenodo/DOI/GB1/ARC/RCSB links are live as of 2026-12-27.
+
 ## What is not checked
 
 The proprietary Seed IQ operators, internal machine records, withheld certificates, QPU job logs, and unpublished companion manuscripts are unavailable by the authors' choice or access limits. Claims depending on them are marked `[UNVERIFIED]` in the audit reports and are not represented as verified by these checks.

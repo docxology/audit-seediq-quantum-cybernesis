@@ -4,6 +4,20 @@ All notable changes to `audit-seediq-quantum-cybernesis` are documented here.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-27
+
+### Added
+
+- Wave-9 independent validation and discovery report (`audits/20-wave9-validation-discovery.md`) and public-release provenance/licensing documentation (`PROVENANCE.md`, `THIRD_PARTY_NOTICES.md`); 3 new issue files (141–143, all Minor): H₂ shot-budget unit conflict, non-register selected coupling edges, and Lean/companion kernel-check overstatement.
+- Public-release sections and metadata: README, METHODOLOGY, LICENSE (CC BY 4.0 docs + full MIT code text), CITATION.cff, codemeta.json, pyproject.toml, sources/public-data.md, docs index/verification; version 0.9.0.
+- Public-release readiness audit (W9-PUBREL-01–09) and `.gitignore` hardening; machine-local path/username redactions.
+
+### Changed
+
+- All 140 prior issues revalidated; no retractions, upgrades, or new merges; **Issue 005 downgraded Major→Medium** after the post-publication Zaytsev–Bellec proof (arXiv:2611.29223). Final register: 143 total files (142 active incl. 001), 141 severity-counted active issues (4 Critical, 13 Major, 57 Medium, 67 Minor), 1 merged duplicate, 20 detailed reports.
+- Corrections/addenda: H₂O geometry corrected to 0.9572 Å/104.50° (CAS match 0.180 µHa; full FCI −75.012413103; CCSD−FCI 0.116298 mHa; 3-det gap 38.610 µHa); exact `N(10^6)=1,747,146`; Issue 137 two-qubit sign check; Issue 121/134 locators; Issue 049 10-face/drop-one-locus reproduced; Notebook/Table/Lean/citation corrections across Issues 013, 017, 021, 022, 037, 038, 042, 049, 050, 058–064, 066, 073, 076, 078, 079, 081, 085–088, 092, 106, 107, 109–111, 113, 114, 119, 121, 131, 134, 137.
+- Repository visibility changed to public; no PDFs/extractions or secrets included.
+
 ## [0.8.0] - 2026-12-27
 
 ### Added
@@ -106,4 +120,4 @@ All notable changes to `audit-seediq-quantum-cybernesis` are documented here.
 
 ### Added
 
-- Private working audit of *Quantum Cybernesis* (Zenodo 22901503): 65-page claim inventory, companion/citation checks, math and biology checks, CogSec/architecture review, itemized issues, validated register, and offline verification script.
+- Initial audit of *Quantum Cybernesis* (Zenodo 22901503): 65-page claim inventory, companion/citation checks, math and biology checks, CogSec/architecture review, itemized issues, validated register, and offline verification checks.
