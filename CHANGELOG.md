@@ -4,6 +4,19 @@ All notable changes to `audit-seediq-quantum-cybernesis` are documented here.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-28
+
+### Added
+
+- Wave-11 independent validation and discovery report (`audits/22-wave11-validation-discovery.md`); 4 new issue files (146–149): 1 Medium (146) and 3 Minor (147–149) — companion [1] incompatible CCSD(T) “gold band” thresholds (146), Ross–Selinger/Selinger 2015 T-count attribution and oracle condition (147), companion [36] Figure 4 caption/panel mismatch (148), and companion [3] grep-verifiable negative-space/`PROOF_CERTIFICATE` claim false as stated (149, calibrated Minor).
+- Wave-11 addenda/corrections to Issues 005, 021, 068, 074, 089, 101, 109, 143, 144; Issue 008 confirmed already covered.
+
+### Changed
+
+- All 145 prior issues revalidated; no retractions, upgrades, downgrades, or new merges. Wave-9/10 corrections and Issues 141–145 confirmed. Final register: 149 total files (148 active incl. 001), 147 severity-counted active issues (4 Critical, 13 Major, 58 Medium, 72 Minor), 1 merged duplicate, 22 detailed reports.
+- Discovery candidates triaged: 4 promoted (146–149), remainder merged as addenda/context/non-promoted; false positives rejected (notebook-output absence, binomial glyph, Barker-11, Fig. 4 [36] quadrant, duplicate/context leads).
+- Version 0.11.0.
+
 ## [0.10.0] - 2026-12-27
 
 ### Added

@@ -955,6 +955,47 @@ def wave9_arithmetic_checks() -> None:
           "Issue 143/106: planted-parity counts C(50,25)=126,410,606,437,752, half=63,205,303,218,876; C(100,25) differs")
 
 
+def wave11_arithmetic_checks() -> None:
+    # Issue 146: two incompatible CCSD(T) gold-band thresholds (0.4 vs 0.02 mHa)
+    check(close(0.4 / 0.02, 20.0, 1e-12), "Issue 146: the two CCSD(T) gold-band thresholds differ by 20×")
+    check(close(0.02 / 0.012643, 1.5819, 1e-4)
+          and close(0.02 / 0.018189, 1.0996, 1e-4)
+          and close(0.02 / 0.000595, 33.613, 1e-3),
+          "Issue 146: printed 1.6×/1.10×/34× factors follow the 0.02 mHa closed-shell band, not Table 25's 0.4 mHa production reference")
+    check(close(0.4 / 0.012643, 31.638, 1e-3)
+          and close(0.4 / 0.018189, 21.991, 1e-3)
+          and close(0.4 / 0.000595, 672.269, 1e-3),
+          "Issue 146: using Table 25's 0.4 mHa changes the same comparisons to 31.6×/22.0×/672×")
+
+    # Issue 147: Ross–Selinger table follows K+4log2(1/eps), not its typical 3log2(1/eps) scaling
+    rs_table = [round(10 + 4 * math.log2(1 / eps)) for eps in (1e-2, 1e-4, 1e-6, 1e-8)]
+    check(rs_table == [37, 63, 90, 116],
+          "Issue 147: Table 15 values 37/63/90/116 follow 10+4log2(1/eps) (older Selinger worst-case form), not Ross–Selinger typical 3log2(1/eps)")
+
+    # Issue 074: exact five-veto coefficient sum and group mean
+    veto_sum = 0.041089377363 + 3 * 0.003656000408 + 0.012348216075
+    group_mean = (0.041089377363 + 0.003656000408) / 2
+    check(close(veto_sum, 0.064405594662, 1e-12)
+          and close(group_mean, 0.0223726888855, 1e-12)
+          and close(0.176 / veto_sum, 2.7327, 1e-3),
+          "Issue 074: five-veto coefficient sum is 0.0644056 Ha (not 0.176 Ha); heavy-group mean is 0.0223727 Ha, not the 0.0410894 Ha dominant term")
+
+    # Issue 089: CDO state count/time-axis arithmetic
+    cdos = 2 ** 125
+    check(close(cdos / 1e37, 4.2535295865, 1e-9)
+          and close(math.log10(cdos), 37.628749458, 1e-6)
+          and close(math.log10(cdos / 1e16), 21.628749458, 1e-6),
+          "Issue 089: 2^125=4.2535×10^37, not 10^37; at 10 PFLOP/s its log10(time/s)=21.6287, not 37")
+    check(close((cdos / 1e16) / (365.25 * 86400), 1.3478621905695397e14, 1e3),
+          "Issue 089: CDO exact-enumeration time is ~1.35×10^14 years at 10 PFLOP/s")
+    check(200 ** 5 == 3.2e11 and close(200 ** 5 / 1e16, 3.2e-5, 1e-12),
+          "Issue 089: under the disclosed N≈200 grid convention, Bermudan 200^5=3.2×10^11 cells is 3.2×10^-5 s at 10 PFLOP/s")
+
+    # Issue 005/147-style rounding: Tomar's certified upper bound and the target's five-decimal value
+    check(0.4006953723 < 0.40069634 < 0.40070,
+          "Issue 005: Tomar bound 0.40069634 lies between exact 0.4006953723 and literal 0.40070; literal 0.40070 exceeds the certified upper bound")
+
+
 def optional_gb1(path: Path) -> None:
     aa = "ACDEFGHIKLMNPQRSTVWY"
     rows = list(csv.DictReader(path.open(newline="")))
@@ -1191,6 +1232,7 @@ def main(argv: list[str] | None = None) -> int:
     wave7_arithmetic_checks()
     wave8_arithmetic_checks()
     wave9_arithmetic_checks()
+    wave11_arithmetic_checks()
     if args.gb1_csv:
         optional_gb1(args.gb1_csv)
     if args.pdb_dir:

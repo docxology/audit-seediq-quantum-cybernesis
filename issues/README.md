@@ -1,6 +1,6 @@
 # Itemized issues
 
-The numbers are stable identifiers. Issue 001 records the proprietary-method boundary; Issues 002–145 (excluding the merged duplicate 036) are active substantive findings; Issue 036 is a merged duplicate of 012. **Active register (ten-wave): 4 Critical, 13 Major, 57 Medium, 69 Minor (143 severity-counted active issues), 1 boundary note (144 active files including 001); 1 merged duplicate; 145 total issue files.** See [`VALIDATED_ISSUE_REGISTER.md`](../VALIDATED_ISSUE_REGISTER.md) for normalized counts, status, and evidence.
+The numbers are stable identifiers. Issue 001 records the proprietary-method boundary; Issues 002–149 (excluding the merged duplicate 036) are active substantive findings; Issue 036 is a merged duplicate of 012. **Active register (eleven-wave): 4 Critical, 13 Major, 58 Medium, 72 Minor (147 severity-counted active issues), 1 boundary note (148 active files including 001); 1 merged duplicate; 149 total issue files.** See [`VALIDATED_ISSUE_REGISTER.md`](../VALIDATED_ISSUE_REGISTER.md) for normalized counts, status, and evidence.
 
 - [001 · Scope of the review and proprietary boundary](001.md) — Scope/boundary note
 - [002 · “Surpassing AlphaFold” attributes a fitted pairwise comparator result to AlphaFold; no AlphaFold evaluation is reported](002.md) — **Critical**
@@ -147,3 +147,7 @@ The numbers are stable identifiers. Issue 001 records the proprietary-method bou
 - [143 · Companion [3]/Lean overstate kernel-checked content: `pvsnp_theta_gap_strict` proves only `2<√5` and `pvsnp_size_superpoly` is an unused real-analysis fact](143.md) — **Minor**
 - [144 · Companion [2] Figure 6(b) says “QPE: no molecular hardware result at any n,” contradicted by companion [1]’s own Quantinuum H₂-2 QPE+QEC record](144.md) — **Minor**
 - [145 · Companion [3] Appendix C QASM couples two “disjoint” lane corrections through a shared `bit[2] mc`; `if (mc == 2)` drops the $109 correction when both lanes herald 1](145.md) — **Minor**
+- [146 · Companion [1] uses two incompatible CCSD(T) “gold band” thresholds (0.4 mHa vs 0.02 mHa), inflating reported precision](146.md) — **Medium**
+- [147 · Companion [1] credits Ross–Selinger with the older Selinger 2015 worst-case `K+4log₂(1/ε)` T-count and calls it “optimal”](147.md) — **Minor**
+- [148 · Companion [36] Figure 4 caption enumerates three items for a four-panel figure, leaving panel (a) undescribed](148.md) — **Minor**
+- [149 · Companion [3]’s “grep-verifiable” negative-space claim and PROOF_CERTIFICATE’s `sorry 0 (grep: none)` are false as stated: strings occur in comments/`#print axioms`](149.md) — **Minor**

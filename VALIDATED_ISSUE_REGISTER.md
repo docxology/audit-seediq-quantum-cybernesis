@@ -1,9 +1,9 @@
 # Validated issue register — audit-seediq-quantum-cybernesis
 
-**Audit ID:** `audit-seediq-quantum-cybernesis-2026-12-27` (ten-wave)
+**Audit ID:** `audit-seediq-quantum-cybernesis-2026-12-27` (eleven-wave)
 **Target:** D. Holt and D. Ovseyenko, *Quantum Cybernesis: Seed IQ-Enabled Higher-Order Intelligence*, AIX Global, 22 Sep 2026, Zenodo record 22901503, DOI `10.5281/zenodo.22901503`, 65 pages.
 **Scope:** public PDF, public datasets/structures, cited literature, companion preprints, and public supplements (Zenodo 20680917 notebook, 22226553 Lean package); proprietary Seed IQ methods respected and not requested (Issue 001).
-**Date:** 2026-12-27. **Repository:** public — https://github.com/docxology/audit-seediq-quantum-cybernesis. **GitHub Issues:** #1–#145 mirror the 145 issue files; #36 is closed as a duplicate of #12. **Wave-2 report:** [audits/13-wave2-validation-discovery.md](audits/13-wave2-validation-discovery.md). **Wave-3 report:** [audits/14-wave3-validation-discovery.md](audits/14-wave3-validation-discovery.md). **Wave-4 report:** [audits/15-wave4-validation-discovery.md](audits/15-wave4-validation-discovery.md). **Wave-5 report:** [audits/16-wave5-validation-discovery.md](audits/16-wave5-validation-discovery.md). **Wave-6 report:** [audits/17-wave6-validation-discovery.md](audits/17-wave6-validation-discovery.md). **Wave-7 report:** [audits/18-wave7-validation-discovery.md](audits/18-wave7-validation-discovery.md). **Wave-8 report:** [audits/19-wave8-validation-discovery.md](audits/19-wave8-validation-discovery.md). **Wave-9 report:** [audits/20-wave9-validation-discovery.md](audits/20-wave9-validation-discovery.md). **Wave-10 report:** [audits/21-wave10-validation-discovery.md](audits/21-wave10-validation-discovery.md). **Detailed reports:** 21.
+**Date:** 2026-12-27 (wave-11 addendum 2026-12-28). **Repository:** public — https://github.com/docxology/audit-seediq-quantum-cybernesis. **GitHub Issues:** #1–#145 mirror the pre-wave-11 issue files; #146–#149 are added at closeout (after sync, GitHub Issues #1–#149 mirror the 149 issue files); #36 is closed as a duplicate of #12. **Wave-2 report:** [audits/13-wave2-validation-discovery.md](audits/13-wave2-validation-discovery.md). **Wave-3 report:** [audits/14-wave3-validation-discovery.md](audits/14-wave3-validation-discovery.md). **Wave-4 report:** [audits/15-wave4-validation-discovery.md](audits/15-wave4-validation-discovery.md). **Wave-5 report:** [audits/16-wave5-validation-discovery.md](audits/16-wave5-validation-discovery.md). **Wave-6 report:** [audits/17-wave6-validation-discovery.md](audits/17-wave6-validation-discovery.md). **Wave-7 report:** [audits/18-wave7-validation-discovery.md](audits/18-wave7-validation-discovery.md). **Wave-8 report:** [audits/19-wave8-validation-discovery.md](audits/19-wave8-validation-discovery.md). **Wave-9 report:** [audits/20-wave9-validation-discovery.md](audits/20-wave9-validation-discovery.md). **Wave-10 report:** [audits/21-wave10-validation-discovery.md](audits/21-wave10-validation-discovery.md). **Wave-11 report:** [audits/22-wave11-validation-discovery.md](audits/22-wave11-validation-discovery.md). **Detailed reports:** 22.
 
 ## Overall assessment
 
@@ -25,23 +25,25 @@ Wave 9 independently re-reviewed all 140 prior issue files, found no retractions
 
 Wave 10 independently re-reviewed all 143 prior issue files, found no retractions, upgrades, downgrades, or new merges, triaged 8 discovery candidate headings (2 promoted to Issues 144–145; 5 merged as addenda; 1 already covered; an extracted-text binomial glyph was checked on rendered pages and rejected), and corrected wave-9 summary/locator artifacts. Its new findings are companion-level: companion [2] Figure 6(b) “QPE: no molecular hardware result at any n” is contradicted by companion [1]’s own Quantinuum H₂-2 QPE record (144, Minor), and companion [3] Appendix C QASM couples two “disjoint” lane corrections through one `bit[2] mc` register (`if (mc == 2)` drops the $109 correction when both lanes herald 1) (145, Minor).
 
+Wave 11 independently re-reviewed all 145 prior issue files, found no retractions, downgrades, upgrades, or new merges, triaged 12 discovery candidate headings (4 promoted to Issues 146–149; 8 merged as addenda; false positives rejected), and confirmed the wave-9/10 corrections and Issues 141–145. Its new findings are: companion [1] uses two incompatible CCSD(T) “gold band” thresholds (0.4 mHa vs 0.02 mHa), inflating reported precision (146, Medium); companion [1] credits Ross–Selinger with the older Selinger 2015 worst-case `K+4log₂(1/ε)` T-count and calls it “optimal” (147, Minor); companion [36] Figure 4 caption enumerates three items for a four-panel figure, leaving panel (a) undescribed (148, Minor); and companion [3]’s “grep-verifiable” negative-space claim and PROOF_CERTIFICATE’s `sorry 0 (grep: none)` are false as stated because the strings occur in comments/`#print axioms` (149, Minor; kernel verification unaffected). Addenda/corrections were applied to 005, 021, 068, 074, 089, 101, 109, 143, and 144.
+
 ## Severity summary
 
 | Severity / status | Count |
 |---|---:|
 | Critical | 4 |
 | Major | 13 |
-| Medium | 57 |
-| Minor | 69 |
-| **Active severity-counted** | **143** |
+| Medium | 58 |
+| Minor | 72 |
+| **Active severity-counted** | **147** |
 | Scope/boundary note | 1 |
 | Merged / duplicate | 1 |
-| **Active files incl. 001** | **144** |
-| **Total issue files** | **145** |
+| **Active files incl. 001** | **148** |
+| **Total issue files** | **149** |
 
 Definitions: **Critical** invalidates a headline thesis/public claim; **Major** is a material load-bearing error or overstatement substantially weakening a central claim; **Medium** is a local error/gap weakening a claim; **Minor** is metadata, typography, notation, or isolated citation/typographic issue. **Merged** files retain their stable ID but are excluded from active severity counts.
 
-**Active severity-counted issues:** 143 (4 Critical + 13 Major + 57 Medium + 69 Minor). Including boundary note 001: **144 active files**; plus merged 036: **145 total files**. Arithmetic checks: `4+13+57+69=143`; `143+1=144`; `144+1=145`; Major `14−1=13`; Medium `56+1=57`; Minor `67+2=69`.
+**Active severity-counted issues:** 147 (4 Critical + 13 Major + 58 Medium + 72 Minor). Including boundary note 001: **148 active files**; plus merged 036: **149 total files**. Arithmetic checks: `4+13+58+72=147`; `147+1=148`; `148+1=149`; Major `14−1=13`; Medium `57+1=58`; Minor `69+3=72`.
 
 ## Register by severity
 
@@ -72,7 +74,7 @@ Definitions: **Critical** invalidates a headline thesis/public claim; **Major** 
 | [086](issues/086.md) | Companion [1] “exact FCI” references are truncated active-space CAS energies; full-basis CCSD reverses “matched/exceeded CCSD” | Companion [1] §13.11/§16.2; Tables 25–27; Fig. 50; FQA lines :3645, :3697–3700, :3748, :3721; cross-ref 085, 022, 003, 067, 087 |
 | [117](issues/117.md) | Companion [2] H14 STO-6G “exact” energy is 77.6 µHa below the exact FCI ground state; variational violation | Companion [2] Table 6 :1019; Table 10 :1143; protocol :1000–1002; FAQ :910–916 |
 
-### Medium (57)
+### Medium (58)
 
 | Issue | Finding | Primary locations |
 | --- | --- | --- |
@@ -133,8 +135,9 @@ Definitions: **Critical** invalidates a headline thesis/public claim; **Major** 
 | [122](issues/122.md) | Theorem 2.2 oracle interface does not establish exact eigenpairs or supply certificates the proofs consume (ε→0 non-sequitur; certificate mismatch) | Companion [3] §2 :461–490; uses Theorems 7.7/8.6/9.5/10.7/11.10 |
 | [123](issues/123.md) | Governed W/Fchannel/Fprocess values are undefined and unreconciled with directly measured QPU Bell readouts; §19.5 certificate does not fit W=½−F | Main p.33:43–50, p.34:4–44; [1] Table 3 :899–911, §6.1, §10.4, §13.7, §19.5 :4372–4374 |
 | [132](issues/132.md) | Companion [1] says “no cached Clifford+T word” while §13.13–§13.14/Tables 21–22 require a keyed per-lane compile cache (lookup key, cache eviction, lane-reassignment invariants) | Companion [1] §8.2 :1134–1136; §11.2 :1692–1695; §12.2 :2016–2019; §13.13 :3132–3136; §13.14 :3169–3171; Tables 21–22 :3207–3220; notebook cell 16; cross-ref 067, 062, 004 |
+| [146](issues/146.md) | Companion [1] uses two incompatible CCSD(T) “gold band” thresholds (0.4 mHa vs 0.02 mHa), inflating reported precision | Companion [1] Table 25 :3579–3591; §12.8 :2402–2406; §16.2 :3700–3701; cross-ref 086, 087, 088 |
 
-### Minor (69)
+### Minor (72)
 
 | Issue | Finding | Primary locations |
 | --- | --- | --- |
@@ -207,6 +210,9 @@ Definitions: **Critical** invalidates a headline thesis/public claim; **Major** 
 | [143](issues/143.md) | Companion [3]/Lean overstate kernel-checked content: `pvsnp_theta_gap_strict` proves only `2<√5`; `pvsnp_size_superpoly` is a generic real-analysis fact unused by `P_neq_NP_of_proof_lower_bound` | Lean `Millennium.lean:282–303, 316–333`; [3] :2243–2248, :2304–2307, :2510, :2524–2525, Table 4 :2567–2570 |
 | [144](issues/144.md) | Companion [2] Figure 6(b) says “QPE: no molecular hardware result at any n,” contradicted by companion [1]’s own Quantinuum H₂-2 QPE+QEC record (May 2025) | [2] §4.3 :536–548; Fig. 6(b) :556–575; [1] §2.2 :455–461; §16 :3548–3552 |
 | [145](issues/145.md) | Companion [3] Appendix C QASM couples two “disjoint” lane corrections through shared `bit[2] mc`; `if (mc == 2)` drops the $109 correction when both lanes herald 1 | [3] Appendix C :2836–2844; Fig. 11 :2815–2818; Fig. 13 :2850–2853 |
+| [147](issues/147.md) | Companion [1] credits Ross–Selinger with the older Selinger 2015 worst-case `K+4log₂(1/ε)` T-count and calls it “optimal” | Companion [1] §13.4 :2665–2667; Table 15 :2701–2710; [27] :4755–4756; cross-ref 004, 096 |
+| [148](issues/148.md) | Companion [36] Figure 4 caption enumerates three items for a four-panel figure, leaving panel (a) undescribed | Companion [36] :653, :664, :671, :685–689 (PDF pp.12–13, §10.2); cross-ref 091, 127, 078 |
+| [149](issues/149.md) | Companion [3] “grep-verifiable” negative-space claim and PROOF_CERTIFICATE `sorry 0 (grep: none)` are false as stated: strings occur in comments/`#print axioms` | Companion [3] §6 :909–914 (p.17); `PROOF_CERTIFICATE.md:22–23`; `Millennium.lean:11–12,47,69,87,383–404`; `Tower.lean:7–14,28–30`; cross-ref 050, 143 |
 
 ### Scope / boundary note (1)
 
@@ -316,6 +322,13 @@ Definitions: **Critical** invalidates a headline thesis/public claim; **Major** 
 - **New issues:** 144 companion [2] QPE reach-map contradiction; 145 companion [3] Appendix C QASM shared-register conditional correction.
 - **Corrections:** report 20 Issue 137 two-qubit sign statement; Issue 066 bracket 999,999.793417127 and Appendix A ambiguity; Issue 142 nine-lane/four-qubit wording; Issue 101 severity header; Issue 008 5JYT tag/native-D99 wording; check-script smooth-count labels. Addenda to 082 (40–160× cold baseline), 106 (BKW citation/δ≈0.31), 135 (≈700,000-gate claim), 143 (`WHY_THIS_IS_PROOF.md`), 066.
 - **Verified wave-9 fixes:** H₂O 0.9572 Å/104.50° (CAS 0.180 µHa; FCI −75.012413103; CCSD−FCI 0.116298 mHa; 3-det gap 38.610 µHa); `N(10^6)=1,747,146`; Issue 137 rotated Y₀Y₁ eigenvalue −1; Issues 141–143 valid. A scout claim that notebook outputs were absent was rejected after direct JSON inspection (37 executed cells with outputs).
+
+## Wave-11 validation and discovery notes (2026-12-28)
+
+- **Revalidation:** all 145 prior issue files revalidated; no retractions, downgrades, upgrades, or new merges. All wave-9/10 corrections and Issues 141–145 confirmed. 12 discovery candidate headings triaged: 4 promoted (146–149), 8 merged as addenda; false positives rejected (including a notebook-output-absence claim rejected against 75 cells/37 outputs, binomial glyph, Barker-11, Fig. 4 quadrant, and duplicate/context leads).
+- **New issues:** 146 companion [1] two incompatible CCSD(T) “gold band” thresholds (0.4 mHa vs 0.02 mHa) inflating precision (Medium; 0.02/0.012643=1.582, 0.02/0.018189=1.100, 0.02/0.000595=33.61 vs 0.4 mHa 31.6×/22.0×/672×; threshold ratio 20×); 147 companion [1] Ross–Selinger attribution to older Selinger 2015 `K+4log₂(1/ε)` T-count and “optimal” claim (Minor); 148 companion [36] Fig. 4 caption three items for four panels (Minor); 149 companion [3]/Lean “grep-verifiable” negative-space claim and `sorry 0 (grep: none)` false for comments/`#print axioms` (Minor).
+- **Addenda/corrections:** 005 (Tomar Zenodo v8 certified upper bound C ≤ 0.40069634; Fig. 16C precision), 021 (Fig. 10 provenance/mixed references), 068 (⊕ vs ⊗ notation), 074 (exact five-veto coefficient sum 0.0644056 Ha; per-group mean 0.0223726889 Ha), 089 (2^125/Fig. 12), 101 (97.5% CVA wording), 109 (FAQ universal H₂), 143 (paraphrase), 144 (locator); 008 duplicate.
+- **Final active register (eleven-wave):** 4 Critical, 13 Major, 58 Medium, 72 Minor (147 severity-counted active issues), 1 boundary note (148 active files including 001), plus 1 merged duplicate (149 total issue files); 22 detailed reports.
 
 ## Access limits / `[UNVERIFIED]`
 
