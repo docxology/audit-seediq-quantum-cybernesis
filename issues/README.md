@@ -1,6 +1,6 @@
 # Itemized issues
 
-The numbers are stable identifiers. Issue 001 records the proprietary-method boundary; Issues 002–035 and 037–102 are active substantive findings; Issue 036 is a merged duplicate of 012. **Active register: 4 Critical, 13 Major, 45 Medium, 38 Minor, 1 boundary note (101 active files); 1 merged duplicate; 102 total issue files.** See [`VALIDATED_ISSUE_REGISTER.md`](../VALIDATED_ISSUE_REGISTER.md) for normalized counts, status, and evidence.
+The numbers are stable identifiers. Issue 001 records the proprietary-method boundary; Issues 002–035 and 037–116 are active substantive findings; Issue 036 is a merged duplicate of 012. **Active register (six-wave): 4 Critical, 13 Major, 49 Medium, 48 Minor (114 severity-counted active issues), 1 boundary note (115 active files including 001); 1 merged duplicate; 116 total issue files.** See [`VALIDATED_ISSUE_REGISTER.md`](../VALIDATED_ISSUE_REGISTER.md) for normalized counts, status, and evidence.
 
 - [001 · Scope of the review and proprietary boundary](001.md) — Scope/boundary note
 - [002 · “Surpassing AlphaFold” attributes a fitted pairwise comparator result to AlphaFold; no AlphaFold evaluation is reported](002.md) — **Critical**
@@ -104,3 +104,17 @@ The numbers are stable identifiers. Issue 001 records the proprietary-method bou
 - [100 · Companion [1] audit-ledger/metadata slips: “30 identifiers per run”, Pittsburgh log date, Table 18 0.911 vs 0.910, Marrakesh/Fez 0.65× vs 0.695×](100.md) — **Minor**
 - [101 · Companion [4] FRTB P&L Attribution claim misstates Basel MAR32 PLA](101.md) — **Minor**
 - [102 · Main PDF outline omits Appendix F and References and mis-nests §14–§21 under the p.39 divider](102.md) — **Minor**
+- [103 · Companion [1] FAQ says all three BeH₂ transition-state runs committed byte-identically despite differing veto profiles; the 4-D run differs by 5.546 µHa and all three TS runs had zero vetoes](103.md) — **Medium**
+- [104 · Companion [3] Poincaré positive-control Lemma 3.3 states a false normalized-Ricci-flow monotonicity bound](104.md) — **Medium**
+- [105 · Companion [3] Theorem 9.5 “class-wide” Navier–Stokes depletion constants are scaling-impossible and `Sσ` is undefined](105.md) — **Medium**
+- [106 · Companion [3] P≠NP hard family is random 3-XOR/planted parity, which is in P and not an NP-complete family](106.md) — **Medium**
+- [107 · Companion [1] prints two different maximum transpiled depths for the same H₂O Fez λ=5 circuits (d=131 vs d=133)](107.md) — **Minor**
+- [108 · Companion [1] says LiH’s 15.16 mHa correlation gap is “roughly 5× the H₂ STO-3G correlation” — inverted from the paper’s own values](108.md) — **Minor**
+- [109 · Companion [1] §16 comparison list mis-cites [18], omits four bibliography entries, and misstates the H₂ benchmark scope](109.md) — **Minor**
+- [110 · Companion [1] Quantinuum H₂-2 18 mHa comparison omits ±10/±13 mHa uncertainty, arXiv versions, and uses best-run 1,146×/30,000× ratios](110.md) — **Minor**
+- [111 · Companion [1] §18 hardware description has errors (Heron r2 release date, “1D heavy-hex”) and Table 28 omits two of five chips](111.md) — **Minor**
+- [112 · Companion [36] Theorem 11.1 “strictly downhill” statement ladder is not valid: finite saturated count at T=1000 does not entail global positive proportion; (C)⇒(D) definition-dependent](112.md) — **Minor**
+- [113 · Companion [4] misdescribes the FRTB-IMA ES matrix (“63 … 21 base ES across three liquidity-horizon scenario sets … 250 P&L scenarios”)](113.md) — **Minor**
+- [114 · Companion [4] validation sweep counts/metrics are inconsistent or undefined (5,000 vs 20,000; 13 named; 26 scenarios; 0.044% vs MC; “every figure a live re-run” caption)](114.md) — **Minor**
+- [115 · Teleportation correction notation inconsistent: companion [1] Figure 15/caption `X^a Z^b` vs main Figure 23 `X^b Z^a`](115.md) — **Minor**
+- [116 · Main §17 says benchmarks returned “not better constructions but proofs” while the paper claims improved 520-element discrepancy and 404-addition rank-48 constructions](116.md) — **Minor**

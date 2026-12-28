@@ -4,6 +4,21 @@ All notable changes to `audit-seediq-quantum-cybernesis` are documented here.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-27
+
+### Added
+
+- Wave-6 independent validation and discovery report (`audits/17-wave6-validation-discovery.md`) and six-wave severity-calibration disposition.
+- 14 validated new issue files (103–116): 4 Medium (103–106) and 10 Minor (107–116).
+- Wave-6 findings: companion [1] FAQ BeH₂-TS byte-identity/veto contradiction (103), LiH correlation 5× inversion (108), §16 comparison citations/H₂ scope (109), Quantinuum H₂-2 uncertainty/version (110), §18 hardware description/Table 28 (111), H₂O depth 131 vs 133 (107); companion [3] false normalized-Ricci-flow bound (104), scaling-impossible NS depletion constants (105), 3-XOR NP-family (106); companion [36] Theorem 11.1 ladder (112); companion [4] FRTB-IMA ES matrix (113), validation counts (114); main-paper teleportation notation (115) and §17 wording (116).
+- Wave-6 corrections/addenda to existing issues: H₂O is 3-orbital CAS(4e,3o) in 086–088; Issue 026/049 exact analyses; 022 variance ~17 orders; 013 endpoint 2.32×10⁻¹⁰; 020 locators; 028 0.5 nHa; 038 hyperlinks/[42]/[2]/[3]; 050 counts/axiom footprint; 067/083/085–088; 090 expected breach 5.0; 094 locator; 099 three-chip; 021 40×20-char IDs; 044 raw PDB conformers; 075 STAC/Game Over; 102 bookmark titles; plus 004/006/008/014/017/022/023/033/034/042/058/059/062/063/066/068/070/076/089/091/092/096/097/100 etc.
+
+### Changed
+
+- Independent re-validation of all 102 prior issue files: no retractions and no severity changes; 43 candidates triaged (14 promoted, 27 merged/redirected, 2 dropped, 0 held).
+- Active register now 114 severity-counted active issues (4 Critical, 13 Major, 49 Medium, 48 Minor) plus 1 boundary note (115 active files) and 1 merged duplicate (116 total files); 17 detailed reports.
+- Corrected outdated wave-5 report/register/top-doc statements (H₂O active-space, Issue 026, 049, 083/090/102 and counts).
+
 ## [0.5.0] - 2026-12-27
 
 ### Added

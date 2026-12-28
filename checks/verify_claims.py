@@ -371,6 +371,121 @@ def wave5_arithmetic_checks() -> None:
     check(close((-74.967266786 - (-75.012569957)) * 1000, 45.303171, 1e-6), "H2O committed -74.967266786 lies 45.303 mHa above full STO-3G FCI")
 
 
+def wave6_arithmetic_checks() -> None:
+    # Companion [1] H2O 3-orbital CAS(4e,3o) active {3,4,5}/frozen {0,1,2}
+    check(math.comb(3, 2) ** 2 == 9, "H2O CAS(4e,3o) fixed-Sz determinant dimension C(3,2)^2 = 9")
+    check(close((-74.9673107 - (-74.967318)) * 1e6, 7.3, 0.05), "H2O 3-orbital CAS(4e,3o) -74.9673107 differs from printed -74.967318 by 7.3 uHa")
+    total_terms, measured_terms = 62, 61
+    all_z_incl_id, all_z_nonid = 22, 21
+    qwc_sizes = [21, 7, 7, 4, 4, 4, 4, 2, 2, 2, 2, 1, 1]
+    check(total_terms == 62 and measured_terms == 61 and total_terms - 1 == measured_terms, "H2O Hamiltonian has 62 total Pauli terms = 61 measured/non-identity + identity")
+    check(all_z_incl_id - 1 == all_z_nonid == 21, "H2O has 22 all-Z terms including identity (21 non-identity)")
+    check(len(qwc_sizes) == 13 and sum(qwc_sizes) == measured_terms, "Table 9 13 QWC groups sizes 21+7+7+4+4+4+4+2+2+2+2+1+1 sum to 61 non-identity terms")
+    check(133 - 131 == 2, "Companion [1] prints H2O Fez d=131 (§11.4) vs d=133 (§18.2) for the same lambda=5 circuits")
+
+    # Issue 026 contact-turnover ratios (C-alpha 8 A, |i-j|>2, common-residue Jaccard)
+    check(118 + 140 - 203 == 55, "lymphotactin contact counts |A|=118, |B|=140, union=203 give intersection 55")
+    check(close((1 - 55 / 203) * 100, 72.9064, 1e-4), "lymphotactin turnover 1 - 55/203 = 72.9064%")
+    adk_open_closed = [(505, 636), (504, 635), (504, 636), (501, 637), (499, 643), (498, 642), (495, 639), (495, 637), (502, 641), (503, 638), (500, 637), (497, 638), (507, 628), (500, 633), (506, 632), (503, 633), (505, 641), (504, 640), (506, 640), (504, 640)]
+    adk_open_closed_chain_a = [(505, 636), (499, 643), (502, 641), (507, 628), (505, 641)]
+    adk_closed_closed = [(563, 600), (557, 608), (553, 604), (566, 600), (562, 598), (539, 619), (537, 624), (562, 607), (564, 605), (555, 609), (555, 601), (559, 606), (566, 593), (532, 625), (535, 625), (562, 606), (565, 603), (548, 610), (562, 605), (560, 601), (532, 627), (531, 631), (556, 614), (558, 612), (552, 607), (554, 599), (531, 620), (532, 622), (552, 610), (554, 608), (565, 597), (534, 626), (535, 628), (560, 611), (562, 609), (532, 622), (533, 624), (559, 606), (561, 604), (561, 594), (539, 624), (538, 625), (537, 629), (537, 629), (583, 591)]
+    adk_oc_turn = [1 - inter / union for inter, union in adk_open_closed]
+    adk_oc_a_turn = [1 - inter / union for inter, union in adk_open_closed_chain_a]
+    adk_cc_turn = [1 - inter / union for inter, union in adk_closed_closed]
+    check(close(sum(adk_oc_turn) / len(adk_oc_turn) * 100, 21.2422, 1e-4), "AdK 20 open-closed pairs mean turnover = 21.2422%")
+    check(close(sum(adk_oc_a_turn) / len(adk_oc_a_turn) * 100, 21.0323, 5e-4), "AdK chain-A-only open-closed mean turnover = 21.0323%")
+    check(close(sum(adk_cc_turn) / len(adk_cc_turn) * 100, 9.8472, 1e-4), "AdK 45 closed-closed pairs mean turnover = 9.8472%")
+    check(close(min(adk_oc_turn) * 100, 19.2675, 1e-4) and close(max(adk_oc_turn) * 100, 22.5352, 1e-4), "AdK open-closed turnover range = 19.2675-22.5352%")
+    check(close(min(adk_cc_turn) * 100, 1.3536, 1e-4) and close(max(adk_cc_turn) * 100, 15.8479, 1e-4), "AdK closed-closed turnover range = 1.3536-15.8479%")
+
+    # Issue 049 Weinreich Table 1 / replicate ANOVA transforms
+    def rank_values(y: list[float], method: str = "average") -> list[float]:
+        order = sorted(range(len(y)), key=lambda i: y[i])
+        ranks = [0.0] * len(y)
+        i = 0
+        while i < len(order):
+            j = i
+            while j + 1 < len(order) and y[order[j + 1]] == y[order[i]]:
+                j += 1
+            r = ((i + j) / 2.0 + 1.0) if method == "average" else (i + 1.0)
+            for t in range(i, j + 1):
+                ranks[order[t]] = r
+            i = j + 1
+        return ranks
+
+    def anova_ge3_share(y: list[float]) -> tuple[float, float, float]:
+        vals = [float(v) for v in y]
+        n = len(vals)
+        step = 1
+        while step < n:
+            for start in range(0, n, step * 2):
+                for k in range(start, start + step):
+                    a, b = vals[k], vals[k + step]
+                    vals[k] = a + b
+                    vals[k + step] = a - b
+            step *= 2
+        by_order = [0.0] * 6
+        for mask in range(1, n):
+            c = vals[mask] / n
+            by_order[bin(mask).count("1")] += c * c
+        total = sum(by_order[1:])
+        inter = total - by_order[1]
+        ge3 = sum(by_order[3:])
+        return ge3 / total, ge3 / inter, (by_order[3] + by_order[4]) / inter
+
+    weinreich_table1 = [0.088, 1.4, 0.063, 32, 0.13, 360, 0.18, 360, 0.088, 23, 1.4, 360, 1.4, 2100, 0.80, 2900, 0.088, 1.4, 0.088, 360, 0.18, 360, 0.18, 2100, 0.088, 360, 0.088, 360, 2.0, 1500, 1.4, 4100]
+    weinreich_rep1 = [0.088, 1.4, 0.088, 32, 0.13, 360, 0.18, 360, 0.088, 23, 1.4, 360, 1.4, 2100, 1.0, 2900, 0.088, 1.4, 0.088, 360, 0.18, 360, 0.18, 2100, 0.088, 360, 0.088, 360, 1.4, 1500, 1.4, 4100]
+    weinreich_rep2 = [0.088, 1.4, 0.063, 32, 0.088, 360, 0.13, 360, 0.088, 23, 1.4, 360, 1.4, 2100, 0.71, 2900, 0.088, 1.4, 0.088, 360, 0.18, 360, 0.18, 2100, 0.088, 360, 0.088, 360, 2.8, 2100, 1.4, 4100]
+    weinreich_rep3 = [0.088, 1.4, 0.063, 32, 0.18, 360, 0.18, 360, 0.088, 23, 1.4, 360, 1.4, 2100, 0.71, 2900, 0.088, 1.4, 0.088, 360, 0.18, 360, 0.18, 2100, 0.088, 360, 0.088, 360, 2.0, 1500, 1.4, 4100]
+    weinreich_rep_mean = [(a + b + c) / 3 for a, b, c in zip(weinreich_rep1, weinreich_rep2, weinreich_rep3)]
+    raw_total, raw_inter, _ = anova_ge3_share(weinreich_table1)
+    avg_total, avg_inter, avg_34 = anova_ge3_share(rank_values(weinreich_table1, "average"))
+    min_total, min_inter, _ = anova_ge3_share(rank_values(weinreich_table1, "min"))
+    rep_total, rep_inter, _ = anova_ge3_share(rank_values(weinreich_rep_mean, "average"))
+    check(close(raw_total, 0.124511, 1e-5) and close(raw_inter, 0.257295, 1e-5), "Issue 049 Table 1 raw MIC: >=3-body share 12.4511% total / 25.7295% interaction")
+    check(close(avg_inter, 0.707242, 1e-5) and close(avg_34, 0.690241, 1e-5), "Issue 049 Table 1 average-rank: 0.70724 interaction (orders >=3), 0.69024 (orders 3-4)")
+    check(close(min_inter, 0.610078, 1e-5), "Issue 049 Table 1 rank-min tie convention: 0.61008 interaction (not ordinal)")
+    check(close(rep_inter, 0.684370, 1e-5) and close(rep_total, 0.047480, 1e-5), "Issue 049 replicate-mean + average-rank: 68.437% interaction (4.748% total)")
+
+    # Issue 083 Hardy-Z residual factors and Table 5/Table 6 ranges
+    t4_factor = 6.347e-13 / 1.34e-20
+    check(close(round(t4_factor / 1e7, 2), 4.74, 1e-9) and not close(t4_factor / 1e7, 2.1, 0.1), "Issue 083 t4 residual factor |Z(30.42487612586)|/printed = 4.74e7 (not 2.1e7)")
+    check(close(round(math.log10(1.02e5), 2), 5.01, 1e-9) and close(round(math.log10(1.32e8), 2), 8.12, 1e-9), "Issue 083 Table 5 residual ratios span 1.02e5-1.32e8 = 5.01-8.12 orders")
+    check(close(round(8.81e-16 / 8.61e-21 / 1e5, 2), 1.02, 1e-9), "Issue 083 Table 5 row 8: 8.81e-16/8.61e-21 = 1.02e5")
+    check(close(round(1.742e-5 / 3.74e-13 / 1e7, 2), 4.66, 1e-9), "Issue 083 Table 6 frontier row: 1.742e-5/3.74e-13 = 4.66e7")
+
+    # Issue 090 expected breaches at printed rates vs the 2.5% target
+    breach_rates = [0.0497, 0.0572, 0.0358, 0.0266]
+    expected_at_printed = [round(r * 200, 2) for r in breach_rates]
+    check(expected_at_printed == [9.94, 11.44, 7.16, 5.32], "Issue 090 expected breaches 9.94/11.44/7.16/5.32 are each printed breach rate x 200 days")
+    check(close(0.025 * 200, 5.0) and not close(0.025 * 200, 9.94, 0.1), "Issue 090 2.5% target over 200 days = 5.0 expected breaches (not the printed-rate values)")
+    check([round(25 / 200, 3), round(12 / 200, 3), round(16 / 200, 3), round(14 / 200, 3)] == [0.125, 0.06, 0.08, 0.07], "Issue 090 crisis fractions 25/12/16/14 over 200 = 12.5/6.0/8.0/7.0%")
+    check([round(x, 1) for x in [25 / 0.0497, 12 / 0.0572, 16 / 0.0358, 14 / 0.0266]] == [503.0, 209.8, 446.9, 526.3], "Issue 090 implied crisis lengths 25/0.0497, 12/0.0572, 16/0.0358, 14/0.0266 = 503.0/209.8/446.9/526.3 days")
+
+    # H2 commit span and reference shift below true electronic FCI
+    true_h2_fci = -1.857275030202
+    shift_lo = (true_h2_fci - (-1.914778348512)) * 1000
+    shift_hi = (true_h2_fci - (-1.915352080511)) * 1000
+    check(close(shift_lo, 57.5033, 1e-3) and close(shift_hi, 58.0771, 1e-3), "H2 10 commits lie 57.503-58.077 mHa below true electronic FCI")
+    check(close(round(shift_lo / 1.6, 2), 35.94, 1e-9) and close(round(shift_hi / 1.6, 2), 36.30, 1e-9), "H2 commit shifts are 35.94-36.30x the 1.6 mHa chemical-accuracy threshold")
+    check(close((true_h2_fci - (-1.915367755)) * 1000, 58.0927, 1e-3), "H2 reference six-term -1.915367755 is 58.0927 mHa below true electronic FCI")
+
+    # Companion [1] LiH/H2O correlation-energy ratio wording
+    check(close(round(15.16 / 78.403, 5), 0.19336, 1e-9), "15.16 mHa vs paper H2 correlation 78.403 mHa = 0.19336 (~1/5, not 5x)")
+    check(close(round(15.16 / 20.307, 4), 0.7465, 1e-9), "15.16 mHa vs true H2 STO-3G correlation 20.307 mHa = 0.7465")
+    check(close(round(15.16 / 3.034, 3), 4.997, 1e-9), "15.16 mHa vs BeH2 equilibrium gap 3.034 mHa = 4.997 (~5x)")
+
+    # Companion [1] Quantinuum H2-2 comparison ratios
+    check(close(round(18 / 0.0157, 1), 1146.5, 1e-9), "Quantinuum 18 mHa / 0.0157 mHa = 1,146.5x best-run ratio")
+    check(close(round(1.0 / 0.0157, 1), 63.7, 1e-9) and close(round(1.3 / 0.0157, 1), 82.8, 1e-9), "Quantinuum 1.0/1.3 mHa updated ratios vs 0.0157 = 63.7x/82.8x")
+    check(close(round(18 / 0.000595, 0), 30252.0, 1e-9), "Quantinuum 18 mHa / 0.000595 mHa = 30,252x")
+
+    # Companion [4] validation sweep counts and error ratio
+    check(4 * 5000 == 20000, "Companion [4] 20,000-option sweep is 4x the 5,000-option sweep")
+    check(close(round(1.5e-12 / 4.17e-13, 2), 3.60, 1e-9), "Companion [4] 5,000-case worst error 1.5e-12 is 3.60x the 20,000-case 4.17e-13")
+    # Issue 115 (teleportation correction ordering X^a Z^b vs X^b Z^a) is non-numeric and not checked here.
+
+
 def optional_gb1(path: Path) -> None:
     aa = "ACDEFGHIKLMNPQRSTVWY"
     rows = list(csv.DictReader(path.open(newline="")))
@@ -549,6 +664,7 @@ def main(argv: list[str] | None = None) -> int:
     wave3_arithmetic_checks()
     wave4_arithmetic_checks()
     wave5_arithmetic_checks()
+    wave6_arithmetic_checks()
     if args.gb1_csv:
         optional_gb1(args.gb1_csv)
     if args.pdb_dir:
