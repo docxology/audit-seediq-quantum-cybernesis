@@ -486,6 +486,146 @@ def wave6_arithmetic_checks() -> None:
     # Issue 115 (teleportation correction ordering X^a Z^b vs X^b Z^a) is non-numeric and not checked here.
 
 
+def wave7_arithmetic_checks() -> None:
+    # Issue 117 companion [2] H14 STO-6G exact FCI dimension and below-FCI residual
+    check(math.comb(14, 7) ** 2 == 11_778_624, "H14 STO-6G fixed-Sz determinant dimension C(14,7)^2 = 11,778,624")
+    check(close(abs((-7.5844683993) - (-7.584390822328)) * 1e6, 77.57697, 1e-3),
+          "companion [2] H14 value is 77.577 uHa below exact FCI (-7.584390822328)")
+
+    # Issue 118 BeH2 TS bit convention [alpha0,alpha1,alpha2,beta0,beta1,beta2], q0 = alpha0 MSB
+    def sector(idx: int) -> tuple[int, int]:
+        bits = f"{idx:06b}"
+        return bits[:3].count("1"), bits[3:].count("1")
+
+    def flip_bits(idx: int, positions: tuple[int, ...]) -> int:
+        return idx ^ sum(1 << (5 - p) for p in positions)
+
+    na54, nb54 = sector(54)
+    na57, nb57 = sector(57)
+    check(f"{54:06b}" == "110110" and (na54, nb54) == (2, 2), "BeH2 TS index 54 = 0b110110 has N_alpha=2, N_beta=2 (M_s=0)")
+    check(f"{57:06b}" == "111001" and (na57, nb57) == (3, 1), "BeH2 TS index 57 = 0b111001 has N_alpha=3, N_beta=1 (M_s=+1)")
+    check(flip_bits(54, (2, 3, 4, 5)) == 57 and (na54 % 2, nb54 % 2) == (0, 0) and (na57 % 2, nb57 % 2) == (1, 1),
+          "BeH2 R1=IIYXXX maps |110110>=54 to 57 and flips both alpha/beta parity, so parity-conserving H[54,57]=0")
+    check(flip_bits(54, (4, 5)) == 53 and f"{53:06b}" == "110101", "BeH2 R2=IIIIYX maps |110110>=54 to 53")
+    check(close((-15.110893531 - (-15.376741525)) * 1000, 265.848, 1e-3),
+          "BeH2 paper rank-5 vector expectation -15.110893531 is 265.848 mHa above CASCI ground -15.376741525")
+    check(close((-15.377325 - (-15.377527)) * 1000, 0.202, 1e-3),
+          "BeH2 near-matching geometry CAS -15.377325 is 0.202 mHa above printed -15.377527")
+
+    # Issue 119 Table 16 pcz on lane edge vs selected coupling-edge run values
+    edge_runs = {
+        "Fez": [0.2859, 0.2817, 0.2575, 0.2081, 0.2243],
+        "Marrakesh": [0.1094, 0.1941, 0.1778, 0.2306, 0.1621],
+        "Kingston": [0.1463, 0.2022, 0.2000, 0.2685, 0.1898],
+        "Pittsburgh": [0.0779, 0.0680, 0.0769, 0.0765, 0.1346],
+    }
+    table16_pcz = {"Fez": 0.310, "Marrakesh": 0.283, "Kingston": 0.197, "Pittsburgh": 0.397}
+    chip_order = ("Fez", "Marrakesh", "Kingston", "Pittsburgh")
+    means = {chip: sum(vals) / len(vals) for chip, vals in edge_runs.items()}
+    maxes = {chip: max(vals) for chip, vals in edge_runs.items()}
+    check([round(means[chip], 4) for chip in chip_order] == [0.2515, 0.1748, 0.2014, 0.0868],
+          "Table 16 campaign selected-edge pcz means are Fez 0.2515%, Marrakesh 0.1748%, Kingston 0.2014%, Pittsburgh 0.0868%")
+    check([round(table16_pcz[chip] / means[chip], 3) for chip in chip_order] == [1.233, 1.619, 0.978, 4.575],
+          "Table 16 pcz / selected-edge mean ratios are Fez 1.233x, Marrakesh 1.619x, Kingston 0.978x, Pittsburgh 4.575x")
+    check([round(table16_pcz[chip] / maxes[chip], 3) for chip in chip_order] == [1.084, 1.227, 0.734, 2.949],
+          "Table 16 pcz / selected-edge max ratios are Fez 1.084x, Marrakesh 1.227x, Kingston 0.734x, Pittsburgh 2.949x")
+    check([round(x * 100, 3) for x in (0.00197, 0.00283, 0.00310)] == [0.197, 0.283, 0.310],
+          "Table 28/30 median cz errors 0.00197/0.00283/0.00310 equal Table 16 0.197/0.283/0.310% for three chips")
+    check(close(0.397 / 0.310, 1.2806, 1e-4), "Pittsburgh 0.397 / Fez 0.310 = 1.2806x matches section 4.2 '1.28x higher'")
+
+    # Issue 120 IBM 2029 Starling roadmap: gross code [[144,12,12]], 100M gates on 200 logical qubits
+    check(144 + 144 == 288 and 288 // 12 == 24, "IBM gross code [[144,12,12]] = 144 data + 144 check = 288 physical qubits for 12 logical (24:1)")
+    check(100_000_000 // 200 == 500_000, "IBM 2029 Starling target 100M gates / 200 logical qubits = 500,000 gates per logical qubit")
+
+    # Issue 121 Lemma 9.3 affine curl field and amplitude scaling exponents
+    affine_curl_diag = (-0.5, -0.5, 1.0)  # curl A_lin = (-x/2, x - y/2, z)
+    check(close(sum(affine_curl_diag), 0.0), "Lemma 9.3 affine curl field is divergence-free (-0.5 - 0.5 + 1 = 0)")
+    check(close(affine_curl_diag[2], 1.0), "Lemma 9.3 affine curl field has S_zz = 1")
+    check(3 != 2 and 3 > 2, "Lemma 9.3 amplitude scaling: int|omega|^3 ~ A^3 vs int|grad omega|^2 ~ A^2 and Omega ~ A^2 (exponents 3 != 2)")
+
+    # Issue 122 Theorem 2.2 L2([0,1]) multiplication-by-x residual eps/sqrt(3)
+    eps = 1e-3
+    residual = eps / math.sqrt(3)
+    check(close(residual, 0.0005773502691896258, 1e-15) and 0 < residual < eps,
+          "Theorem 2.2 L2 continuous-spectrum residual ||(H-0)psi_eps|| = eps/sqrt(3) = 0.00057735 for eps=1e-3")
+
+    # Issue 123 Bell-state witness W = 1/2 - F, readouts, and Fgov consistency
+    readouts = [0.9175, 0.9195, 0.9240, 0.9085, 0.917]
+    witness_from_f = [0.5 - f for f in readouts]
+    check(all(close(w, expected, 1e-9) for w, expected in zip(witness_from_f, [-0.4175, -0.4195, -0.4240, -0.4085, -0.4170])),
+          "W=1/2-F maps direct Bell readouts 0.9175/0.9195/0.9240/0.9085/0.917 to -0.4175/-0.4195/-0.4240/-0.4085/-0.4170")
+    check(close((2 * 0.9175 + 1) / 3, 0.945, 1e-9), "Teleportation Favg=(2F+1)/3 at direct Bell F=0.9175 gives 0.9450, not 0.9921")
+    check(close((3 * 0.9921 - 1) / 2, 0.98815, 1e-9), "Favg=0.9921 requires Bell resource F=(3*0.9921-1)/2 = 0.98815, not 0.9175")
+    check(close(2 * 0.917 - 1, 0.834, 1e-9), "Bell-diagonal concurrence 2F-1 at F=0.917 is 0.834, not 1.0000")
+    check(close(0.5 - 0.999942, -0.499942, 1e-9) and not close(0.5 - 0.999942, -0.487, 1e-4) and close(-0.487 - (-0.5), 0.013, 1e-9),
+          "W=1/2-F at F=0.999942 is -0.499942 (matches section 10.4 -0.4999), not section 19.5 -0.487 (0.013 above -0.500)")
+    check(close(0.5 - 1.0000, -0.5, 1e-9) and close(0.5 - 0.9921, -0.4921, 1e-9),
+          "W=1/2-F with Fgov=1.0000 gives -0.500, while Fchannel/Fprocess=0.9921 gives -0.4921 (Fgov is admissibility pass-rate)")
+
+    # Issue 124 Bell-state fidelity separable bound 1/2 vs teleportation 2/3 and normalized witness
+    check(close((2 * 0.5 + 1) / 3, 2 / 3, 1e-12), "Classical average teleportation fidelity bound from Bell F=1/2 is (2*0.5+1)/3 = 2/3")
+    check(0.5 < 2 / 3, "Bell-state fidelity separability bound 1/2 is below the teleportation-channel bound 2/3")
+    xx = [[0, 0, 0, 1], [0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]]
+    yy = [[0, 0, 0, -1], [0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, 0]]
+    zz = [[1, 0, 0, 0], [0, -1, 0, 0], [0, 0, -1, 0], [0, 0, 0, 1]]
+    witness = [[((3 if i == j else 0) - xx[i][j] - yy[i][j] - zz[i][j]) / 6 for j in range(4)] for i in range(4)]
+
+    def expectation(vec: list[float]) -> float:
+        matvec = [sum(witness[i][j] * vec[j] for j in range(4)) for i in range(4)]
+        return sum(vec[i] * matvec[i] for i in range(4))
+
+    inv_sqrt2 = 1 / math.sqrt(2)
+    comp_values = [expectation([1.0 if i == j else 0.0 for j in range(4)]) for i in range(4)]
+    check(all(close(value, expected, 1e-9) for value, expected in zip(comp_values, [1 / 3, 2 / 3, 2 / 3, 1 / 3])),
+          "Normalized witness (3I-XX-YY-ZZ)/6 has separable max 2/3 on computational basis |01>,|10> (1/3 on |00>,|11>)")
+    check(close(expectation([0, inv_sqrt2, -inv_sqrt2, 0]), 1.0, 1e-9)
+          and close(expectation([inv_sqrt2, 0, 0, inv_sqrt2]), 1 / 3, 1e-9),
+          "Normalized witness gives 1 on |Psi-> and 1/3 on |Phi+>, so 2/3 can be a separable bound for a normalized witness")
+    psi_minus = [0, inv_sqrt2, -inv_sqrt2, 0]
+    reconstructed = [[(1 / 3 if i == j else 0) + (2 / 3) * psi_minus[i] * psi_minus[j] for j in range(4)] for i in range(4)]
+    check(all(close(witness[i][j], reconstructed[i][j], 1e-12) for i in range(4) for j in range(4)),
+          "Normalized witness equals I/3 + 2/3 |Psi-><Psi-|, with separable max 1/3 + 2/3*(1/2) = 2/3")
+
+    # Issue 125 grid resolution ceiling vs same-grid gradient maxima
+    check(9.036 < 11.54 and 9.036 < 12.35, "Companion [36] 9.036 grid ceiling is below reported sup|grad xi| 11.54-12.35 on the same 32^3 grid")
+
+    # Issue 127 Levinson 1974/1975 constants and rounded later bounds
+    check(0.3420 < 0.3474, "Levinson 1974 proved kappa >= 0.3420; 0.3474 is Levinson 1975 PNAS (0.3420 < 0.3474)")
+    check(round(0.4088, 3) == 0.409 and round(5 / 12, 3) == 0.417, "Conrey 0.4088 rounds to 0.409 and Pratt 5/12 rounds to 0.417")
+
+    # Issue 129 C(20,10) subsets and gap relative to binary64 machine epsilon
+    check(math.comb(20, 10) == 184_756, "C(20,10) = 184,756 subsets for choosing best 10 of 20 names")
+    eps64 = 2.220446049250313e-16
+    check(3.5e-18 < eps64 and close(eps64 / 3.5e-18, 63.44, 0.01),
+          "3.5e-18 optimality gap is 63.44x below binary64 machine epsilon 2.220446e-16")
+
+    # Issue 130 NISQ baseline 25 vs 20 mHa inconsistency
+    check(close((25 - 20) / 20, 0.25) and close(round((25 - 20) / 20 * 100, 1), 25.0),
+          "NISQ baselines 20 mHa vs 25 mHa differ by 5 mHa = 25% of 20 mHa")
+
+    # Issue 131 notebook reproducibility counts as offline constants (no notebook execution)
+    export_cells = [1, 3, 5, 9, 9, 11, 12, 17, 29, 31, 33, 37, 37, 39, 41, 58, 60, 62, 68, 69, 70, 72]
+    literal_csvs = {
+        3: ["campaign_stages.csv"],
+        5: ["qec_distance_table.csv"],
+        9: ["qm_primitives.csv", "universal_primitives.csv"],
+        17: ["pipeline_stages.csv"],
+        29: ["cross_chip_identity.csv"],
+        60: ["h2o_circuit_translation.csv"],
+        62: ["per_workload_circuit_specs.csv"],
+        69: ["magic_state_campaign_stats.csv"],
+        72: ["statistical_summary.csv"],
+    }
+    literal_files = [name for names in literal_csvs.values() for name in names]
+    check(len(export_cells) == 22 and len(set(export_cells)) == 20,
+          "Notebook has 22 .to_csv(...) exports across 20 cells (cells 9 and 37 export two each)")
+    check(len(literal_files) == 10 and len(set(literal_files)) == 10 and len(literal_csvs) == 9,
+          "Notebook exports 10 distinct literal/semi-literal CSVs across 9 cells")
+    check(set(literal_csvs) <= set(export_cells),
+          "All 9 literal/semi-literal CSV export cells are among the notebook export cells")
+    # Issues 126 and 128 are non-numeric and not checked here.
+
+
 def optional_gb1(path: Path) -> None:
     aa = "ACDEFGHIKLMNPQRSTVWY"
     rows = list(csv.DictReader(path.open(newline="")))
@@ -665,6 +805,7 @@ def main(argv: list[str] | None = None) -> int:
     wave4_arithmetic_checks()
     wave5_arithmetic_checks()
     wave6_arithmetic_checks()
+    wave7_arithmetic_checks()
     if args.gb1_csv:
         optional_gb1(args.gb1_csv)
     if args.pdb_dir:

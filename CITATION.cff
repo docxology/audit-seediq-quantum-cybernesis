@@ -10,6 +10,6 @@ authors:
 repository-code: "https://github.com/docxology/audit-seediq-quantum-cybernesis"
 url: "https://github.com/docxology/audit-seediq-quantum-cybernesis"
 license: "CC-BY-4.0"
-version: "0.6.0"
+version: "0.7.0"
 date-released: "2026-12-27"
 abstract: "Private CogSecSkills audit of the public claims, arithmetic, citations, and companion dependencies of Holt and Ovseyenko, Quantum Cybernesis (Zenodo 22901503)."

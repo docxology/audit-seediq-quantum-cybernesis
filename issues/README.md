@@ -1,6 +1,6 @@
 # Itemized issues
 
-The numbers are stable identifiers. Issue 001 records the proprietary-method boundary; Issues 002–035 and 037–116 are active substantive findings; Issue 036 is a merged duplicate of 012. **Active register (six-wave): 4 Critical, 13 Major, 49 Medium, 48 Minor (114 severity-counted active issues), 1 boundary note (115 active files including 001); 1 merged duplicate; 116 total issue files.** See [`VALIDATED_ISSUE_REGISTER.md`](../VALIDATED_ISSUE_REGISTER.md) for normalized counts, status, and evidence.
+The numbers are stable identifiers. Issue 001 records the proprietary-method boundary; Issues 002–035 and 037–131 are active substantive findings; Issue 036 is a merged duplicate of 012. **Active register (seven-wave): 4 Critical, 14 Major, 55 Medium, 56 Minor (129 severity-counted active issues), 1 boundary note (130 active files including 001); 1 merged duplicate; 131 total issue files.** See [`VALIDATED_ISSUE_REGISTER.md`](../VALIDATED_ISSUE_REGISTER.md) for normalized counts, status, and evidence.
 
 - [001 · Scope of the review and proprietary boundary](001.md) — Scope/boundary note
 - [002 · “Surpassing AlphaFold” attributes a fitted pairwise comparator result to AlphaFold; no AlphaFold evaluation is reported](002.md) — **Critical**
@@ -50,7 +50,7 @@ The numbers are stable identifiers. Issue 001 records the proprietary-method bou
 - [046 · Pairwise-ceiling theorem is overgeneralized to “every pairwise method” and “an entire model class”](046.md) — **Medium**
 - [047 · “Governance as engineering dissipative dynamics” inverts companion [1]’s substrate-noise Lindblad/GKSL model](047.md) — **Medium**
 - [048 · Rank-48 “surpasses AlphaEvolve / same benchmark objectives” substitutes a secondary addition-count metric and direct-evaluation baseline](048.md) — **Medium**
-- [049 · Figure 33’s cited β-lactamase 68.4% (and E. coli 33.9%) are not reproducible from the cited primary data; scale/transform conventions are undisclosed](049.md) — **Medium**
+- [049 · Figure 33’s β-lactamase 68.4% remains convention-dependent and E. coli 33.9% reproduces under a different undisclosed median+log convention; no single convention reproduces all seven bars; scale/transform conventions undisclosed](049.md) — **Medium**
 - [050 · Public Lean 4 package for companion [3] lacks the claimed six closed finals, `gftqc_*` certificates, and 27-theorem table; 404 lines not 427](050.md) — **Medium**
 - [051 · Figure 2D labels the order-≤3 held-out R² bar “Pair · triple · quadruple”](051.md) — **Minor**
 - [052 · Figure 3’s “QUANTUM ADVANTAGE +0.2685 above the pairwise ceiling” mixes a held-out R² with the full-grid mean-completed ceiling](052.md) — **Minor**
@@ -92,7 +92,7 @@ The numbers are stable identifiers. Issue 001 records the proprietary-method bou
 - [088 · Companion [1] state-preparation angles are seeded from classically diagonalized dense ground eigenvector; 2-D trial manifold does not span “full active-space configuration space”](088.md) — **Medium**
 - [089 · Companion [4] Table 2 ε⁻² path counts conflict with Table 5 “2,097,152 paths reach 10⁻⁶” by 10⁸](089.md) — **Medium**
 - [090 · Companion [4] Table 3 backtest counts/rates do not reconcile; caption “1.4–3.2 points” is wrong (1.08–3.22)](090.md) — **Medium**
-- [091 · Companion [36] claims certification of 10⁸ zeros at |ζ| ≤ 5.3×10⁻²⁴, inconsistent with [3]’s public 300-zero / worst 3.06×10⁻¹³ record](091.md) — **Medium**
+- [091 · Companion [36] claims certification of 10⁸ zeros at |ζ| ≤ 5.3×10⁻²⁴, inconsistent with [3]'s claimed first-300 record (only 24 printed) and worst 3.06×10⁻¹³](091.md) — **Medium**
 - [092 · Companion [3] Hodge closure relies on an unproved GFTQC oracle; public Lean support is only finite Künneth and vacuous tower aliases](092.md) — **Medium**
 - [093 · Companion [3] BSD “proof” is circular/oracle-dependent: m-Selmer equality asserted, algebraic-rank parity misapplied, Theorem 11.10 a GFTQC oracle](093.md) — **Medium**
 - [094 · Companion [1] “Nothing was simulated / every fidelity is real hardware output” contradicts its disclosed GKLS/Lindblad substrate model and model-derived observables](094.md) — **Medium**
@@ -108,7 +108,7 @@ The numbers are stable identifiers. Issue 001 records the proprietary-method bou
 - [104 · Companion [3] Poincaré positive-control Lemma 3.3 states a false normalized-Ricci-flow monotonicity bound](104.md) — **Medium**
 - [105 · Companion [3] Theorem 9.5 “class-wide” Navier–Stokes depletion constants are scaling-impossible and `Sσ` is undefined](105.md) — **Medium**
 - [106 · Companion [3] P≠NP hard family is random 3-XOR/planted parity, which is in P and not an NP-complete family](106.md) — **Medium**
-- [107 · Companion [1] prints two different maximum transpiled depths for the same H₂O Fez λ=5 circuits (d=131 vs d=133)](107.md) — **Minor**
+- [107 · Companion [1] H₂O λ=5 campaign depth: §11.4 calls d=131 deepest; §18.2 says H₂O extension up to d=133](107.md) — **Minor**
 - [108 · Companion [1] says LiH’s 15.16 mHa correlation gap is “roughly 5× the H₂ STO-3G correlation” — inverted from the paper’s own values](108.md) — **Minor**
 - [109 · Companion [1] §16 comparison list mis-cites [18], omits four bibliography entries, and misstates the H₂ benchmark scope](109.md) — **Minor**
 - [110 · Companion [1] Quantinuum H₂-2 18 mHa comparison omits ±10/±13 mHa uncertainty, arXiv versions, and uses best-run 1,146×/30,000× ratios](110.md) — **Minor**
@@ -118,3 +118,18 @@ The numbers are stable identifiers. Issue 001 records the proprietary-method bou
 - [114 · Companion [4] validation sweep counts/metrics are inconsistent or undefined (5,000 vs 20,000; 13 named; 26 scenarios; 0.044% vs MC; “every figure a live re-run” caption)](114.md) — **Minor**
 - [115 · Teleportation correction notation inconsistent: companion [1] Figure 15/caption `X^a Z^b` vs main Figure 23 `X^b Z^a`](115.md) — **Minor**
 - [116 · Main §17 says benchmarks returned “not better constructions but proofs” while the paper claims improved 520-element discrepancy and 404-addition rank-48 constructions](116.md) — **Minor**
+- [117 · Companion [2] H14 STO-6G “exact” energy is 77.6 µHa below the exact FCI ground state](117.md) — **Major**
+- [118 · BeH₂ transition-state “rank-5” FCI amplitudes/indices violate spin symmetry and do not match the CAS(4e,3o) ground state](118.md) — **Medium**
+- [119 · Companion [1] Table 16 “pcz on lane edge” calibration values are chip-level medians/means and conflict with lane-edge run values and Bell-witness run means](119.md) — **Medium**
+- [120 · Companion [1] misstates IBM’s published 2029 roadmap as a d=25 surface-code target](120.md) — **Medium**
+- [121 · Companion [3] Lemma 9.3 pointwise depletion and interpolation estimates are false as stated](121.md) — **Medium**
+- [122 · Companion [3] Theorem 2.2 oracle interface does not establish exact eigenpairs or supply the certificates the proofs consume](122.md) — **Medium**
+- [123 · Governed W/Fchannel/Fprocess values are undefined and unreconciled with directly measured QPU Bell readouts; §19.5 certificate does not fit W=½−F](123.md) — **Medium**
+- [124 · “Four-correlator QPU Bell witness” is never defined and the 2/3 threshold is reused across inequivalent observables](124.md) — **Minor**
+- [125 · Companion [36] §7.4 “grid’s resolution ceiling 9.036” contradicts reported sup|∇ξ| 11.54–12.35 on the same 32³ grid](125.md) — **Minor**
+- [126 · Companion [36] §8.2 “every floating-point simulation is phase-blind” is overgeneralized/false for direct PDE evolution](126.md) — **Minor**
+- [127 · Companion [36] §10.1 misattributes κ≥0.347 to Levinson 1974 [14], which proved 0.3420; 0.3474 is the uncited 1975 PNAS paper](127.md) — **Minor**
+- [128 · Companion [3] Lemma 7.4 attributes the full GUE sine-kernel pair correlation to Montgomery’s theorem without RH/Fourier-range qualification](128.md) — **Minor**
+- [129 · Companion [4] Table 9 hard-cardinality “184,756 subsets” and 3.5×10⁻¹⁸ gap do not support combinatorial-infeasibility or “without enumerating” scaling claims](129.md) — **Minor**
+- [130 · Companion [1] NISQ baseline and cost/time comparison values are uncited, internally inconsistent, and mislabel an in-house estimator as “published”](130.md) — **Minor**
+- [131 · Notebook §19 “Reproducibility manifest” is empty and the cell-73 claim that every dataset/figure traces to logs/lab_runs/QASM is false for literal/hard-coded tables](131.md) — **Minor**

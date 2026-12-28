@@ -4,6 +4,16 @@ All notable changes to `audit-seediq-quantum-cybernesis` are documented here.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-27
+
+### Added
+
+- Wave-7 independent validation and discovery report (`audits/18-wave7-validation-discovery.md`) and wave-7 calibration; 15 new issue files (117–131): 1 Major (117), 6 Medium (118–123), 8 Minor (124–131); wave-7 findings: H14 STO-6G below exact FCI 77.577 µHa (117, Major); BeH₂ TS rank-5 spin-sector incompatibility (118); Table 16 lane-edge calibration vs chip medians/run values (119); IBM 2029 roadmap d=25 mischaracterization vs qLDPC Starling (120); Lemma 9.3 false depletion/interpolation (121); Theorem 2.2 oracle interface ε→0/certificate mismatch (122); governed W/F vs QPU Bell readouts (123); four-correlator witness/2/3 threshold (124); grid ceiling 9.036 vs 11.54–12.35 (125); phase-blind overgeneralization (126); Levinson attribution (127); Montgomery theorem scope (128); Table 9 cardinality/gap scaling (129); uncited/inconsistent NISQ baselines (130); empty §19 manifest/literal-table provenance (131).
+
+### Changed
+
+- All 116 prior issues revalidated, no retractions/severity changes; 48 candidate headings triaged (15 promoted, 32 merged incl. duplicate pairs, 1 dropped W7-PRIOR-02); wave-7 corrections/addenda applied to existing issues (003, 004, 007, 008, 011, 013, 014, 015, 016, 017, 018, 019, 021, 022, 024, 026, 027, 028, 029, 031, 033, 034, 038, 042, 043, 044, 049, 050, 052, 058, 059, 062, 063, 064, 065, 066, 067, 068, 070, 073, 074, 075, 076, 082, 083, 085–089, 091–097, 099, 100, 103–106, 107, 109–111, 113–115); active register now 129 severity-counted (4 Critical, 14 Major, 55 Medium, 56 Minor) + boundary 001 (130 active files) + merged 036 (131 total); 18 detailed reports; corrected wave-6 report 17/top-doc statements (E. coli median+log, 026 mean/metric, 034 prefix count, 044 v₂ wording, 049, 050, 091, 097, 107, 113); wave-7 checks added to `checks/verify_claims.py`.
+
 ## [0.6.0] - 2026-12-27
 
 ### Added
