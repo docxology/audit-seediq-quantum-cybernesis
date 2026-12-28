@@ -15,8 +15,8 @@ Public claim audit of the public claims in:
 - [`METHODOLOGY.md`](METHODOLOGY.md) — scope, evidence labels, severity rubric, methods, independence, corrections, verification gates.
 - [`VALIDATED_ISSUE_REGISTER.md`](VALIDATED_ISSUE_REGISTER.md) — normalized, triaged issue register (Critical/Major/Medium/Minor + merged duplicate).
 - [`CLAIM_LEDGER.md`](CLAIM_LEDGER.md) — page-by-page inventory of substantive claims and dispositions.
-- [`issues/`](issues/) — itemized issue files; `001` is the proprietary-methods boundary; `036` is a merged duplicate; `046–057` are wave-2 discoveries; `058–072` wave-3; `073–084` wave-4; `085–102` wave-5; `103–116` wave-6; `117–131` wave-7; `132–140` wave-8; `141–143` wave-9; `144–145` wave-10.
-- [`audits/`](audits/) — section, citation, companion-paper, mathematical, biological, CogSec, and wave-2 through wave-9 validation/discovery reports.
+- [`issues/`](issues/) — itemized issue files; `001` is the proprietary-methods boundary; `036` is a merged duplicate; `046–057` are wave-2 discoveries; `058–072` wave-3; `073–084` wave-4; `085–102` wave-5; `103–116` wave-6; `117–131` wave-7; `132–140` wave-8; `141–143` wave-9; `144–145` wave-10. **GitHub Issues #1–#145 mirror these files**; #36 is closed as a duplicate of #12.
+- [`audits/`](audits/) — section, citation, companion-paper, mathematical, biological, CogSec, and wave-2 through wave-10 validation/discovery reports.
 - [`checks/`](checks/) — offline checks reproducing arithmetic and public-data results.
 - [`sources/zenodo-22901503/`](sources/zenodo-22901503/) — source metadata and checksums; the all-rights-reserved PDF is not redistributed here.
 - [`sources/public-data.md`](sources/public-data.md) — public datasets and external sources used by checks.
