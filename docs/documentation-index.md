@@ -2,6 +2,8 @@
 
 | Document | Purpose |
 | --- | --- |
+| [Repository standard](repository-standard.md) | Development versions and evidence policy |
+| [Methods note](manuscript/README.md) | Section order and reader builds |
 | [README.md](../README.md) | Repository front door and scope |
 | [PROVENANCE.md](../PROVENANCE.md) | Source inventory, checksums, rights, retrieval dates, quotation policy |
 | [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) | Third-party rights, attribution, correction/takedown contact |

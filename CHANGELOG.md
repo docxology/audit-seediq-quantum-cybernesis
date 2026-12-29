@@ -4,6 +4,16 @@ All notable changes to `audit-seediq-quantum-cybernesis` are documented here.
 
 ## [Unreleased]
 
+## [2026.12.29] (planned)
+
+### Added
+
+- Document the audit method, evidence labels and correction trail in a reproducible methods note.
+
+### Changed
+
+- Use calendar versions in the form `YYYY.MM.DD`, with an optional same-day revision. Earlier release identifiers remain unchanged.
+
 ## [0.11.0] - 2026-12-28
 
 ### Added

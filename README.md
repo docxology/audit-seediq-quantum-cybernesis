@@ -26,7 +26,7 @@ Public claim audit of the public claims in:
 
 **License.** Audit notes, documentation, and original analysis are licensed under CC BY 4.0. Original code in `checks/`, `tests/`, and `run.sh` is licensed under the MIT License. Third-party PDFs, metadata, quotations, and datasets are not covered; see [LICENSE](LICENSE) and [PROVENANCE.md](PROVENANCE.md).
 
-**Citation.** Cite this audit using [`CITATION.cff`](CITATION.cff) — version 0.11.0 (2026-12-28). The audited paper is cited separately; this repository is not the paper.
+**Citation.** Cite this audit using [`CITATION.cff`](CITATION.cff). See the [changelog](CHANGELOG.md) for published versions and the [methods note](docs/manuscript/README.md) for the evidence labels. The audited paper is cited separately; this repository is not the paper.
 
 **Independence, corrections, and contact.** This is an internal, AI-assisted multi-pass audit; “independent” waves are separate internal validation slices, not third-party peer reviewers. Corrections and right-of-reply requests: open an issue at [`docxology/audit-seediq-quantum-cybernesis`](https://github.com/docxology/audit-seediq-quantum-cybernesis) or contact the repository owner. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for rights/takedown contact.
 
