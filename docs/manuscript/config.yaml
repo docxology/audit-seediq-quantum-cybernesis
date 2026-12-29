@@ -1,0 +1,28 @@
+paper:
+  title: "How to read the evidence in the Quantum Cybernesis audit"
+  version: "2026.12.29"
+authors:
+  - name: "Daniel Ari Friedman"
+    orcid: "0000-0001-6232-9096"
+publication:
+  repository_url: "https://github.com/docxology/audit-seediq-quantum-cybernesis"
+  github_repository: "docxology/audit-seediq-quantum-cybernesis"
+  release_status: "unreleased"
+  intended_version: "2026.12.29"
+metadata:
+  language: "en"
+  license: "CC-BY-4.0"
+manuscript_dir: "docs/manuscript"
+files:
+  - 00_scope.md
+  - 01_evidence.md
+  - 02_corrections.md
+  - 99_references.md
+render:
+  use_file_list: true
+  formats:
+    pdf: true
+    html: true
+    slides: false
+    docx: false
+    epub: false

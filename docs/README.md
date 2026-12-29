@@ -9,6 +9,8 @@
 - [VALIDATED_ISSUE_REGISTER.md](../VALIDATED_ISSUE_REGISTER.md) — normalized triaged register
 - [COMPREHENSIVE_AUDIT.md](../COMPREHENSIVE_AUDIT.md) — synthesis and top findings
 - [CLAIM_LEDGER.md](../CLAIM_LEDGER.md) — page-by-page claim coverage index
+- [Methods note and reader builds](manuscript/README.md)
+- [Repository standard](repository-standard.md)
 - [verification.md](verification.md) — reproduction commands and limits
 - [documentation-index.md](documentation-index.md) — complete document map
 - [issues/README.md](../issues/README.md) — itemized issues
