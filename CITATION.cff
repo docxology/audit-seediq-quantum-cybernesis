@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this audit, cite it using the metadata below."
+message: "If you use this audit, cite it using the metadata below. See LICENSE and PROVENANCE.md for licensing and third-party rights."
 title: "Public audit of Quantum Cybernesis (Zenodo 22901503)"
 type: software
 authors:
@@ -13,4 +13,3 @@ license: "CC-BY-4.0"
 version: "2026.12.29"
 # The preceding release was 0.11.0 on 2026-12-28. Set the new date at publication.
 abstract: "Public CogSecSkills audit of the public claims, arithmetic, citations, and companion dependencies of Holt and Ovseyenko, Quantum Cybernesis (Zenodo 22901503). Wave-11 register: 149 total issue files, 147 severity-counted active issues (4 Critical, 13 Major, 58 Medium, 72 Minor); wave-11 report: https://github.com/docxology/audit-seediq-quantum-cybernesis/blob/main/audits/22-wave11-validation-discovery.md"
-notes: "Audit documentation and analysis are CC BY 4.0; original code in checks/, tests/, and run.sh is MIT. Third-party material is excluded; see LICENSE and PROVENANCE.md."
